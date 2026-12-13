@@ -1,0 +1,30 @@
+
+
+@font-face {
+  font-family: 'AlMothnna_bold';
+  src:  url('/fonts/22.eot'), 
+        url('/fonts/22.woff') format('woff'), /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+        url('/fonts/22.ttf') format('truetype'); /* Chrome 4+, Firefox 3.5, Opera 10+, Safari 3—5 */
+}
+
+@font-face {
+  font-family: 'GE_SS_Two_Light';
+  src:  url('/fonts/23.eot'), 
+        url('/fonts/23.woff') format('woff'), /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+        url('/fonts/23.ttf') format('truetype'); /* Chrome 4+, Firefox 3.5, Opera 10+, Safari 3—5 */
+}
+
+@font-face {
+  font-family: 'GE_SS_Two_Medium';
+  src:  url('/fonts/24.eot'), 
+        url('/fonts/24.woff') format('woff'), /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+        url('/fonts/24.ttf') format('truetype'); /* Chrome 4+, Firefox 3.5, Opera 10+, Safari 3—5 */
+}
+
+@font-face {
+  font-family: 'berlin-sans-fb-demi-bold';
+  src:  url('/fonts/26.eot'), 
+        url('/fonts/26.woff') format('woff'), /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+        url('/fonts/26.ttf') format('truetype'); /* Chrome 4+, Firefox 3.5, Opera 10+, Safari 3—5 */
+}
+

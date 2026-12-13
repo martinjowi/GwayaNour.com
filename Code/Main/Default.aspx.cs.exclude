@@ -1,0 +1,110 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Net.Mail;
+
+public partial class Main_Default : BASE_Page
+{
+    public string str_Banner_HTML;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!Page.IsPostBack)
+        {
+            Form_Banner();
+        }
+    }
+    
+    //---------------------------------------------------------------------------------------------------
+    protected void Form_Banner()
+    {
+        DataSet DS;
+        
+        DS = ref_Basic.DBAcc.DataSetSel(@"
+
+                DECLARE @OnAt smalldatetime
+                SET @OnAt=dbo.[OnAt-Now]()
+
+
+                SELECT      *
+                FROM        (
+                                SELECT  [ID]
+                                        ,dbo.[f_CustomSlotsArticles_Content]([ID],"+config_Lang_ID.ToString()+ @") as [Content]
+                                        ,[hasImage]
+                                        ,[isFlipImgRTL]
+                                        ,[Weight]
+                                        ,[Shows]
+                                        ,[Clicks]
+                                        ,[Link_URL]
+                                        ,[Link_Target]
+                                        ,[Order]
+                                        ,CASE 
+                                            WHEN [Weight] is not NULL THEN 1
+                                            ELSE 0
+                                         END as [preOrder]
+                                FROM    [dbo].[CustomSlots_Articles]
+                                WHERE   [CustomSlot_ID]=1 and 
+                                        [isActive]=1 and 
+                                        (   [From_OnAt] is NULL or 
+                                            [From_OnAt]<=@OnAt      ) and 
+                                        (   [To_OnAt] is NULL or 
+                                            [To_OnAt]>=@OnAt      ) 
+                            ) AS [_]
+                ORDER BY    [preOrder] desc,
+                            (([Shows]*1000)/dbo.[int_Nto1]([Weight])) * [preOrder] asc,
+                            (([Clicks]*1000)/dbo.[int_Nto1]([Weight])) * [preOrder] asc,
+                            [Order] asc
+
+                                            ");
+
+        #region Inc Views
+        string str_IDs = "";
+        if (!Basic.f_DS_isEmpty(DS))
+        {
+            foreach (DataRow DR in DS.Tables[0].Rows)
+            {
+                str_IDs += str_IDs != "" ? "," : "";
+                str_IDs += DR["ID"].ToString();
+            }
+            ref_Basic.DBAcc.CommandExc(@"
+
+                                    UPDATE  [dbo].[CustomSlots_Articles]
+                                    SET     [Shows] = [Shows]+1
+                                    WHERE   [ID] in (" + str_IDs + @")
+
+                                        ");
+        }
+        #endregion
+
+        #region Form HTML
+        string str_HTML = "";
+        string str_HTML_Pagination = "";
+        if (DS.Tables.Count > 0 && DS.Tables[0].Rows.Count > 0)
+        {
+            foreach (DataRow DR in DS.Tables[0].Rows)
+            {
+                str_HTML += HTML_Slide(DR);
+                str_HTML_Pagination += "<a href='#'></a>";
+            }
+        }
+        #endregion
+
+        str_Banner_HTML = str_HTML;
+    }
+    protected string HTML_Slide(DataRow _DR)
+    {
+        return @"   
+                        <li data-preview='../../Photos/CustomSlots-Articles/" + _DR["ID"].ToString() + @"/image/L.png' data-thumb-url='' data-ulr-link=''>
+                            <div class='slider_caption'>"
+                                +_DR["Content"].ToString()+@"
+                            </div>
+                        </li>
+                ";
+    }
+    
+    //---------------------------------------------------------------------------------------------------
+    
+}

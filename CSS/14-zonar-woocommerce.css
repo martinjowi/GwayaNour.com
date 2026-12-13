@@ -1,0 +1,101 @@
+.columns-2 .gallery-item{
+	width: 50%;
+}
+@media only screen and (max-width: 560px) {
+.columns-2 .gallery-item  {
+	width:100%;
+}
+
+}
+
+
+.shop-btn-filter{
+	float: right;
+    margin-left: 35px;
+   position: relative;
+}
+
+.grid-item_price {
+    float: left;
+    width: 100%;
+    position: relative;
+}
+
+.woocommerce .button.add_cart {
+    position: absolute;
+    right: 0;
+    text-transform: capitalize;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(0,0,0,.1);
+    line-height: unset;
+    border-radius: 0px;
+    color: rgba(255,255,255,.8);
+    
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all .2s ease-in-out;
+}
+
+.grid-item_price span {
+    font-size: smaller;
+    position: relative;
+   
+}
+.grid-item_price span.price{
+	float: left;
+}
+.product .post-det {
+    border: 1px solid #eee;
+    background: #f9f9f9;
+    box-sizing: border-box;
+}
+
+.woocommerce .button.add_cart:hover {
+	color:#fff;
+}
+
+.product .post-det h3 span {
+    position: absolute;
+    right: 0;
+    top: 6px;
+    font-size: 12px;
+  
+}
+
+.product .post-det h3{position:relative;}
+
+/* --------Checkout table------------------------------ */
+ 
+.woocommerce form .form-row input, .woocommerce form .form-row textarea {
+    float: left;
+    border: none;
+    border: 1px solid #e1e1e1;
+    background: #f9f9f9;
+    width: 100%;
+    padding: 15px 20px;
+    color: #000;
+    font-size: 12px;
+    -webkit-appearance: none;
+    
+}
+
+ .woocommerce .woocommerce-notices-wrapper .button{
+	text-transform:uppercase;
+    padding: 18px 38px;
+    font-size: 10px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    font-family: 'Mukta Vaani', sans-serif;
+    border-radius: 0;
+    color: #fff;
+	transition: all 0.3s ease-in-out;
+    transition-delay: 0.1s;
+}
+ .woocommerce .woocommerce-notices-wrapper .button:hover{
+	background:#000;
+	color:#fff;
+}

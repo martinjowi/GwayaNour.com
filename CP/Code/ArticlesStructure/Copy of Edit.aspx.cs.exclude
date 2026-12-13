@@ -1,0 +1,638 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.HtmlControls;
+
+public partial class CP_ArticlesStructure_Edit : BASE_AdminPage
+{
+    public string str_FilesFolder = "../../../Photos/Articles";
+    public void Page_Load(object sender, EventArgs e)
+    {
+        #region Validation
+        if (config_Admin_Level >= 1)
+        {
+            Response.Redirect("../Home/");
+        }
+        #endregion
+
+        str_FilesFolder += "/" + Request.Params["ArticleID"].Trim() + "/Structure";
+
+
+        /////////////////////////////////////////////////////////////////////////
+        btn_Delete.Attributes["onclick"] = "javascript:return confirm('Confirm Deletion');";
+        btn_Image_Remove.Attributes["onclick"] = "javascript:return confirm('Confirm Deletion');";
+        ////////////////////////////////////////////////////////////////////////
+
+        if (!Page.IsPostBack)
+        {
+            LoadLanguages();
+            f_LoadDDLs();
+
+
+
+            lbl_Title_isNew.Visible = false;
+            lbl_Title_isEdit.Visible = false;
+
+            if (Request.Params["ID"] != null && Request.Params["ID"].Trim() != "")
+            {
+                ui_Name_Nav.Visible = true;
+                lbl_Title_isEdit.Visible = true;
+                hdn_ID.Text = Request.Params["ID"];
+                GetData();
+                f_GetIDret();
+                btn_Delete.Visible = true;
+            }
+            else
+            {
+                ui_Name_Nav.Visible = false;
+                lbl_Title_isNew.Visible = true;
+                //f_InsertNew();
+            }
+            f_set_Back_Hrefs();
+        }
+    }
+
+    public void f_set_Back_Hrefs()
+    {
+        if (f_URL_Back_nav() != null)
+            lnk_Back_nav.HRef = f_URL_Back_nav();
+
+        if (f_URL_Back_btn() != null)
+            lnk_Back_btn.HRef = f_URL_Back_btn();
+    }
+
+    protected void f_LoadDDLs()
+    {
+        string str_SQL = "";
+        DataSet DS;
+        ListItem li;
+
+        #region Load HEADER
+        str_SQL = @"    
+
+                        SELECT  dbo.[f_Articles_Title]( " + Basic.secureInt(Request.Params["ArticleID"]) + @"
+                                                        ," + config_Lang_ID.ToString() + @"                             )
+                                ,dbo.[f_Articles_ParentIDs](" + Basic.secureInt(Request.Params["ArticleID"]) + @",0)
+
+                ";
+
+        DS = ref_Basic.DBAcc.DataSetSel(str_SQL);
+
+        lnk_header_Articles.HRef = "../Articles/"
+            + (DS.Tables[0].Rows[0][1] != Convert.DBNull ? "?Prnt=" + DS.Tables[0].Rows[0][1].ToString().Replace(",", ";") : "");
+        lnk_header_Articles.InnerText = DS.Tables[0].Rows[0][0].ToString();
+        #endregion
+
+        #region Load ArticlesStructure_Types
+        str_SQL = @"    
+                        SELECT      *
+                        FROM        (   SELECT  [ID]
+                                                ,dbo.[f_ArticlesStructureTypes_Name]([ID],"+config_Lang_ID.ToString()+ @") as [Name]
+                                                ,[Order]
+                                        FROM    [dbo].[ArticlesStructure_Types]
+                                    ) AS [ArticlesStructure_Types]
+                        ORDER BY    [Order] asc
+                ";
+
+
+        DS = ref_Basic.DBAcc.DataSetSel(str_SQL);
+
+        /////////////////////////////////
+        li = ddl_Type_ID.Items[0];
+        ddl_Type_ID.DataSource = DS;
+        ddl_Type_ID.DataMember = DS.Tables[0].TableName;
+        ddl_Type_ID.DataTextField = "Name";
+        ddl_Type_ID.DataValueField = "ID";
+        ddl_Type_ID.DataBind();
+        ddl_Type_ID.Items.Insert(0, li);
+        /////////////////////////////////
+
+        #region Get from Param
+        if (!string.IsNullOrEmpty(Request.Params["TypeID"]))
+        {
+            ddl_Type_ID.SelectedValue = Request.Params["TypeID"];
+            ddl_Type_ID_SelectedIndexChanged(null, null);
+        }
+        #endregion
+        #endregion
+
+        #region Load Memberships_Types
+        str_SQL = @"    
+
+                        SELECT      ROW_NUMBER() OVER (ORDER BY [Name] ASC) as [RowNo],
+                                    * 
+                        FROM        (  SELECT   [ID]
+                                                ,dbo.[f_MembershipsTypes_Name]([ID]," + config_Lang_ID.ToString() + @") as [Name]
+                                                ,NULL as [Exists]
+                                                ,NULL as [AnsweringPeriod]
+                                                ,NULL as [TrialsAvailable]
+                                                ,NULL as [isMustToContinue]
+                                                ,NULL as [PassMarks%]
+                                        FROM    [dbo].[Memberships_Types]
+                                    ) AS [_]
+
+                ";
+
+        DS = ref_Basic.DBAcc.DataSetSel(str_SQL);
+
+        /////////////////////////////////
+        rptr_QuizzesMembershipsTypes.DataSource = DS;
+        rptr_QuizzesMembershipsTypes.DataMember = DS.Tables[0].TableName;
+        rptr_QuizzesMembershipsTypes.DataBind();
+        /////////////////////////////////
+        #endregion
+    }
+
+    protected void LoadLanguages()
+    {
+        DataSet DS;
+
+        DS = ref_Basic.DBAcc.DataSetSel(@" 
+
+            SELECT      [ID]
+                        ,[Symbol] as [Name]
+            FROM        [dbo].[Languages]
+
+                                            ");
+
+        if (DS.Tables.Count > 0 && DS.Tables[0].Rows.Count > 0)
+        {
+            ContentPlaceHolder cph = (ContentPlaceHolder)this.Master.Master.FindControl("PH_Content_Main");
+            cph = (ContentPlaceHolder)cph.FindControl("PH_Content_Inner");
+            DataRow DR;
+            for (int i = 1; i <= DS.Tables[0].Rows.Count; i++)
+            {
+                DR = DS.Tables[0].Rows[i - 1];
+
+                ((HtmlControl)cph.FindControl("ui_Title_" + i.ToString())).Visible = true;
+                ((Label)cph.FindControl("lbl_Title_LangName_" + i.ToString())).Text = DR["Name"].ToString();
+                ((Label)cph.FindControl("hdn_Title_LangID_" + i.ToString())).Text = DR["ID"].ToString();
+                ((TextBox)cph.FindControl("txt_Title_" + i.ToString())).Attributes["placeholder"] += "(" + DR["Name"].ToString() + ")";
+
+                ((HtmlControl)cph.FindControl("ui_Description_" + i.ToString())).Visible = true;
+                ((Label)cph.FindControl("lbl_Description_LangName_" + i.ToString())).Text = DR["Name"].ToString();
+                ((Label)cph.FindControl("hdn_Description_LangID_" + i.ToString())).Text = DR["ID"].ToString();
+                ((TextBox)cph.FindControl("txt_Description_" + i.ToString())).Attributes["placeholder"] += "(" + DR["Name"].ToString() + ")";
+            }
+        }
+    }
+    protected void btn_Save_Click(object sender, EventArgs e)
+    {
+        f_Check_isLoggedIn();
+
+        //-------------------------------------------------------------
+
+        #region Validation
+        bool bool_Valid = true;
+        if (!bool_Valid)
+        {
+            return;
+        }
+        #endregion
+        
+        string str_SQL = "";
+
+        string str_Article_ID = Basic.secureInt(Request.Params["ArticleID"]);
+        string str_Type_ID = ddl_Type_ID.SelectedIndex > 0 ? Basic.secureInt(ddl_Type_ID.SelectedValue) : "NULL";
+        string str_BackColor = !string.IsNullOrEmpty(txt_BackColor.Text) ? ("'" + Basic.secureStr(txt_BackColor.Text) + "'") : "NULL";
+        string str_ForeColor = !string.IsNullOrEmpty(txt_ForeColor.Text) ? ("'" + Basic.secureStr(txt_ForeColor.Text) + "'") : "NULL";
+        string str_From_OnAt = txt_From_OnAt.Text.Trim() != "" ? ("'" + Basic.secureDateTime(txt_From_OnAt.Text) + "'") : "NULL";
+        string str_To_OnAt = txt_To_OnAt.Text.Trim() != "" ? ("'" + Basic.secureDateTime(txt_To_OnAt.Text) + "'") : "NULL";
+        string str_isActive = cb_isActive.Checked ? "1" : "0";
+
+        str_SQL+=@"
+                    DECLARE @ID as bigint
+                ";
+
+        if (string.IsNullOrEmpty(hdn_ID.Text))
+        {
+            str_SQL += @"
+                            SET @ID=dbo.[int_NtoMin](3,
+                                            ( SELECT MAX([ID]) FROM [dbo].[ArticlesStructure] )
+                                                    )+1 
+
+                            INSERT INTO [dbo].[ArticlesStructure]
+                                ([ID]
+                                ,[Article_ID]
+                                ,[Order])
+                            VALUES
+                                (@ID
+                                ," + str_Article_ID+@"
+                                ,dbo.[int_NtoMin](2,
+                                            (   SELECT  MAX([Order]) 
+                                                FROM    [dbo].[ArticlesStructure]
+                                                WHERE   [Article_ID]=" + str_Article_ID+@"    )
+                                                 )+1 ) 
+
+                        ";
+        }
+        else
+        {
+            str_SQL += @"
+                            SET @ID="+Basic.secureInt(hdn_ID.Text)+@"
+                        ";
+        }
+
+        str_SQL += @"
+                            UPDATE  [dbo].[ArticlesStructure]
+                            SET     [Type_ID] = " + str_Type_ID + @"
+                                    ,[BackColor] = " + str_BackColor + @"
+                                    ,[ForeColor] = " + str_ForeColor + @"
+                                    ,[From_OnAt] = " + str_From_OnAt + @"
+                                    ,[To_OnAt] = " + str_To_OnAt + @"
+                                    ,[isActive] = " + str_isActive + @"
+                            WHERE   [ID] = @ID 
+                    ";
+
+        #region Deal with Quiz
+        if (ddl_Type_ID.SelectedValue.Trim() != hdn_Type_ID.Text.Trim())
+        {
+            str_SQL += @"
+
+                            DELETE 
+                            FROM    [dbo].[Quizzes]
+                            WHERE   [ArticleStructure_ID]=@ID
+
+                        ";
+        }
+        if (ddl_Type_ID.SelectedValue.Trim() == "255")
+        {
+            str_SQL+= @"
+
+                            DECLARE @Quiz_ID as bigint
+                            SET @Quiz_ID=dbo.[f_ArticleStructure_QuizID](@ID)
+
+
+                            IF(@Quiz_ID is NULL)
+                            BEGIN
+
+                                SET @Quiz_ID=dbo.[int_NtoMin](3,
+                                                ( SELECT MAX([ID]) FROM [dbo].[Quizzes] )
+                                                             )+1 
+
+                                INSERT INTO [dbo].[Quizzes]
+                                    ([ID]
+                                    ,[ArticleStructure_ID])
+                                VALUES
+                                    (@Quiz_ID
+                                    ,@ID)
+
+                            END
+
+
+
+                    ";
+            #region Quizzes-MembershipsTypes
+            str_SQL += @"
+
+                            DELETE 
+                            FROM    [dbo].[Quizzes-MembershipsTypes]
+                            WHERE   [Quiz_ID]=@Quiz_ID
+
+                    ";
+
+            foreach (RepeaterItem i in rptr_QuizzesMembershipsTypes.Items)
+            {
+                if (((HtmlInputCheckBox)i.FindControl("cb_Exists")).Checked)
+                {
+                    str_SQL += @"
+        
+                            INSERT INTO [dbo].[Quizzes-MembershipsTypes]
+                                ([Quiz_ID]
+                                ,[MembershipsType_ID]
+                                ,[QuestionsNoInTry]
+                                ,[AnsweringPeriod]
+                                ,[TrialsAvailable]
+                                ,[isMustToContinue]
+                                ,[PassMarks%])
+                            VALUES
+                                (@Quiz_ID
+                                ," + Basic.secureInt(((Label)i.FindControl("lbl_MembershipType_ID")).Text) + @"
+                                ," + (((TextBox)i.FindControl("txt_QuestionsNoInTry")).Text.Trim() != "" ? Basic.secureInt(((TextBox)i.FindControl("txt_QuestionsNoInTry")).Text) : "NULL") + @"
+                                ," + (((TextBox)i.FindControl("txt_AnsweringPeriod")).Text.Trim() != "" ? Basic.secureInt(((TextBox)i.FindControl("txt_AnsweringPeriod")).Text) : "NULL") + @"
+                                ," + (((TextBox)i.FindControl("txt_TrialsAvailable")).Text.Trim() != "" ? Basic.secureInt(((TextBox)i.FindControl("txt_TrialsAvailable")).Text) : "NULL") + @"
+                                ," + (((CheckBox)i.FindControl("cb_isMustToContinue")).Checked ? "1" : "0") + @"
+                                ," + (((TextBox)i.FindControl("txt_PassMarksPerc")).Text.Trim() != "" ? Basic.secureInt(((TextBox)i.FindControl("txt_PassMarksPerc")).Text) : "NULL") + @")
+
+                            ";
+                }
+            }
+            #endregion
+        }
+        #endregion
+
+        #region Vals
+
+        #region Get Langs
+        DataSet DS_Langs = ref_Basic.DBAcc.DataSetSel(@" 
+                                                        SELECT  [ID]
+                                                        FROM    [dbo].[Languages]
+                                                            ");
+        #endregion
+
+        //Delete
+        str_SQL += @"
+                            Delete 
+                            FROM    [dbo].[TXTs] 
+                            WHERE   [rel_Type] in (61,62) and 
+                                    [rel_ID]=@ID 
+                    ";
+
+        ContentPlaceHolder cph = (ContentPlaceHolder)this.Master.Master.FindControl("PH_Content_Main");
+        cph = (ContentPlaceHolder)cph.FindControl("PH_Content_Inner");
+        for (int i = 1; i <= DS_Langs.Tables[0].Rows.Count; i++)
+        {
+            #region Title
+            if (ui_Title.Visible)
+            {
+                if (((HtmlControl)cph.FindControl("ui_Title_" + i.ToString())).Visible &&
+                    ((TextBox)cph.FindControl("txt_Title_" + i.ToString())).Text.Trim() != "")
+                {
+                    str_SQL += @"
+
+                    INSERT INTO [dbo].[TXTs]
+                        ([Lang_ID]
+                        ,[rel_Type]
+                        ,[rel_ID]
+                        ,[Txt])
+                    VALUES
+                        (" + Basic.secureInt(((Label)cph.FindControl("hdn_Title_LangID_" + i.ToString())).Text) + @"
+                        ,61
+                        ,@ID
+                        ,N'" + Basic.secureStr(((TextBox)cph.FindControl("txt_Title_" + i.ToString())).Text) + @"')
+
+                            ";
+                }
+            }
+            #endregion
+            #region Description
+            if (ui_Description.Visible)
+            {
+                if (((HtmlControl)cph.FindControl("ui_Description_" + i.ToString())).Visible &&
+                    ((TextBox)cph.FindControl("txt_Description_" + i.ToString())).Text.Trim() != "")
+                {
+                    str_SQL += @"
+
+                    INSERT INTO [dbo].[TXTs]
+                        ([Lang_ID]
+                        ,[rel_Type]
+                        ,[rel_ID]
+                        ,[Txt])
+                    VALUES
+                        (" + Basic.secureInt(((Label)cph.FindControl("hdn_Description_LangID_" + i.ToString())).Text) + @"
+                        ,62
+                        ,@ID
+                        ,N'" + Basic.secureStr(((TextBox)cph.FindControl("txt_Description_" + i.ToString())).Text) + @"')
+
+                            ";
+                }
+            }
+            #endregion
+        }
+        #endregion
+
+
+        str_SQL +=@"
+                            SELECT @ID 
+                ";
+
+        string str_ID = ref_Basic.DBAcc.DataSetSel(str_SQL).Tables[0].Rows[0][0].ToString();
+        str_SQL = "";
+
+        #region Save File
+
+        str_SQL += @"
+
+                DECLARE @ID as bigint
+                SET @ID=" + str_ID + @" 
+
+                    ";
+
+        if (file_Image.PostedFile != null && file_Image.PostedFile.ContentLength > 0)
+        {
+            #region Deal with file
+            if (!System.IO.Directory.Exists(Request.MapPath(str_FilesFolder) + "/" + str_ID))
+            {
+                System.IO.Directory.CreateDirectory(Request.MapPath(str_FilesFolder) + "/" + str_ID);
+            }
+            if (!System.IO.Directory.Exists(Request.MapPath(str_FilesFolder) + "/" + str_ID + "/image"))
+            {
+                System.IO.Directory.CreateDirectory(Request.MapPath(str_FilesFolder) + "/" + str_ID + "/image");
+            }
+            file_Image.PostedFile.SaveAs(Request.MapPath(str_FilesFolder) + "/" + str_ID + "/image/" + "_." + ref_Basic.f_FileExtension(file_Image.PostedFile.FileName));
+            f_ImgRes_Save(Request.MapPath(str_FilesFolder) + "/" + str_ID + "/image/" + "_." + ref_Basic.f_FileExtension(file_Image.PostedFile.FileName), Convert.ToInt32(System.Configuration.ConfigurationSettings.AppSettings["WS_MediumMaxWH"]), "S.png", str_FilesFolder + "/" + str_ID + "/image/");
+            f_ImgRes_Save(Request.MapPath(str_FilesFolder) + "/" + str_ID + "/image/" + "_." + ref_Basic.f_FileExtension(file_Image.PostedFile.FileName), Convert.ToInt32(System.Configuration.ConfigurationSettings.AppSettings["WS_LargeMaxWH"]), "M.png", str_FilesFolder + "/" + str_ID + "/image/");
+            f_ImgRes_Save(Request.MapPath(str_FilesFolder) + "/" + str_ID + "/image/" + "_." + ref_Basic.f_FileExtension(file_Image.PostedFile.FileName), Convert.ToInt32(System.Configuration.ConfigurationSettings.AppSettings["WS_LargestMaxWH"]), "L.png", str_FilesFolder + "/" + str_ID + "/image/");
+            System.IO.File.Delete(Request.MapPath(str_FilesFolder) + "/" + str_ID + "/image/" + "_." + ref_Basic.f_FileExtension(file_Image.PostedFile.FileName));
+            #endregion
+            str_SQL += @"
+
+                UPDATE  [dbo].[ArticlesStructure]
+                SET     [hasImage] = 1 
+                WHERE   [ID] = @ID
+
+                        ";
+        }
+
+        //-------------------------------
+
+        if (str_SQL.Trim() != "")
+        {
+            ref_Basic.DBAcc.CommandExc(str_SQL);
+        }
+        str_SQL = "";
+
+        #endregion
+
+        //-------------------------------------------------
+
+        f_GoTo_Back(hdn_ID.Text);
+    }
+
+    public void GetData()
+    {
+        DataSet DSSelectA = new DataSet();
+        DataSet DS;
+        //lbl_msg.Text = "";
+
+        #region Get Langs
+        DataSet DS_Langs = ref_Basic.DBAcc.DataSetSel(@" 
+
+            SELECT  [ID]
+            FROM    [dbo].[Languages]
+
+                                                        ");
+        #endregion
+
+        string str_SQL = "";
+        str_SQL += @"       
+
+
+                            DECLARE @ID as bigint
+                            SET @ID=" + Basic.secureInt(Request.Params["ID"])+ @"
+
+
+                            SELECT      [ID]                       
+                    ";
+        foreach (DataRow DR in DS_Langs.Tables[0].Rows)
+        {
+            str_SQL += "                ,dbo.[f_ArticlesStructure_Title]([ID]," + DR[0].ToString() + ") as [Title_" + DR[0].ToString() + "]       ";
+            str_SQL += "                ,dbo.[f_ArticlesStructure_Description]([ID]," + DR[0].ToString() + ") as [Description_" + DR[0].ToString() + "]       ";
+        }
+        str_SQL += @"                   ,dbo.[f_ArticlesStructure_Title]([ID],"+config_Lang_ID.ToString()+ @") as [Title]
+                                        ,[Article_ID]
+                                        ,[Type_ID]
+                                        ,dbo.[f_ArticlesStructureTypes_Name]([Type_ID]," + config_Lang_ID.ToString() + @") as [Type_Name]
+                                        ,[Order]
+                                        ,[hasImage]
+                                        ,[BackColor]
+                                        ,[ForeColor]
+                                        ,[From_OnAt]
+                                        ,[To_OnAt]
+                                        ,[isActive]
+                            FROM        [dbo].[ArticlesStructure]
+                            WHERE       [ID]=@ID
+
+
+
+                            SELECT      [Quiz_ID]
+                                        ,[MembershipsType_ID]
+                                        ,[AnsweringPeriod]
+                                        ,[TrialsAvailable]
+                                        ,[isMustToContinue]
+                                        ,[PassMarks%]
+                            FROM        [dbo].[Quizzes-MembershipsTypes]
+                            WHERE       [Quiz_ID]=dbo.[f_ArticleStructure_QuizID](@ID)
+
+
+                        ";
+        DSSelectA = ref_Basic.DBAcc.DataSetSel(str_SQL);
+        foreach (DataRow row in DSSelectA.Tables[0].Rows)
+        {
+            hdn_ID.Text = row["ID"] != Convert.DBNull ? row["ID"].ToString() : "";
+            lbl_Name_Nav.InnerText = row["Type_Name"].ToString() 
+                                        + ( !Basic.isNULL(row["Title"]) ? " | " + row["Title"].ToString() : "" );
+
+            if (row["hasImage"] != Convert.DBNull && Convert.ToBoolean(row["hasImage"]))
+            {
+                ui_Image.Visible = true;
+                img_Image.ImageUrl = str_FilesFolder + "/" + row["ID"].ToString() + "/image/M.png";
+            }
+
+            ddl_Type_ID.SelectedValue = row["Type_ID"] != Convert.DBNull ? row["Type_ID"].ToString() : ddl_Type_ID.Items[0].Value;
+            hdn_Type_ID.Text = ddl_Type_ID.SelectedValue;
+            txt_BackColor.Text = row["BackColor"] != Convert.DBNull ? row["BackColor"].ToString() : "";
+            txt_ForeColor.Text = row["ForeColor"] != Convert.DBNull ? row["ForeColor"].ToString() : "";
+            txt_From_OnAt.Text = row["From_OnAt"] != Convert.DBNull ? Basic.f_DateTime_format_forEntry(row["From_OnAt"]) : "";
+            txt_To_OnAt.Text = row["To_OnAt"] != Convert.DBNull ? Basic.f_DateTime_format_forEntry(row["To_OnAt"]) : "";
+            cb_isActive.Checked = row["isActive"] == Convert.DBNull ? true : (Convert.ToBoolean(row["isActive"]) ? true : false);
+
+            #region Show Lang Vals
+            ContentPlaceHolder cph = (ContentPlaceHolder)this.Master.Master.FindControl("PH_Content_Main");
+            cph = (ContentPlaceHolder)cph.FindControl("PH_Content_Inner");
+            for (int i = 1; i <= DS_Langs.Tables[0].Rows.Count; i++)
+            {
+                if (((HtmlControl)cph.FindControl("ui_Title_" + i.ToString())).Visible)
+                {
+                    ((TextBox)cph.FindControl("txt_Title_" + i.ToString())).Text = row["Title_" + ((Label)cph.FindControl("hdn_Title_LangID_" + i.ToString())).Text].ToString();
+                }
+                if (((HtmlControl)cph.FindControl("ui_Description_" + i.ToString())).Visible)
+                {
+                    ((TextBox)cph.FindControl("txt_Description_" + i.ToString())).Text = row["Description_" + ((Label)cph.FindControl("hdn_Description_LangID_" + i.ToString())).Text].ToString();
+                }
+            }
+            #endregion
+
+            #region Articles-MembershipsTypes
+            foreach (DataRow DR in DSSelectA.Tables[1].Rows)
+            {
+                foreach (RepeaterItem i in rptr_QuizzesMembershipsTypes.Items)
+                {
+                    if (Convert.ToInt32(((Label)i.FindControl("lbl_MembershipType_ID")).Text) == Convert.ToInt32(DR["MembershipType_ID"]))
+                    {
+                        ((HtmlInputCheckBox)i.FindControl("cb_Exists")).Checked = true;
+                        if (Basic.bool_isTrue(DR["isMustToContinue"]))
+                            ((CheckBox)i.FindControl("cb_isMustToContinue")).Checked = true;
+                        if (!Basic.isNULL(DR["AnsweringPeriod"]))
+                            ((TextBox)i.FindControl("txt_AnsweringPeriod")).Text = Convert.ToDouble(DR["AnsweringPeriod"]).ToString();
+                        if (!Basic.isNULL(DR["TrialsAvailable"]))
+                            ((TextBox)i.FindControl("txt_TrialsAvailable")).Text = Convert.ToDouble(DR["TrialsAvailable"]).ToString();
+                        if (!Basic.isNULL(DR["PassMarks%"]))
+                            ((TextBox)i.FindControl("txt_PassMarksPerc")).Text = Convert.ToDouble(DR["PassMarks%"]).ToString();
+                    }
+                }
+            }
+            #endregion
+        }
+    }
+
+    protected void btn_Delete_Click(object sender, EventArgs e)
+    {
+        f_Check_isLoggedIn();
+
+        //-------------------------------------------------------------
+
+        ui_err_DeleteFailed.Visible = false;
+        //-------------------------------------------------
+        try
+        {
+            ref_Basic.DBAcc.CommandExc(@"   
+                                                DELETE  
+                                                FROM    [dbo].[ArticlesStructure] 
+                                                WHERE   [ID]=" + Basic.secureInt(hdn_ID.Text) + @" 
+
+                                    ");
+            //-----
+            if (System.IO.Directory.Exists(Request.MapPath(str_FilesFolder) + "\\" + Basic.secureInt(hdn_ID.Text)))
+            {
+                System.IO.Directory.Delete(Request.MapPath(str_FilesFolder) + "\\" + Basic.secureInt(hdn_ID.Text), true);
+            }
+            //-----
+            f_GoTo_Back(null);
+        }
+        catch
+        {
+            ui_err_DeleteFailed.Visible = true;
+        }
+    }
+
+    protected void f_GetIDret()
+    {
+        if (Request.Params["IDret"] != null && Request.Params["retType"] != null)
+        {
+        }
+    }
+
+    protected void btn_Image_Remove_Click(object sender, EventArgs e)
+    {
+        ref_Basic.DBAcc.CommandExc(@"
+            
+            DECLARE @ID as bigint
+            SET @ID = " + Basic.secureInt(hdn_ID.Text) + @"
+
+            UPDATE  [dbo].[ArticlesStructure]
+            SET     [hasImage] = NULL
+            WHERE   [ID] = @ID
+
+                                    ");
+        //-----
+        System.IO.Directory.Delete(Request.MapPath(str_FilesFolder) + "/" + hdn_ID.Text.Trim() + "/image", true);
+        //-----
+        ui_Image.Visible = false;
+    }
+    protected void ddl_Type_ID_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (ddl_Type_ID.SelectedValue.Trim() == "255")
+        {
+            ui_QuizzesMembershipsTypes.Visible = true;
+        }
+        else
+        {
+            ui_QuizzesMembershipsTypes.Visible = false;
+        }
+    }
+}

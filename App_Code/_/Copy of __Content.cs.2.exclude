@@ -1,0 +1,1389 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+
+using System.Web;
+
+/// <summary>
+/// Summary description for BASE_Page
+/// </summary>
+public class __Content : BASE_Page
+{
+    public __Content()
+    {
+    }
+
+    
+    public string Header_Nav(object _LangID)
+    {
+        string str_Title = "";
+        string str_Nav = "";
+
+
+        //----------------------
+        string str_URL = Request.RawUrl;
+        
+        object obj_LangID=_LangID;
+        if (Basic.isNULL(_LangID))
+        {
+            string str_LangSymb = Basic.f_URL_getLangSymbol(str_URL);
+            obj_LangID = Basic.f_getLangID_FromSymbol(str_LangSymb);
+        }
+
+        string str_ArticleID = Basic.f_URL_getParam(str_URL, "ArticleID");
+        string str_CategoryID = Basic.f_URL_getParam(str_URL, "CategoryID");
+        string str_Srch = Server.UrlDecode(Basic.f_URL_getParam(str_URL, "Srch"));
+        //---------------------
+
+
+
+
+        DataSet DS;
+        DS = ref_Basic.DBAcc.DataSetSel(@"
+
+                    DECLARE @Lang_ID as bigint
+                    SET @Lang_ID = " + Basic.secureInt(_LangID) + @"
+
+                    DECLARE @Article_ID as bigint
+                    SET @Article_ID = " + (!Basic.isNULL(str_ArticleID) ? Basic.secureInt(str_ArticleID) : "NULL") + @"
+
+                    DECLARE @Category_ID as bigint
+                    SET @Category_ID = " + (!Basic.isNULL(str_CategoryID) ? Basic.secureInt(str_CategoryID) : "NULL") + @"
+
+
+                    IF(@Category_ID is NULL)
+                    BEGIN
+
+                        SET @Category_ID=dbo.[f_Articles_CategoryID](@Article_ID)
+
+                    END
+
+
+
+
+                    SELECT dbo.[f_Categories_FullName](@Category_ID,@Lang_ID)
+
+                    SELECT dbo.[f_Articles_Title](@Article_ID,@Lang_ID)
+
+                                        ");
+
+        if (!Basic.isNULL(DS.Tables[0].Rows[0][0]))
+        {
+            foreach (string str in DS.Tables[0].Rows[0][0].ToString().Split(new char[] { '|' }))
+            {
+                str_Nav += @"<li><a>" + str + "</a></li>";
+            }
+            str_Title=DS.Tables[0].Rows[0][0].ToString().Split(new char[] { '|' })[DS.Tables[0].Rows[0][0].ToString().Split(new char[] { '|' }).Length-1];
+        }
+
+        if (!Basic.isNULL(DS.Tables[1].Rows[0][0]))
+        {
+            foreach (string str in DS.Tables[1].Rows[0][0].ToString().Split(new char[] { '|' }))
+            {
+                str_Nav += @"<li><a>" + str + "</a></li>";
+            }
+            str_Title=DS.Tables[1].Rows[0][0].ToString().Split(new char[] { '|' })[DS.Tables[1].Rows[0][0].ToString().Split(new char[] { '|' }).Length-1];
+        }
+
+        //--------------------------
+
+        return @"
+                    <div class='inner-container clearfix'>
+                        <h1>"+str_Title+@"</h1>
+                        <ul class='bread-crumb clearfix'>
+                            "+str_Nav+@"
+                        </ul>
+                    </div>
+                ";
+    }
+
+
+    public string getContent(object _LangID)
+    {
+        string str_retVal = "";
+        //----------------
+
+        string str_URL = Request.RawUrl;
+        
+        string str_ArticleID = Basic.f_URL_getParam(str_URL, "ArticleID");
+        if (str_ArticleID != null)
+        {
+            return Article_HTML(str_ArticleID);
+        }
+
+        string str_CategoryID = Basic.f_URL_getParam(str_URL, "CategoryID");
+        string str_Srch = Server.UrlDecode(Basic.f_URL_getParam(str_URL, "Srch"));
+        if (str_CategoryID != null || str_Srch!=null)
+        {
+            return Articles(str_CategoryID, null, str_Srch);
+        }
+
+        //----------------
+        return str_retVal;
+    }
+
+    public string Articles(object _CategoryID, object _ParentID, object _Srch)
+    {
+        string str_retVal = "";
+
+        //xxxxxxxxxxxxxxxxxxxxxxxxx
+        if(Basic.isNULL(_CategoryID)
+            && Basic.isNULL(_ParentID)
+            && Basic.isNULL(_Srch))
+            return str_retVal;
+        //xxxxxxxxxxxxxxxxxxxxxxxxx
+
+        //---------------------------------------------
+
+        DataSet DS;
+
+        DS = ref_Basic.DBAcc.DataSetSel(@"
+
+                DECLARE @Lang_ID bigint
+                SET @Lang_ID=" + Basic.secureInt(config_Lang_ID) + @"
+
+                DECLARE @User_ID bigint
+                SET @User_ID=" + (!Basic.isNULL(config_User_ID) ? Basic.secureInt(config_User_ID) : "NULL") + @"
+
+                DECLARE @User__Membership_ID bigint
+                SET @User__Membership_ID=" + (!Basic.isNULL(config_Membership_ID) ? Basic.secureInt(config_Membership_ID) : "NULL") + @"
+
+                DECLARE @User_OnAt smalldatetime
+                SET @User_OnAt=dbo.[OnAt-Now]()
+
+
+                SELECT      *,
+                            dbo.[f_Classifications_Name]([Classification_ID],@Lang_ID) as [Classification_Name],
+                            dbo.[f_Classifications_hasImage](Classification_ID) as [Classification_hasImage],
+                            CASE
+                                WHEN [Category_ID] is not NULL THEN dbo.[f_Categories_FullName]([Category_ID],@Lang_ID)
+                                WHEN [Parent_ID] is not NULL THEN dbo.[f_Categories_FullName](
+                                                                        dbo.[f_Articles_CategoryID](
+                                                                            dbo.[f_Articles__ParentID]([Parent_ID],999,0)
+                                                                                                    )
+                                                                        ,@Lang_ID
+                                                                                             )
+                                ELSE NULL
+                                END as [Category_FullName]
+                FROM        (
+                                SELECT  [ID]
+                                        ,dbo.[f_Articles_Title]([ID],@Lang_ID) as [Title]
+                                        ,dbo.[f_Articles_Description]([ID],@Lang_ID) as [Description]
+                                        ,[hasImage]
+                                        ,[Status]
+                                        ,[Category_ID]
+                                        ,[Parent_ID]
+                                        ,[Order]
+                                        ,[Shows]
+                                        ,[Clicks]
+                                        ,[Weight]
+                                        ,CASE 
+                                            WHEN [Weight] is not NULL THEN 1
+                                            ELSE 0
+                                         END as [preOrder],
+                                        ,dbo.[f_Articles__ClassificationID]([ID]) as [Classification_ID]
+                                FROM    [dbo].[Articles]
+                                WHERE   dbo.[f_Articles__isShow](   [ID
+                                                                    ,[From_OnAt
+                                                                    ,[To_OnAt
+                                                                    ,[Status
+                                                                    ,[Category_ID
+                                                                    ,[Parent_ID
+                                                                    ,[isActive]
+                                                                    ,1
+                                                                    ,@User_ID
+                                                                    ,@User__Membership_ID
+                                                                    ,@User_OnAt
+                                                                    ,NULL
+                                                                    ,NULL       )=1 and "
+                                            + (!Basic.isNULL(_CategoryID) ? @" and 
+                                        dbo.[f_Categories_BelongsTo]([Category_ID]," + Basic.secureInt(_CategoryID) + @")=1" : "")
+                                            + (!Basic.isNULL(_ParentID) ? @" and 
+                                        [Parent_ID]=" + Basic.secureInt(_ParentID) : "")
+                                            + (!Basic.isNULL(_Srch) ? @" and 
+                                        [KeyWords] like N'%" + Basic.secureStr(_Srch) + "%'" : "") + @"
+                            ) AS [_]
+                ORDER BY    [preOrder] desc,
+                            (([Shows]*1000)/dbo.[int_Nto1]([Weight])) * [preOrder] asc,
+                            (([Clicks]*1000)/dbo.[int_Nto1]([Weight])) * [preOrder] asc,
+                            [Order] asc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                DECLARE @Category_ID bigint
+                SET @Category_ID=" + (!Basic.isNULL(_CategoryID)?Basic.secureInt(_CategoryID):"NULL")+@"
+
+
+
+                
+                DECLARE @Article_ID bigint
+                SET @Article_ID=" + (!Basic.isNULL(_ParentID)?Basic.secureInt(_ParentID):"NULL") + @"
+
+                WHILE ( @Category_ID is NULL and 
+                        @Article_ID is not NULL     )
+                BEGIN
+
+                    SET @Category_ID=dbo.[f_Articles_CategoryID](@Article_ID)
+                    SET @Article_ID=dbo.[f_Articles_ParentID](@Article_ID)
+
+                END
+
+
+
+                SELECT dbo.[f_Categories_ListStructureTypeID](@Category_ID)
+
+
+                                        ");
+        
+        //---------------------------------------------
+
+        if (!Basic.f_DS_isEmpty(DS))
+        {
+            if (DS.Tables[0].Rows.Count == 1
+                && Basic.isNULL(_Srch))
+            {
+                Response.Redirect("../?ArticleID=" + DS.Tables[0].Rows[0]["ID"].ToString());
+            }
+
+            //-----------------------------
+
+            if (Basic.f_DS_isEmpty(DS, 1))
+            {
+                str_retVal = Articles_ListType4(DS.Tables[0]);
+            }
+            else if (Convert.ToInt32(DS.Tables[1].Rows[0][0]) == 1)
+            {
+                str_retVal = Articles_ListType1(DS.Tables[0]);
+            }
+            else if (Convert.ToInt32(DS.Tables[1].Rows[0][0]) == 2)
+            {
+                str_retVal = Articles_ListType2(DS.Tables[0]);
+            }
+            else if (Convert.ToInt32(DS.Tables[1].Rows[0][0]) == 3)
+            {
+                str_retVal = Articles_ListType3(DS.Tables[0]);
+            }
+            else if (Convert.ToInt32(DS.Tables[1].Rows[0][0]) == 4)
+            {
+                str_retVal = Articles_ListType4(DS.Tables[0]);
+            }
+
+        }
+
+        return str_retVal;
+    }
+    public string Articles_setVals(string _ItemHTML, DataRow _DR)
+    {
+        string ret_Val = _ItemHTML;
+
+        //------------------
+        
+        if (Basic.bool_isTrue(_DR["hasImage"]))
+        {
+            ret_Val = ret_Val.Replace("<!--Image*", "")
+                            .Replace("*Image-->", "");
+            ret_Val = ret_Val.Replace("[--Image_S--]", "../../Photos/Articles/" + _DR["ID"].ToString() + "/image/S.png")
+                            .Replace("[--Image_M--]", "../../Photos/Articles/" + _DR["ID"].ToString() + "/image/M.png")
+                            .Replace("[--Image_L--]", "../../Photos/Articles/" + _DR["ID"].ToString() + "/image/L.png");
+        }
+        if (!Basic.isNULL(_DR["Title"]))
+        {
+            ret_Val = ret_Val.Replace("<!--Title*", "")
+                            .Replace("*Title-->", "");
+            ret_Val = ret_Val.Replace("[--Title--]", _DR["Title"].ToString());
+        }
+        if (!Basic.isNULL(_DR["Description"]))
+        {
+            ret_Val = ret_Val.Replace("<!--Description*", "")
+                            .Replace("*Description-->", "");
+            ret_Val = ret_Val.Replace("[--Description--]", _DR["Description"].ToString());
+        }
+        if (!Basic.isNULL(_DR["Classification_Name"]))
+        {
+            ret_Val = ret_Val.Replace("<!--Classification_Name*", "")
+                            .Replace("*Classification_Name-->", "");
+            ret_Val = ret_Val.Replace("[--Classification_Name--]", _DR["Classification_Name"].ToString());
+        }
+        if (Basic.bool_isTrue(_DR["Classification_hasImage"]))
+        {
+            ret_Val = ret_Val.Replace("<!--Classification_Image*", "")
+                            .Replace("*Classification_Image-->", "");
+            ret_Val = ret_Val.Replace("[--Classification_Image_S--]", "../../Photos/Classifications/" + _DR["Classification_ID"].ToString() + "/image/S.png")
+                            .Replace("[--Classification_Image_M--]", "../../Photos/Classifications/" + _DR["Classification_ID"].ToString() + "/image/M.png")
+                            .Replace("[--Classification_Image_L--]", "../../Photos/Classifications/" + _DR["Classification_ID"].ToString() + "/image/L.png");
+        }
+        ret_Val = ret_Val.Replace("[--From_On--]", Basic.f_Date_format_forList(_DR["From_OnAt"]));
+        ret_Val = ret_Val.Replace("[--Category_FullName--]", _DR["Category_FullName"].ToString());
+        ret_Val = ret_Val.Replace("[--Link_URL--]", Basic_Common.ArticleLink(_DR["ID"], _DR["isShowInMaster"]));
+        ret_Val = ret_Val.Replace("[--Link_Target--]", "");
+
+        //------------------
+
+        return ret_Val;
+    }
+    public string Articles_ListType1(DataTable _DT)
+    {
+        string str_retVal = "";
+
+        //----------------------------
+
+        str_retVal += @"
+                    
+                    <section class='feature-section'>
+                        <div class='auto-container'>
+                            <div class='row'> 
+ 
+                                ";
+        foreach (DataRow DR in _DT.Rows)
+        {
+            str_retVal += @"
+
+
+                                <div class='col-lg-3 col-md-6 feature-block-two'>
+                                    <div class='inner-box'>
+                                            <!--Image*
+                                        <div class='icon-box'>
+                                            <img src='[--Image_S--]' alt=''>
+                                        </div>
+                                            *Image-->
+                                            <!--Title*
+                                        <h4>[--Title--]</h4>
+                                            *Title-->
+                                        <div class='overlay' style='background-image: url([--Image_S--]);'>
+                                                <!--Title*
+                                            <h4>[--Title--]</h4>
+                                                *Title-->
+                                                <!--Description*
+                                            <div class='text'>[--Description--]</div>
+                                                *Description-->
+                                                <!--Link*
+                                            <div class='link-btn'><a [--Link_URL--] [--Link_Target--] class='theme-btn btn-style-five'><span><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='hand-point-up' class='svg-inline--fa fa-hand-point-up fa-w-12' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path fill='currentColor' d='M135.652 0c23.625 0 43.826 20.65 43.826 44.8v99.851c17.048-16.34 49.766-18.346 70.944 6.299 22.829-14.288 53.017-2.147 62.315 16.45C361.878 158.426 384 189.346 384 240c0 2.746-.203 13.276-.195 16 .168 61.971-31.065 76.894-38.315 123.731C343.683 391.404 333.599 400 321.786 400H150.261l-.001-.002c-18.366-.011-35.889-10.607-43.845-28.464C93.421 342.648 57.377 276.122 29.092 264 10.897 256.203.008 242.616 0 224c-.014-34.222 35.098-57.752 66.908-44.119 8.359 3.583 16.67 8.312 24.918 14.153V44.8c0-23.45 20.543-44.8 43.826-44.8zM136 416h192c13.255 0 24 10.745 24 24v48c0 13.255-10.745 24-24 24H136c-13.255 0-24-10.745-24-24v-48c0-13.255 10.745-24 24-24zm168 28c-11.046 0-20 8.954-20 20s8.954 20 20 20 20-8.954 20-20-8.954-20-20-20z'></path></svg></span></a></div>
+                                                *Link-->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                ";
+            str_retVal = Articles_setVals(str_retVal,DR);
+        }
+        str_retVal += @"
+ 
+ 
+ 
+
+                            </div>
+                        </div>
+                    </section>
+
+            ";
+
+        //----------------------------
+
+        return str_retVal;
+    }
+    public string Articles_ListType2(DataTable _DT)
+    {
+        string str_retVal = "";
+
+        //----------------------------
+
+        str_retVal += @"
+                    
+                    <div class='agents-section alternate'>
+                        <div class='auto-container'>
+                            <div class='row'>
+ 
+                                ";
+        foreach (DataRow DR in _DT.Rows)
+        {
+            str_retVal += @"
+
+                                <div class='agent-block col-lg-3 col-md-6 col-sm-12'>
+                                    <div class='inner-box'>
+                                            <!--Image*
+                                        <div class='image-box'>
+                                            <figure class='image'><a [--Link_URL--] [--Link_Target--] ><img src='[--Image_M--]' alt=''></a></figure>
+                                        </div>
+                                            *Image-->
+                                        <div class='info-box'>
+                                                <!--Title*
+                                            <h4 class='name'><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h4>
+                                                *Title-->
+                                                <!--Description*
+                                            <span class='designation'>[--Description--]</span>
+                                                *Description-->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                ";
+            str_retVal = Articles_setVals(str_retVal, DR);
+        }
+        str_retVal += @" 
+
+                            </div>
+                        </div>
+                    </div>
+
+            ";
+
+        //----------------------------
+
+        return str_retVal;
+    }
+    public string Articles_ListType3(DataTable _DT)
+    {
+        string str_retVal = "";
+
+        //----------------------------
+
+        str_retVal += @"
+                    
+                    <section class='news-section'>
+                        <div class='auto-container'>
+                            <div class='row'>        
+ 
+                                ";
+        foreach (DataRow DR in _DT.Rows)
+        {
+            str_retVal += @"
+
+                                <div class='news-block col-lg-4 col-md-6 col-sm-12'>
+                                    <div class='inner-box'>
+                                            <!--Image*
+                                        <div class='image-box'>
+                                            <figure class='image'><a [--Link_URL--] [--Link_Target--] ><img src='[--Image_M--]' alt=''></a></figure>
+                                        </div>
+                                            *Image-->
+                                        <div class='lower-content'>
+                                           <ul class='info'>
+                                                <li><i class='la la-calendar'></i> [--From_On--]</li>
+                                            </ul>
+                                                <!--Title*
+                                            <h3><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h3>
+                                                *Title-->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                ";
+            str_retVal = Articles_setVals(str_retVal, DR);
+        }
+        str_retVal += @"
+
+                            </div>
+                        </div>
+                    </section>
+
+            ";
+
+        //----------------------------
+
+        return str_retVal;
+    }
+    public string Articles_ListType4(DataTable _DT)
+    {
+        string str_retVal = "";
+
+        //----------------------------
+
+        str_retVal += @"
+                    
+                    <section class='property-filter-section'>
+                        <div class='auto-container'>
+                            <!--MixitUp Galery-->
+                            <div class='mixitup-gallery'>
+                                <div class='filter-list row'>
+ 
+                                ";
+        foreach (DataRow DR in _DT.Rows)
+        {
+            str_retVal += @"
+                                    <div class='property-block all mix sale col-lg-4 col-md-6 col-sm-12'>
+                                        <div class='inner-box'>
+                                            <div class='image-box'>
+                                                    <!--Image*
+                                                <figure class='image'><img src='[--Image_M--]' alt=''></figure>
+                                                    *Image-->
+                                                <span class='for'><!--ListIcon_SVG--></span>
+                                                    <!--Classification_Name*
+                                                <span class='featured'>[--Classification_Name--]</span>
+                                                    *Classification_Name-->
+                                                <ul class='info clearfix'>
+                                                    <li><i class='la la-calendar-check-o'></i>[--From_On--]</li>
+                                                </ul>
+                                            </div>
+                                            <div class='lower-content'>
+                                                <ul class='tags'>
+                                                    <li><a>[--Category_FullName--]</a></li>
+                                                </ul>
+                                                    <!--Classification_Image*
+                                                <div class='thumb'><img src='[--Classification_Image_S--]' alt=''></div>
+                                                    *Classification_Image-->
+                                                    <!--Title*
+                                                <h3><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h3>
+                                                    *Title-->
+                                                    <!--Description*
+                                                <div class='lucation'>[--Description--]</div>
+                                                    *Description-->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                ";
+            str_retVal = Articles_setVals(str_retVal, DR);
+        }
+        str_retVal += @"
+ 
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+            ";
+
+        //----------------------------
+
+        return str_retVal;
+    }
+
+
+    public string Article_HTML(object _ArticleID)
+    {
+        return ArticleStructure_HTML(_ArticleID)
+                + Articles(null, _ArticleID, null);
+    }
+    public string ArticleStructure_HTML(object _ArticleID)
+    {
+        string str_retVal = "";
+
+
+        DataSet DS = ref_Basic.DBAcc.DataSetSel(@"
+
+                DECLARE @Lang_ID bigint
+                SET @Lang_ID=" + Basic.secureInt(config_Lang_ID) + @"
+
+                DECLARE @User_ID bigint
+                SET @User_ID=" + (!Basic.isNULL(config_User_ID) ? Basic.secureInt(config_User_ID) : "NULL") + @"
+
+                DECLARE @User__Membership_ID bigint
+                SET @User__Membership_ID=" + (!Basic.isNULL(config_Membership_ID) ? Basic.secureInt(config_Membership_ID) : "NULL") + @"
+
+                DECLARE @User_OnAt smalldatetime
+                SET @User_OnAt=dbo.[OnAt-Now]()
+
+                SELECT      [ID]
+                            ,dbo.[f_ArticlesStructure_Title]([ID],@Lang_ID) as [Title]
+                            ,dbo.[f_ArticlesStructure_Description]([ID],@Lang_ID) as [Description]
+                            ,[Type_ID]
+                            ,[hasImage]
+                            ,[BackColor]
+                            ,[ForeColor]
+                FROM        [dbo].[ArticlesStructure]
+                WHERE       [Article_ID]=" + Basic.secureInt(_ArticleID)+ @" and 
+                            dbo.[f_ArticlesStructure__isShow](  [ID]
+                                                                ,[Article_ID]
+                                                                ,[From_OnAt]
+                                                                ,[To_OnAt]
+                                                                ,[isActive]
+                                                                ,[isDataPassed]
+                                                                ,@User_ID
+                                                                ,@User__Membership_ID
+                                                                ,@User_OnAt
+                                                                ,1                      )=1
+                ORDER BY    [Order] asc
+
+
+
+
+
+
+
+
+
+                
+
+
+                DECLARE @Article_ID bigint
+                SET @Article_ID=" + Basic.secureInt(_ArticleID) + @"
+
+                DECLARE @Category_ID bigint
+
+                WHILE ( @Category_ID is NULL and 
+                        @Article_ID is not NULL     )
+                BEGIN
+
+                    SET @Category_ID=dbo.[f_Articles_CategoryID](@Article_ID)
+                    SET @Article_ID=dbo.[f_Articles_ParentID](@Article_ID)
+
+                END
+
+
+
+
+                SELECT  [ID]
+                        ,[Name*]
+                        ,[isDirectItems]
+                        ,[ListIcon_SVG]
+                        ,[ArticlesStructureType_ID]
+                        ,[ArticlesStructureItem_LinkType]
+                FROM    [dbo].[Categories_Types]
+                WHERE   [ID]=dbo.[f_Categories_ListStructureTypeID](@Category_ID)
+
+                                                ");
+
+        //xxxxxxxxx
+        if(Basic.f_DS_isEmpty(DS))
+            return str_retVal;
+        //xxxxxxxxx
+
+        foreach (DataRow DR in DS.Tables[0].Rows)
+        {
+
+            if (!string.IsNullOrEmpty(str_retVal))
+            {
+                str_retVal += " <div class='clear'></div>   ";
+            }
+
+            //-----------
+
+            #region Form Style
+            string str_Style = "";
+            if (!Basic.isNULL(DR["BackColor"]))
+            {
+                str_Style += "background-color:" + DR["BackColor"].ToString() + ";";
+            }
+            if (!Basic.isNULL(DR["ForeColor"]))
+            {
+                str_Style += "ForeColor:" + DR["ForeColor"].ToString() + ";";
+                str_Style += "Color:" + DR["ForeColor"].ToString() + ";";
+            }
+            if (Basic.bool_isTrue(DR["hasImage"]))
+            {
+                str_Style += "background: url('../../Photos/Articles/" + _ArticleID.ToString() + "/Structure/" + DR["ID"].ToString() + "/image/L.png') no-repeat; background-size: cover; background-clip: border-box;";
+            }
+            #endregion
+
+            //-----------
+
+            #region Form Outer
+            switch (Convert.ToInt32(DR["Type_ID"]))
+            {
+                case 11:
+                    str_retVal += @"
+
+                        <section class='clients-section style-two' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='sponsors-outer'>
+                                    <ul class='sponsors-carousel owl-carousel owl-theme'>
+
+
+
+                                        <!--+Items-->
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                                    ";
+                    break;
+                case 12:
+                    str_retVal+= @"
+
+                        <section class='testimonial-section' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='testimonial-carousel owl-carousel owl-theme'>
+
+
+
+                                        <!--+Items-->
+
+
+
+                                </div>
+
+                            </div>
+                        </section>
+
+                                ";
+                    break;
+                case 13:
+                    str_retVal += @"
+
+                        <div class='agents-section _List_1_' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='agents-carousel owl-carousel owl-theme'>
+
+
+
+                                        <!--+Items-->
+
+
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                                ";
+                    break;
+                case 14:
+                    str_retVal += @"
+
+                        <section class='popular-places-section-two' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                            </div>
+
+                            <div class='popular-places-carousel owl-carousel owl-theme'>
+
+
+
+                                        <!--+Items-->
+
+
+
+
+                            </div>
+
+                        </section>
+
+
+                                ";
+                    break;
+                case 15:
+                    str_retVal += @"
+
+                        <section class='feature-section' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='row'>
+
+
+
+                                        <!--+Items-->
+
+            
+
+                                </div>
+
+                            </div>
+                        </section>
+
+                                ";
+                    break;
+                case 16:
+                    str_retVal += @"
+
+                        <section class='news-section' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='row'>
+
+
+
+                                        <!--+Items-->
+
+            
+        
+                                </div>
+
+                            </div>
+                        </section>
+                                ";
+                    break;
+                case 17:
+                    str_retVal += @"
+
+                        <section class='news-section' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='mixitup-gallery'>
+                                    <div class='filter-list row'>
+
+
+
+                                        <!--+Items-->
+
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                                ";
+                    break;
+                case 18:
+                    str_retVal += @"
+
+                        <section class='property-section-two _List_5_' style='<!--Style-->'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='property-carousel owl-carousel owl-theme'>
+
+
+
+                                        <!--+Items-->
+
+   
+
+
+                                </div>
+
+                            </div>
+                        </section>
+
+                                    ";
+                    break;
+                default:
+                    str_retVal += @"
+
+                        <section class='news-section'>
+                            <div class='auto-container'>
+
+                                <div class='sec-title'>
+                                    <span class='title'>[--Title--]</span>
+                                    <h2>[--Description--]</h2>
+                                </div>
+
+                                <div class='row'>
+                                    <div class='col-lg-12 col-md-12 col-sm-12'>
+
+
+
+
+                                        <!--+Items-->
+
+
+
+
+                                    </div>        
+                                </div>
+                            </div>
+                        </section>
+
+                                    ";
+                    break;
+            }
+            #endregion
+
+            string[] arr_ItemHTML=ArticleStructureItems_HTML(_ArticleID, DR["ID"].ToString(), DR["Type_ID"].ToString(),!Basic.f_DS_isEmpty(DS,1)?DS.Tables[1]:null);
+            str_retVal = str_retVal.Replace("<!--Style-->", str_Style)
+                .Replace("[--Title--]",!Basic.isNULL(DR["Title"])?"<h2 class='-Structure-Title'>"+DR["Title"].ToString()+"</h2>":"")
+                .Replace("[--Description--]", !Basic.isNULL(DR["Description"]) ? "<h6 class='-Structure-Description'>" + DR["Description"].ToString() + "</h6>" : "")
+                .Replace("<!--+Items-->", arr_ItemHTML[0])
+                .Replace("<!--+ItemsSub-->", arr_ItemHTML[1]);
+
+        }
+
+        return str_retVal;
+    }
+    public string[] ArticleStructureItems_HTML(object _ArticleID, object _StructureID, object _StructureType, DataTable _Category_Type)
+    {
+        string[] str_retVal = new string[2];
+        str_retVal[0] = "";
+        str_retVal[1] = "";
+
+        #region Data
+        DataSet DS = ref_Basic.DBAcc.DataSetSel(@"
+
+                DECLARE @Lang_ID bigint
+                SET @Lang_ID=" + config_Lang_ID.ToString()+ @"
+
+                DECLARE @OnAt smalldatetime
+                SET @OnAt=dbo.[OnAt-Now]()
+
+                SELECT      [ID]
+                            ,dbo.[f_ArticlesStructureItems_Title]([ID],@Lang_ID) as [Title]
+                            ,dbo.[f_ArticlesStructureItems_Description]([ID],@Lang_ID) as [Description]
+                            ,dbo.[f_ArticlesStructureItems_Content]([ID],@Lang_ID) as [Content]
+                            ,dbo.[f_ArticlesStructureItems_LinkTxt]([ID],@Lang_ID) as [LinkTxt]
+                            ,[hasImage]
+                            ,[hasImage2]
+                            ,[FileExtension]
+                            ,[Order]
+                            ,[Link_URL]
+                            ,[Link_Target]
+                            ,[Link_Type]
+                            ,[isActive]
+                            ,[by_Admin_ID]
+                FROM        [dbo].[ArticlesStructure_Items]
+                WHERE       [ArticleStructure_ID]=" + Basic.secureInt(_StructureID) + @" and 
+                            dbo.[f_ArticlesStructureItems__isShow]( [ID]
+                                                                    ,[ArticleStructure_ID]
+                                                                    ,[From_OnAt]
+                                                                    ,[To_OnAt]
+                                                                    ,[isActive]
+                                                                    ,1
+                                                                    ,@User_ID
+                                                                    ,@User__Membership_ID
+                                                                    ,@User_OnAt
+                                                                    ,1                      )=1
+                ORDER BY    [Order] asc
+
+                                                ");
+        #endregion
+
+        //xxxxxxxxx
+        if (Basic.f_DS_isEmpty(DS))
+            return str_retVal;
+        //xxxxxxxxx
+
+        foreach (DataRow DR in DS.Tables[0].Rows)
+        {
+
+            #region HTML
+            switch (Convert.ToInt32(_StructureType))
+            {
+                case 1: //Free area
+                    #region xxxxxxxx
+                    str_retVal[0] += "[--Content--]";
+                    #endregion
+                    break;
+                case 2: //Photo
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+
+                                <!--Image*
+                            <img src='[--Image_L--]' class='-FullImage html5lightbox'/>
+                                *Image-->
+    
+                                    ";
+                    #endregion
+                    break;
+                case 3: //Youtube 
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+
+                                <!--Link*
+                            <div class='videoWrapper'>
+                                <iframe width='560' height='349' src='[--Link_URL--]' frameborder='0' allowfullscreen></iframe>
+                            </div>
+                                *Link-->
+
+                                    ";
+                    #endregion
+                    break;
+                case 11: //Multi-carousel-Thumbnails
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+
+                            <li class='slide-item'>
+                                <figure class='image-box'>
+                                <a [--Link_URL--] [--Link_Target--] >
+                                        <!--Image*
+                                    <img src='[--Image_S--]' alt=''>
+                                        *Image-->
+                                </a>
+                                </figure>
+                            </li>
+    
+                                    ";
+                    #endregion
+                    break;
+                case 12: //Multi-carousel-Testimonials
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+                                    
+                            <div class='testimonial-block'>
+                                <div class='inner-box'>
+                                        <!--Image*
+                                    <div class='image-box'>
+                                        <figure class='image'><a [--Link_URL--] [--Link_Target--] ><img src='[--Image_S--]' alt=''></a></figure>
+                                    </div>
+                                        *Image-->
+                                    <div class='content-box'>
+                                            <!--Description*
+                                        <div class='text'>[--Description--]</div>
+                                            *Description-->
+                                        <span class='city'>
+                                                <!--Title*
+                                            [--Title--]
+                                                *Title-->
+                                                <!--Link*
+                                            <a [--Link_URL--] [--Link_Target--] ><i class='-_icon'><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='search' class='svg-inline--fa fa-search fa-w-16' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='currentColor' d='M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z'></path></svg></i></a>
+                                                *Link-->
+                                        </span>
+                                        <span class='icon la la-quote-right'></span>
+                                    </div>
+                                </div>
+                            </div>
+    
+                                    ";
+                    #endregion
+                    break;
+                case 13: //Multi-carousel-Persons
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+
+                            <div class='agent-block'>
+                                <div class='inner-box'>
+                                    <div class='image-box'>
+                                            <!--Image*
+                                        <figure class='image'><a [--Link_URL--] [--Link_Target--] ><img src='[--Image_M--]' alt=''></a></figure>
+                                            *Image-->
+                                    </div>
+                                    <div class='info-box'>
+                                            <!--Title*
+                                        <h4 class='name'><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h4>
+                                            *Title-->
+                                            <!--Description*
+                                        <span class='designation'>[--Description--]</span>
+                                            *Description-->
+                                    </div>
+                                </div>
+                            </div>
+    
+                                    ";
+                    #endregion
+                    break;
+                case 14: //Multi-carousel-with cover
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+                                        
+                            <div class='popular-item-two'>
+                                <div class='inner-box'>
+                                    <div class='image-box'>
+                                            <!--Image*
+                                        <figure class='image'><img src='[--Image_M--]' alt=''></figure>
+                                            *Image-->
+                                        <div class='overlay-box'>
+                                                <!--Description*
+                                            <h3 class='place'><a [--Link_URL--] [--Link_Target--] >New York City</a></h3>
+                                                *Description-->
+                                                <!--Link*
+                                            <div class='view-all'><a [--Link_URL--] [--Link_Target--] ><i class='la flaticon-link'></i></a></div>
+                                                *Link-->
+                                        </div>
+                                    </div>
+                                        <!--Title*
+                                    <div class='info-box'>
+                                        <h4 class='category'><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h4>
+                                    </div>
+                                        *Title-->
+                                </div>
+                            </div>
+    
+                                    ";
+                    #endregion
+                    break;
+                case 15: //Multi-list-compact
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+                                       
+                            <div class='col-lg-3 col-md-6 feature-block-two'>
+                                <div class='inner-box'>
+                                        <!--Image*
+                                    <div class='icon-box'>
+                                        <img src='[--Image_S--]' alt=''>
+                                    </div>
+                                        *Image-->
+                                        <!--Title*
+                                    <h4>[--Title--]</h4>
+                                        *Title-->
+                                    <div class='overlay' style='<!--Image* background-image: url([--Image_S--]); *Image-->'>
+                                            <!--Title*
+                                        <h4>[--Title--]</h4>
+                                            *Title-->
+                                            <!--Description*
+                                        <div class='text'>[--Description--]</div>
+                                            *Description-->
+                                            <!--Link*
+                                        <div class='link-btn'><a [--Link_URL--] [--Link_Target--] class='theme-btn btn-style-five'><span>[--Link_Txt--]</span></a></div>
+                                            *Link-->
+                                    </div>
+                                </div>
+                            </div>
+    
+                                    ";
+                    #endregion
+                    break;
+                case 16: //Multi-list-Half details
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+                                        
+                            <div class='news-block col-lg-4 col-md-6 col-sm-12'>
+                                <div class='inner-box'>
+                                        <!--Image*
+                                    <div class='image-box'>
+                                        <figure class='image'><a [--Link_URL--] [--Link_Target--] ><img src='[--Image_M--]' alt=''></a></figure>
+                                    </div>
+                                        *Image-->
+                                    <div class='lower-content'>
+                                        <ul class='info'>
+                                            <li><i class='la la-calendar'></i> [--From_On--]</li>
+                                        </ul>
+                                            <!--Title*
+                                        <h3><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h3>
+                                            *Title-->
+                                    </div>
+                                </div>
+                            </div>
+    
+                                    ";
+                    #endregion
+                    break;
+                case 17: //Multi-list-Full details
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+                                        
+                            <div class='property-block all mix sale col-lg-4 col-md-6 col-sm-12'>
+                                <div class='inner-box'>
+                                    <div class='image-box'>
+                                            <!--Image*
+                                        <figure class='image'><img src='[--Image_M--]' alt=''></figure>
+                                            *Image-->
+                                        <span class='for'><!--ListIcon_SVG--></span>
+                                            <!--Classification_Name*
+                                        <span class='featured'>[--Classification_Name--]</span>
+                                            *Classification_Name-->
+                                        <ul class='info clearfix'>
+                                            <li><i class='la la-calendar-check-o'></i>[--From_On--]</li>
+                                        </ul>
+                                    </div>
+                                    <div class='lower-content'>
+                                        <ul class='tags'>
+                                            <li><a>[--Category_FullName--]</a></li>
+                                        </ul>
+                                            <!--Classification_Image*
+                                        <div class='thumb'><img src='[--Classification_Image_S--]' alt=''></div>
+                                            *Classification_Image-->
+                                            <!--Title*
+                                        <h3><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h3>
+                                            *Title-->
+                                            <!--Description*
+                                        <div class='lucation'>[--Description--]</div>
+                                            *Description-->
+                                    </div>
+                                </div>
+                            </div>
+    
+                                    ";
+                    #endregion
+                    break;
+                case 18: //Multi-carousel-Full
+                    #region xxxxxxxx
+                    str_retVal[0] += @"
+                                  
+                            <div class='new-property'>
+                            <div class='row'>
+
+                                <div class='content-column col-lg-6 col-md-12 col-sm-12'>
+                                <div class='inner-column'>
+
+                                        <!--Title*
+                                    <h3><a [--Link_URL--] [--Link_Target--] >[--Title--]</a></h3>
+                                        *Title-->
+
+                                        <!--Description*
+                                    <div class='text'>[--Description--]</div>
+                                        *Description-->
+
+                                        <!--Content*
+                                    <div class='text'>[--Content--]</div>
+                                        *Content-->
+
+                                        <!--Link*
+                                    <div class='text'>
+                                        <div class='btn-box'><a [--Link_URL--] [--Link_Target--] class='theme-btn btn-style-one'>[--Link_Txt--]</a></div>
+                                    </div>
+                                        *Link-->
+
+                                </div>
+                                </div>
+
+                                <!--Image*
+                                <div class='image-column col-lg-6 col-md-12 col-sm-12'>
+                                <div class='inner-column'>
+                                    <figure class='image'><img src='[--Image_L--]' alt=''></figure>
+                                </div>
+                                </div>
+                                *Image-->
+
+                            </div>
+                            </div>
+    
+                                    ";
+                    #endregion
+                    break;
+            }
+            #endregion
+
+            #region Vals
+
+            string str_Link_URL = null;
+            if (!Basic.isNULL(DR["Link_URL"]))
+            {
+                str_Link_URL = "href='" + Basic_Common.URLform(DR["Link_URL"].ToString(), config_Lang_Symb) + "'";
+            }
+            else if (!Basic.isNULL(DR["FileExtension"]))
+            {
+                str_Link_URL = "href='../../Photos/Articles/" + _ArticleID.ToString() + "/Structure/" + _StructureID.ToString() + "/Items/" + DR["ID"].ToString() + "/file/_." + DR["FileExtension"].ToString() + "'";
+            }
+            else if (Basic.bool_isTrue(DR["hasImage2"]))
+            {
+                str_Link_URL = "href='[--Image2_L--]'";
+            }
+            else if (Basic.bool_isTrue(DR["hasImage"]))
+            {
+                str_Link_URL = "href='[--Image_L--]'";
+            }
+            str_retVal[0] = str_retVal[0]       .Replace("[--Link_URL--]", !Basic.isNULL(str_Link_URL) ? str_Link_URL : "");
+            if (!Basic.isNULL(str_Link_URL))
+            {
+                str_retVal[0] = str_retVal[0]   .Replace("<!--Link*", "")
+                                                .Replace("*Link-->", "");
+            }
+
+            
+            if (Basic.bool_isTrue(DR["hasImage"]))
+            {
+                str_retVal[0] = str_retVal[0].Replace("<!--Image*", "")
+                                                .Replace("*Image-->", "");
+                str_retVal[0] = str_retVal[0].Replace("[--Image_S--]", "../../Photos/Articles/" + DR["ID"].ToString() + "/image/S.png")
+                                                .Replace("[--Image_M--]", "../../Photos/Articles/" + DR["ID"].ToString() + "/image/M.png")
+                                                .Replace("[--Image_L--]", "../../Photos/Articles/" + DR["ID"].ToString() + "/image/L.png");
+            }
+            if (Basic.bool_isTrue(DR["hasImage2"]))
+            {
+                str_retVal[0] = str_retVal[0].Replace("<!--Image2*", "")
+                                                .Replace("*Image2-->", "");
+                str_retVal[0] = str_retVal[0].Replace("[--Image2_S--]", "../../Photos/Articles/" + DR["ID"].ToString() + "/image2/S.png")
+                                                .Replace("[--Image2_M--]", "../../Photos/Articles/" + DR["ID"].ToString() + "/image2/M.png")
+                                                .Replace("[--Image2_L--]", "../../Photos/Articles/" + DR["ID"].ToString() + "/image2/L.png");
+            }
+            if (!Basic.isNULL(DR["Title"]))
+            {
+                str_retVal[0] = str_retVal[0]   .Replace("<!--Title*", "")
+                                                .Replace("*Title-->", "");
+                str_retVal[0] = str_retVal[0]   .Replace("[--Title--]", DR["Title"].ToString());
+            }
+            if (!Basic.isNULL(DR["Description"]))
+            {
+                str_retVal[0] = str_retVal[0]   .Replace("<!--Description*", "")
+                                                .Replace("*Description-->", "");
+                str_retVal[0] = str_retVal[0]   .Replace("[--Description--]", DR["Description"].ToString());
+            }
+            if (!Basic.isNULL(DR["Content"]))
+            {
+                str_retVal[0] = str_retVal[0]   .Replace("<!--Content*", "")
+                                                .Replace("*Content-->", "");
+                str_retVal[0] = str_retVal[0]   .Replace("[--Content--]", DR["Content"].ToString());
+            }
+            if (!Basic.isNULL(DR["LinkTxt"]))
+            {
+                str_retVal[0] = str_retVal[0]   .Replace("<!--LinkTxt*", "")
+                                                .Replace("*LinkTxt-->", "");
+                str_retVal[0] = str_retVal[0]   .Replace("[--Link_Txt--]", DR["LinkTxt"].ToString());
+            }
+            if (!Basic.isNULL(DR["Classification_Name"]))
+            {
+                str_retVal[0] = str_retVal[0]   .Replace("<!--Classification_Name*", "")
+                                                .Replace("*Classification_Name-->", "");
+                str_retVal[0] = str_retVal[0]   .Replace("[--Classification_Name--]", DR["Classification_Name"].ToString());
+            }
+            if (Basic.bool_isTrue(DR["Classification_hasImage"]))
+            {
+                str_retVal[0] = str_retVal[0]   .Replace("<!--Classification_Image*", "")
+                                                .Replace("*Classification_Image-->", "");
+                str_retVal[0] = str_retVal[0]   .Replace("[--Classification_Image_S--]", "../../Photos/Classifications/" + DR["Classification_ID"].ToString() + "/image/S.png")
+                                                .Replace("[--Classification_Image_M--]", "../../Photos/Classifications/" + DR["Classification_ID"].ToString() + "/image/M.png")
+                                                .Replace("[--Classification_Image_L--]", "../../Photos/Classifications/" + DR["Classification_ID"].ToString() + "/image/L.png");
+            }
+            str_retVal[0] = str_retVal[0]       .Replace("[--From_On--]", Basic.f_Date_format_forList(DR["From_OnAt"]));
+            str_retVal[0] = str_retVal[0]       .Replace("[--Category_FullName--]", DR["Category_FullName"].ToString());
+            str_retVal[0] = str_retVal[0]       .Replace("[--Link_Target--]", !Basic.isNULL(DR["Link_Target"]) ?
+                                                                                (
+                                                                                    Basic.bool_isTrue(DR["Link_Target"]) ?
+                                                                                        "target=_blank"
+                                                                                        :
+                                                                                        "target=_self class='html5lightbox fancybox' rel='group" + _StructureID.ToString() + "'"
+                                                                                )
+                                                                                :
+                                                                                "target=_self");
+            
+            #endregion
+   
+        }
+
+
+
+
+
+
+
+
+        return str_retVal;
+    }
+    public string[] Quiz_HTML(object _StructureID)
+    {
+        string[] str_retVal = new string[2];
+        str_retVal[0] = "";
+        str_retVal[1] = "";
+
+
+
+
+        return str_retVal;
+    }
+}
+

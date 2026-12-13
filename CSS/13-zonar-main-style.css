@@ -1,0 +1,50 @@
+.fixed-column-wrap_title h2 span{color:#faca15;}
+
+@font-face {
+    font-family: 'neuropolmedium';
+    src: url('logo-font/neuropol-webfont.woff2') format('woff2'),
+         url('logo-font/neuropol-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+
+}
+.clear{
+	clear:both;
+}
+.wpb_content_element{
+	margin-bottom:0px!important;
+}
+#respond {
+    margin-top: 40px;
+    float: left;
+    width: 100%;
+}
+
+.comment-title-area.crunchify-text {
+    float: left;
+    margin-right: 10px;
+}
+#reply-title{
+	position:relative;
+}
+.wpcf7{
+	text-align:left;
+}
+.wpcf7 form .wpcf7-response-output{
+    border: none;
+    float: left;
+    padding: 0px;
+}
+/*****themecheck*****/
+.wr-default-page{
+	text-align:left;
+}
+@media only screen and (max-width: 320px) {
+.half-hero-wrap h1 {
+    font-size: 20px;
+    line-height: 32px;
+}
+.grid-carousel-title h3{
+ font-size: 20px;
+}
+}

@@ -1,0 +1,396 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+<html class="no-js" lang="en-US"> 
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="index, follow"/>
+<title>جوايا نور</title>
+<link href="../../CONFIG/_/icon/_.png" rel="icon"/>
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel='dns-prefetch' href='//s.w.org' />        
+<link href="../../font-awesome/css/font-awesome.css" rel="stylesheet">
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<!----><link rel='stylesheet' id='wp-block-library-css'  href='../../CSS/0-style.min.css?ver=5.5.3' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='wp-block-library-theme-css'  href='../../CSS/1-theme.min.css?ver=5.5.3' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='wc-block-vendors-style-css'  href='../../CSS/2-vendors-style.css?ver=3.6.0' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='wc-block-style-css'  href='../../CSS/3-style.css?ver=3.6.0' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='contact-form-7-css'  href='../../CSS/4-styles.css?ver=5.3' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='rs-plugin-settings-css'  href='../../CSS/5-rs6.css?ver=6.3.1' type='text/css' media='all' />
+<style id='rs-plugin-settings-inline-css' type='text/css'>
+#rs-demo-id {}
+</style>
+<!----><link rel='stylesheet' id='woocommerce-layout-css'  href='../../CSS/6-woocommerce-layout.css?ver=4.7.1' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='woocommerce-smallscreen-css'  href='../../CSS/7-woocommerce-smallscreen.css?ver=4.7.1' type='text/css' media='only screen and (max-width: 768px)' />
+<!----><link rel='stylesheet' id='woocommerce-general-css'  href='../../CSS/8-woocommerce.css?ver=4.7.1' type='text/css' media='all' />
+<style id='woocommerce-inline-inline-css' type='text/css'>
+.woocommerce form .form-row .required { visibility: visible; }
+</style>
+<!----><link rel='stylesheet' id='zonar-main-css'  href='../../CSS/9-style.css?ver=5.5.3' type='text/css' media='all' />
+<link rel='stylesheet' id='zonar-plugins-css'  href='../../CSS/10-plugins.css?ver=5.5.3' type='text/css' media='all' />
+<link rel='stylesheet' id='zonar-plugins-2-css'  href='../../CSS/10-plugins-2.css?ver=5.5.3' type='text/css' media='all' />
+<link rel='stylesheet' id='zonar-style-css'  href='../../CSS/11-style.css?ver=5.5.3' type='text/css' media='all' />
+<link rel='stylesheet' id='zonar-color-css'  href='../../CSS/12-color.css?ver=5.5.3' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='zonar-main-style-css'  href='../../CSS/13-zonar-main-style.css?ver=5.5.3' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='zonar-woocommerce-css'  href='../../CSS/14-zonar-woocommerce.css?ver=5.5.3' type='text/css' media='all' />
+<!----><link rel='stylesheet' id='js_composer_front-css'  href='../../CSS/15-js_composer-#.min.css?ver=6.4.2' type='text/css' media='all' />
+<link rel='stylesheet' id='zonar_fonts-css'  href='//fonts.googleapis.com/css?family=Mukta+Vaani%3A200%2C300%2C400%2C500%2C600%2C700%2C800%7CPlayfair+Display%3A400%2C500%2C700%7COswald%3A500%2C700%7CRoboto%3A500&#038;display=swap&#038;ver=1.0.0' type='text/css' media='all' />
+<link rel="stylesheet" type="text/css" href="'../../CSS/loading.css"/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="http://code.jquery.com/mobile/1.1.0/jquery.mobile-1.1.0.min.js"></script>
+<!--<script type='text/javascript' src='../../JS/0-jquery.js?ver=1.12.4-wp' id='jquery-core-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/1-rbtools.min.js?ver=6.3.1' id='tp-tools-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/2-rs6.min.js?ver=6.3.1' id='revmin-js'></script>-->
+<script type='text/javascript' src='../../JS/3-jquery.blockUI.min.js?ver=2.70' id='jquery-blockui-js'></script>
+<!--<script type='text/javascript' src='../../JS/4-add-to-cart.min.js?ver=4.7.1' id='wc-add-to-cart-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/5-woocommerce-add-to-cart.js?ver=6.4.2' id='vc_woocommerce-add-to-cart-js-js'></script>-->
+<noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
+<script type="text/javascript">    function setREVStartSize(e) {
+        //window.requestAnimationFrame(function() {				 
+        window.RSIW = window.RSIW === undefined ? window.innerWidth : window.RSIW;
+        window.RSIH = window.RSIH === undefined ? window.innerHeight : window.RSIH;
+        try {
+            var pw = document.getElementById(e.c).parentNode.offsetWidth,
+						newh;
+            pw = pw === 0 || isNaN(pw) ? window.RSIW : pw;
+            e.tabw = e.tabw === undefined ? 0 : parseInt(e.tabw);
+            e.thumbw = e.thumbw === undefined ? 0 : parseInt(e.thumbw);
+            e.tabh = e.tabh === undefined ? 0 : parseInt(e.tabh);
+            e.thumbh = e.thumbh === undefined ? 0 : parseInt(e.thumbh);
+            e.tabhide = e.tabhide === undefined ? 0 : parseInt(e.tabhide);
+            e.thumbhide = e.thumbhide === undefined ? 0 : parseInt(e.thumbhide);
+            e.mh = e.mh === undefined || e.mh == "" || e.mh === "auto" ? 0 : parseInt(e.mh, 0);
+            if (e.layout === "fullscreen" || e.l === "fullscreen")
+                newh = Math.max(e.mh, window.RSIH);
+            else {
+                e.gw = Array.isArray(e.gw) ? e.gw : [e.gw];
+                for (var i in e.rl) if (e.gw[i] === undefined || e.gw[i] === 0) e.gw[i] = e.gw[i - 1];
+                e.gh = e.el === undefined || e.el === "" || (Array.isArray(e.el) && e.el.length == 0) ? e.gh : e.el;
+                e.gh = Array.isArray(e.gh) ? e.gh : [e.gh];
+                for (var i in e.rl) if (e.gh[i] === undefined || e.gh[i] === 0) e.gh[i] = e.gh[i - 1];
+
+                var nl = new Array(e.rl.length),
+							ix = 0,
+							sl;
+                e.tabw = e.tabhide >= pw ? 0 : e.tabw;
+                e.thumbw = e.thumbhide >= pw ? 0 : e.thumbw;
+                e.tabh = e.tabhide >= pw ? 0 : e.tabh;
+                e.thumbh = e.thumbhide >= pw ? 0 : e.thumbh;
+                for (var i in e.rl) nl[i] = e.rl[i] < window.RSIW ? 0 : e.rl[i];
+                sl = nl[0];
+                for (var i in nl) if (sl > nl[i] && nl[i] > 0) { sl = nl[i]; ix = i; }
+                var m = pw > (e.gw[ix] + e.tabw + e.thumbw) ? 1 : (pw - (e.tabw + e.thumbw)) / (e.gw[ix]);
+                newh = (e.gh[ix] * m) + (e.tabh + e.thumbh);
+            }
+            if (window.rs_init_css === undefined) window.rs_init_css = document.head.appendChild(document.createElement("style"));
+            document.getElementById(e.c).height = newh + "px";
+            window.rs_init_css.innerHTML += "#" + e.c + "_wrapper { height: " + newh + "px }";
+        } catch (e) {
+            console.log("Failure at Presize of Slider:" + e)
+        }
+        //});
+    };</script>
+    <script>
+        function resizeIframe(obj) {
+            obj.style.height = obj.contentWindow.document.documentElement.scrollHeight + 'px';
+        }
+    </script>
+ 
+ <style type="text/css" class="zonar-custom-dynamic-css">
+ 
+ </style>
+ 
+ 
+ <noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript>
+
+
+
+
+
+
+
+    <link href="../../css/XTRA-Pre.css" rel="stylesheet">
+    
+    <asp:ContentPlaceHolder id="head_PRE" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <link href="../../css/XTRA-Post.css" rel="stylesheet">
+        
+    <asp:ContentPlaceHolder id="head_POST" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body data-rsssl=1 class="home page-template page-template-home-page page-template-home-page-php page page-id-13 wp-embed-responsive theme-zonar woocommerce-no-js wpb-js-composer js-comp-ver-6.4.2 vc_responsive">
+
+
+    
+    <asp:ContentPlaceHolder id="Header" runat="server">
+    </asp:ContentPlaceHolder>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+        <div class="loader">
+            <div class="loading-text-container "><span class="loading-text"><strong>تحميل</strong></span> <span class="loader_count">0</span></div>
+            <div class="loader-anim">
+            <img class="-Logo" src="../../CONFIG/ar/Logo-Loading/_.png" />
+            </div>
+            <div class="loader-anim2 color-bg"></div>
+        </div>
+        <div id="main">
+            <header class="main-header">
+				<a href="../" class="logo-holder"><img src="../../CONFIG/ar/Logo-Header/_.png" alt="Zonar"></a>
+                <div class="nav-button but-hol">
+                    <span  class="ncs"></span>
+                    <span class="nos"></span>
+                    <span class="nbs"></span>
+                </div>
+            </header>
+            <aside class="left-header">
+                <span class="lh_dec color-bg"></span>
+                <div class="left-header_social">
+                <ul >
+				    <%= str_SocialInfo %>																						 
+                </ul>
+                </div>
+            </aside>
+            <div class='share-btn color-bg <%= ref_Basic_Common.f_isLoggedIn(false) ? "showshare" : "" %>'>
+            <span>
+            <% 
+                if (ref_Basic_Common.f_isLoggedIn(false))
+                {
+            %>
+            <a class="-Avatar"><ii><%= var_Avatar %></ii></a>
+            <i class="fa fa-user-circle"></i>
+            <% 
+                }
+                else
+                {
+            %>
+            <a href='../Login/?retURL=<%= Server.UrlEncode(Request.RawUrl) %>' class="">
+            سجل معانا
+            <i class="fa fa-user-circle"></i>
+            </a>
+            <% 
+                }
+            %>
+            </span>
+            </div>
+            <!-- share button end-->
+			            <!-- right header-->
+            <div class="hc_dec_color">
+                <div class="page-subtitle"><span></span></div>
+            </div>
+			
+            <!-- right header end-->
+
+
+
+
+
+
+
+
+
+
+            
+            <!-- wrapper  -->
+            <div id="wrapper" class="__wrapper__">
+			<!-- content-holder  -->	
+            
+                <asp:ContentPlaceHolder id="Navigation" runat="server">
+                </asp:ContentPlaceHolder>
+
+             <!-- navigation menu-->
+                
+                <div class="nav-overlay"></div>
+                <!-- navigation menu end  -->				<!-- hero-wrap--> 
+	<!-- content-->
+                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+            
+    <asp:ContentPlaceHolder id="Body" runat="server">
+    </asp:ContentPlaceHolder>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- content end -->
+                
+                
+                
+            <% 
+                if (ref_Basic_Common.f_isLoggedIn(false))
+                {
+            %>	
+			<!-- share-wrapper-->
+                <div class="share-wrapper" style="width: 0px; transform: matrix(1, 0, 0, 1, 0, 0);">
+                    <div class="close-share-btn" style="right: -75px; transform: translate3d(0px, 0px, 0px);"><i class="fal fa-long-arrow-left"></i></div>
+                    <div class="share-container fl-wrap isShare">
+                        <a class="share-icon ajax" style="opacity: 0; transform: matrix(1, 0, 0, 1, 0, 0);" href='../Coins/'><i class="-userSlider-icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="coins" class="svg-inline--fa fa-coins fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M0 405.3V448c0 35.3 86 64 192 64s192-28.7 192-64v-42.7C342.7 434.4 267.2 448 192 448S41.3 434.4 0 405.3zM320 128c106 0 192-28.7 192-64S426 0 320 0 128 28.7 128 64s86 64 192 64zM0 300.4V352c0 35.3 86 64 192 64s192-28.7 192-64v-51.6c-41.3 34-116.9 51.6-192 51.6S41.3 334.4 0 300.4zm416 11c57.3-11.1 96-31.7 96-55.4v-42.7c-23.2 16.4-57.3 27.6-96 34.5v63.6zM192 160C86 160 0 195.8 0 240s86 80 192 80 192-35.8 192-80-86-80-192-80zm219.3 56.3c60-10.8 100.7-32 100.7-56.3v-42.7c-35.5 25.1-96.5 38.6-160.7 41.8 29.5 14.3 51.2 33.5 60 57.2z"></path></svg></i></a>
+                        <a class="share-icon" style="opacity: 0; transform: matrix(1, 0, 0, 1, 0, 0);" href='../User-Info/'><i class="-userSlider-icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="pen" class="svg-inline--fa fa-pen fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M290.74 93.24l128.02 128.02-277.99 277.99-114.14 12.6C11.35 513.54-1.56 500.62.14 485.34l12.7-114.22 277.9-277.88zm207.2-19.06l-60.11-60.11c-18.75-18.75-49.16-18.75-67.91 0l-56.55 56.55 128.02 128.02 56.55-56.55c18.75-18.76 18.75-49.16 0-67.91z"></path></svg></i></a>
+                        <a class="share-icon" style="opacity: 0; transform: matrix(1, 0, 0, 1, 0, 0);" href='../../Control/User/Logout/Default.aspx?isSync=-1&retURL=<%= Server.UrlEncode(Request.RawUrl) %>'><i class="-userSlider-icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="lock" class="svg-inline--fa fa-lock fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"></path></svg></i></a>
+                        <a class="share-icon" style="opacity: 0; transform: matrix(1, 0, 0, 1, 0, 0);"><%= dr_User["Coins"].ToString()%></a>
+                        <a class="share-icon -UserID" style="opacity: 0; transform: matrix(1, 0, 0, 1, 0, 0);"><%= Basic.f_ID__ForUI(config_User_ID) %></a>
+                        <!--<a class="share-icon" style="opacity: 0; transform: matrix(1, 0, 0, 1, 0, 0);"><%= dr_User["Points"].ToString()%></a>-->
+                    </div>
+                </div>
+            <!-- share-wrapper  end -->
+            <% 
+                }
+            %>
+
+            </div>
+            <!--wrapper end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- cursor-->
+									            <div class="element">
+                <div class="element-item" data-mouseback="#F68338" data-mouseborder="#F68338"></div>
+            </div>
+            <!-- cursor end-->          
+        </div>
+        <!-- Main end -->
+	<script type="text/javascript">
+	    (function () {
+	        var c = document.body.className;
+	        c = c.replace(/woocommerce-no-js/, 'woocommerce-js');
+	        document.body.className = c;
+	    })()
+	</script>
+	
+<!--<script type='text/javascript' src='../../JS/6-scripts.js?ver=5.3' id='contact-form-7-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/7-js.cookie.min.js?ver=2.1.4' id='js-cookie-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/8-woocommerce.min.js?ver=4.7.1' id='woocommerce-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/9-cart-fragments.min.js?ver=4.7.1' id='wc-cart-fragments-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/10-postviews-cache.js?ver=1.68' id='wp-postviews-cache-js'></script>-->
+<script type='text/javascript' src='../../JS/11-plugins.js?ver=1.0' id='zonar-plugins-js'></script>
+<script type='text/javascript' src='../../JS/12-scripts.js?ver=1.0' id='zonar-scripts-js'></script>
+<script type='text/javascript' src='../../JS/13-title-replace.js?ver=1.0' id='zonar-title-replace-js'></script>
+<!--<script type='text/javascript' src='../../JS/14-comment-reply.min.js?ver=5.5.3' id='comment-reply-js'></script>-->
+<!--<script type='text/javascript' src='../../JS/15-wp-embed.min.js?ver=5.5.3' id='wp-embed-js'></script>-->
+
+
+
+
+<script>
+    function List__getShow_UserArticleStatus(_ArticleID, _User_MembershipType_ID, _Category__ui_showVisited, _Category__ui_showQuizesDone, _Type) {
+        $('#article_' + _ArticleID.toString() + ' .__userArticleStatus').show();
+        $('#article_' + _ArticleID.toString() + ' .__userArticleStatus').load("../../ajax/List/Article-User-Status/?"
+                                                                            + "ArticleID=" + _ArticleID.toString()
+                                                                            + "&MembershipTypeID=" + _User_MembershipType_ID.toString()
+                                                                            + "&showVisited=" + _Category__ui_showVisited.toString()
+                                                                            + "&showQuizesDone=" + _Category__ui_showQuizesDone.toString()
+                                                                            + "&Type=" + _Type.toString()
+                                                                        , function (responseTxt, statusTxt, xhr) {
+                                                                            if (statusTxt == "success") {
+                                                                            }
+                                                                            if (statusTxt == "error") {
+                                                                            }
+                                                                        });
+    }
+</script>
+
+
+</body>
+</html>

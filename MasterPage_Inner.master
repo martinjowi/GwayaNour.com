@@ -1,0 +1,178 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="MasterPage_Inner.master.cs" Inherits="MasterPage_Inner" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE" Runat="Server">
+    <asp:ContentPlaceHolder id="head_PRE" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+
+<asp:Content ID="Content5" ContentPlaceHolderID="head_POST" Runat="Server">
+    <asp:ContentPlaceHolder id="head_POST" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="Header" Runat="Server">
+<header class="main-header header-style-three">
+                <!--Header Top-->
+        <div class="header-top">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <div class="top-left">
+                      <div class="social-links">
+                        <ul class="social-icon-one">
+                            <%= str_SocialInfo %>
+                            <%= str_Langs_Nav %>
+                        </ul>
+                    </div>
+                    </div>
+                    <div class="top-right clearfix">
+                    <% 
+                        if ((new Basic_Common()).f_isLoggedIn(false))
+                        {
+                    %>
+                        <ul class="clearfix">
+                            <li><a href="../User-Account/"><span class="la la-user"></span> <%= (new Basic_Common()).f_loggedUser_Name().ToString() %></a></li>
+                        </ul>
+                    <% 
+                        }
+                        else
+                        {
+                    %>
+                        <ul class="clearfix">
+                            <li><a href="../User-Login/"><span class="la la-sign-in"></span> Login</a></li>
+                            <li><a href="../User-Login/"><span class="la la-user"></span> Register</a></li>
+                        </ul>
+                    <% 
+                        }
+                    %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Header Top -->
+        <!-- Header Upper -->
+        <div class="header-upper">
+            <div class="auto-container">
+                <div class="clearfix">
+
+                    <div class="logo-outer">
+                        <div class="logo"><a href="../"><img src="../../CONFIG/en/Logo-Header/_.png" alt="" title=""></a></div>
+                    </div>
+                    
+                    <div class="upper-right clearfix">
+
+                    <%= str_ContactInfo_Page %>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Header Upper -->
+
+
+        <!-- Header Lower -->
+        <div class="header-lower">
+            <div class="auto-container">
+                <div class="main-box clearfix">
+                    <div class="nav-outer clearfix">
+                        <!-- Main Menu -->
+                        <nav class="main-menu navbar-expand-md navbar-dark">
+                            <div class="navbar-header">
+                                <!-- Toggle Button -->      
+                                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="icon flaticon-menu-1"></span>
+                                </button>
+                            </div>
+                            
+                            <div class="collapse navbar-collapse clearfix" id="navbarSupportedContent">
+                                <ul class="navigation clearfix">
+                                
+                                    <%= str_Menu_Upper %>
+
+                                </ul>              
+                            </div>
+                        </nav><!-- Main Menu End-->
+                        
+                        <!-- Main Menu End-->
+                        <div class="outer-box">
+
+                            <% 
+                                if (!Basic.isNULL(str_Menu_ContactUs))
+                                {
+                            %>
+                         <div class="btn-box">
+                            <a href="../Contact-Us/" class="theme-btn btn-style-four">
+                                <table border=0 cellpadding=0 cellspacing=0>
+                                <tr>
+                                    <td><i class="-_icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="headset" class="svg-inline--fa fa-headset fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M192 208c0-17.67-14.33-32-32-32h-16c-35.35 0-64 28.65-64 64v48c0 35.35 28.65 64 64 64h16c17.67 0 32-14.33 32-32V208zm176 144c35.35 0 64-28.65 64-64v-48c0-35.35-28.65-64-64-64h-16c-17.67 0-32 14.33-32 32v112c0 17.67 14.33 32 32 32h16zM256 0C113.18 0 4.58 118.83 0 256v16c0 8.84 7.16 16 16 16h16c8.84 0 16-7.16 16-16v-16c0-114.69 93.31-208 208-208s208 93.31 208 208h-.12c.08 2.43.12 165.72.12 165.72 0 23.35-18.93 42.28-42.28 42.28H320c0-26.51-21.49-48-48-48h-32c-26.51 0-48 21.49-48 48s21.49 48 48 48h181.72c49.86 0 90.28-40.42 90.28-90.28V256C507.42 118.83 398.82 0 256 0z"></path></svg></i></td>
+                                    <td><span class="-_txt"><%= str_Menu_ContactUs %></span></td>
+                                </tr>
+                                </table>
+                            </a>
+                         </div>
+                            <%
+                                }
+                            %>
+
+                         <!--Search Box-->
+                         <div class="search-box-outer">
+                            <div class="dropdown">
+                                <button class="search-box-btn dropdown-toggle" type="button" id="dropdownMenu3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="la la-search"></span></button>
+                                <ul class="dropdown-menu pull-right search-panel" aria-labelledby="dropdownMenu3">
+                                    <li class="panel-outer">
+                                        <div class="form-container">
+                                            <form method="get" action="../Page/Default.aspx">
+                                                <div class="form-group">
+                                                    <input type="search" name="Srch" value="" placeholder="Search Here" required>
+                                                    <button type="submit" class="search-btn"><span class="la la-search"></span></button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--End Header Lower-->
+
+    <!-- Sticky Header  -->
+    <div class="sticky-header">
+        <div class="auto-container clearfix">
+            <!--Logo-->
+            <div class="logo pull-left">
+                <a href="../" title=""><img src="../../CONFIG/en/Logo-Header/_.png" alt="" title=""></a>
+            </div>
+            <!--Right Col-->
+            <div class="pull-right">
+               <!-- Main Menu -->
+                <nav class="main-menu">
+                <div class="navbar-collapse show collapse clearfix">
+                    <ul class="navigation clearfix">
+                    
+                        <%=  str_Menu_Sticky %>  
+
+                    </ul>
+                </div>
+                </nav><!-- Main Menu End-->
+            </div>
+        </div>
+    </div><!-- End Sticky Menu -->
+</header>
+
+
+    <asp:ContentPlaceHolder id="Header" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="Body" Runat="Server">
+    <asp:ContentPlaceHolder id="Body" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content ID="Content4" ContentPlaceHolderID="Footer" Runat="Server">
+    <asp:ContentPlaceHolder id="Footer" runat="server">
+    </asp:ContentPlaceHolder>
+</asp:Content>
+

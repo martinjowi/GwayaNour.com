@@ -1,0 +1,161 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/cp/MasterPage.master" AutoEventWireup="true" CodeFile="../Code/MasterPage.master.cs" Inherits="MasterPage" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
+    <title>Administration</title>
+    <link href="../CSS/extra.css" type="text/css" rel="stylesheet" media="screen"/>
+<asp:ContentPlaceHolder id="head" runat="server"></asp:ContentPlaceHolder>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="Menu_Side" Runat="Server">
+<ul id="ui_menu_Side" class="menu">
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[1])
+            || Basic.bool_isTrue(config_AdminsPrivileges[2]))
+        {
+    %>
+<li><a class="children">Settings</a>
+    <ul>
+        <% 
+            if (Basic.bool_isTrue(config_AdminsPrivileges[1]))
+            {
+        %>
+    <li><a href="../Organizations/?T=1">Organizations</a></li>
+    <li><a href="../Admins/?T=1">Admins</a></li>
+        <% 
+            }
+        %>
+    <li><a href="../Categories/?T=1">Categories</a></li>    
+        <% 
+            if (Basic.bool_isTrue(config_AdminsPrivileges[1]))
+            {
+        %>
+    <li><a href="../Points-Levels/?T=1">Points Levels</a></li>
+        <% 
+            }
+        %>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[2]))
+        {
+    %>
+<li><a class="children">Content</a>
+    <ul>
+        <li><a href="../CustomSlots-Articles/">Main</a></li>
+        <li><a href="../Articles/">Articles</a></li>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[3])
+            || Basic.bool_isTrue(config_AdminsPrivileges[6]))
+        {
+    %>
+<li><a class="children">Users</a>
+    <ul>
+        <li><a href="../Users/?T=1">List</a></li>
+        <li><a href="../Users-Articles/">Articles Visited</a></li>
+        <li><a href="../Users-Quizzes/">Quizzes Answers</a></li>
+        <li><a href="../Users-CoinsUpdates/">Coins Used</a></li>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[1]))
+        {
+    %>
+<li><a class="children">Tools</a>
+    <ul>
+        <li><a href="../ADs/">Notifications</a></li>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+</ul>
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="Menu_Left" Runat="Server">
+<ul class="list-unstyled category_menu">
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[1])
+            || Basic.bool_isTrue(config_AdminsPrivileges[2]))
+        {
+    %>
+<li><a class="children">Settings</a>
+    <ul>
+        <% 
+            if (Basic.bool_isTrue(config_AdminsPrivileges[1]))
+            {
+        %>
+    <li><a href="../Organizations/?T=1">Organizations</a></li>
+    <li><a href="../Admins/?T=1">Admins</a></li>
+        <% 
+            }
+        %>
+    <li><a href="../Categories/?T=1">Categories</a></li>    
+        <% 
+            if (Basic.bool_isTrue(config_AdminsPrivileges[1]))
+            {
+        %>
+    <li><a href="../Points-Levels/?T=1">Points Levels</a></li>
+        <% 
+            }
+        %>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[2]))
+        {
+    %>
+<li><a class="children">Content</a>
+    <ul>
+        <li><a href="../CustomSlots-Articles/">Main</a></li>
+        <li><a href="../Articles/">Articles</a></li>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[3])
+            || Basic.bool_isTrue(config_AdminsPrivileges[6]))
+        {
+    %>
+<li><a class="children">Users</a>
+    <ul>
+        <li><a href="../Users/?T=1">List</a></li>
+        <li><a href="../Users-Articles/">Articles Visited</a></li>
+        <li><a href="../Users-Quizzes/">Quizzes Answers</a></li>
+        <li><a href="../Users-CoinsUpdates/">Coins Used</a></li>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+    <% 
+        if (Basic.bool_isTrue(config_AdminsPrivileges[1]))
+        {
+    %>
+<li><a class="children">Tools</a>
+    <ul>
+        <li><a href="../ADs/">Notifications</a></li>
+    </ul>
+</li>
+    <% 
+        }
+    %>
+</ul>
+</asp:Content>
+<asp:Content ID="Content4" ContentPlaceHolderID="PH_Content_Main" Runat="Server">
+<asp:ContentPlaceHolder id="PH_Content_Inner" runat="server"></asp:ContentPlaceHolder>
+</asp:Content>
+

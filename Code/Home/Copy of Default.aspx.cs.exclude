@@ -1,0 +1,678 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class Home_Default : __Content
+{
+    public string str_Board = null;
+    public string str_Certificates = null;
+    public string str_Speakers = null;
+    public string str_Videos = null;
+    public string str_PhotoGalleries = null;
+    public string str_Latest = null;
+    public string str_Testimonials = null;
+    public string str_Partners = null;
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        formContent();
+        getContent();
+    }
+
+    public void formContent()
+    {
+        string str_CatIDs = "";
+
+
+        //----------------------
+        string str_URL = Request.RawUrl;
+
+        string str_ArticleID = Basic.f_URL_getParam(str_URL, "ArticleID");
+        string str_CategoryID = Basic.f_URL_getParam(str_URL, "CategoryID");
+        string str_Srch = HttpContext.Current.Server.UrlDecode(Basic.f_URL_getParam(str_URL, "Srch"));
+        //---------------------
+
+
+        string str_SQL = "";
+        DataSet DS = null;
+
+        #region DATA
+        str_SQL += @"
+
+            DECLARE @Lang_ID bigint
+            SET @Lang_ID=" + Basic.secureInt(config_Lang_ID) + @"
+
+            DECLARE @User_ID bigint
+            SET @User_ID=" + (!Basic.isNULL(config_User_ID) ? Basic.secureInt(config_User_ID) : "NULL") + @"
+
+            DECLARE @User_MembershipType_ID bigint
+            SET @User_MembershipType_ID=" + (!Basic.isNULL(config_MembershipType_ID) ? Basic.secureInt(config_MembershipType_ID) : "NULL") + @"
+
+            DECLARE @User_OnAt smalldatetime
+            SET @User_OnAt=dbo.[OnAt-Now]()
+
+                    ";
+
+        #region Board
+        str_SQL +=@"
+
+            SELECT      [ID]
+                        ,dbo.[f_CustomSlotsArticles_Title]([ID]," + config_Lang_ID.ToString() + @") as [Title]
+                        ,dbo.[f_CustomSlotsArticles_Description]([ID]," + config_Lang_ID.ToString() + @") as [Description]
+                        ,dbo.[f_CustomSlotsArticles_Content]([ID]," + config_Lang_ID.ToString() + @") as [Content]
+                        ,[CustomSlot_ID]
+                        ,[hasImage]
+                        ,[SVG]
+                        ,[Link_URL]
+                        ,[Link_Target]
+            FROM        [dbo].[CustomSlots_Articles]
+            WHERE       [CustomSlot_ID]=3 and 
+                        [isHPshow]=1 and 
+                        dbo.[f_CustomSlotsArticles__isShow](    [ID]
+                                                                ,[CustomSlot_ID]
+                                                                ,[From_OnAt]
+                                                                ,[To_OnAt]
+                                                                ,[isActive]
+                                                                ,1
+                                                                ,@User_ID
+                                                                ,@User_MembershipType_ID
+                                                                ,@User_OnAt            )=1
+            ORDER BY    [Order] asc   
+
+                    ";
+        #endregion
+
+        #region Certificates
+        str_SQL +=@"
+
+            SELECT      [ID],
+                        [hasImage],
+                        dbo.[f_Certificates_Title]([ID],@Lang_ID) as [Name],
+                        dbo.[f_Certificates_Description]([ID],@Lang_ID) as [Description],
+                        dbo.[F_CertificatesMemberships__SUM_Names]([ID],@Lang_ID,999) as [Memberships],
+                        dbo.[f_CertificatesArticles__COUNT]([ID]) as [Articles],
+                        dbo.[f_CertificatesQuizzes__COUNT]([ID]) as [Quizzes]
+            FROM        [dbo].[Certificates]
+            WHERE       [isShowInHP]=1 and 
+                        dbo.[f_Certificates__isShow](   [ID]
+                                                        ,[From_On]
+                                                        ,[To_On]
+                                                        ,[isActive]
+                                                        ,1
+                                                        ,@User_ID
+                                                        ,@User_MembershipType_ID
+                                                        ,@User_OnAt                )=1
+            ORDER BY    [From_On] asc
+
+                    ";
+        #endregion
+        
+        #region Speakers
+        str_SQL += @"
+
+            SELECT      *,
+                        dbo.[f_Classifications_Name]([ID],@Lang_ID) as [Name],
+                        dbo.[f_Classifications_Description]([ID],@Lang_ID) as [Description]
+            FROM        (   SELECT  [Classification_ID]
+                                    ,[Order]
+                            FROM    [dbo].[CustomSlots-Classifications-Refs]
+                            WHERE   [CustomSlot_ID]=13 and 
+                                    dbo.[f_CustomSlotsClassificationsRefs__isShow]( [ID]
+                                                                                    ,[Classification_ID]
+                                                                                    ,[From_OnAt]
+                                                                                    ,[To_OnAt]
+                                                                                    ,[isActive]
+                                                                                    ,1
+                                                                                    ,@User_ID
+                                                                                    ,@User_MembershipType_ID
+                                                                                    ,@User_OnAt
+                                                                                    ,1                      )=1 ) AS [CustomSlots-Classifications-Refs] 
+                        INNER JOIN dbo.Classifications 
+                            ON [CustomSlots-Classifications-Refs].[Classification_ID] = dbo.[Classifications].[ID]
+            WHERE       dbo.[f_Classifications__isShow](    [ID]
+                                                            ,[isActive]
+                                                            ,1
+                                                            ,@User_ID
+                                                            ,@User_MembershipType_ID
+                                                            ,@User_OnAt            )=1
+            ORDER BY    [CustomSlots-Classifications-Refs].[Order] asc 
+
+                    ";
+        #endregion
+
+        #region Videos
+        str_SQL += @"
+
+            SELECT      *,
+                        dbo.[f_Articles_Title]([ID],@Lang_ID) as [Name],
+                        dbo.[f_Articles_Description]([ID],@Lang_ID) as [Description],
+                        dbo.[f_Classifications_FullName]([Classification_ID],@Lang_ID) as [Classifications_FullName],
+                        dbo.[f_Classifications_hasImage]([Classification_ID]) as [Classifications_hasImage],
+                        dbo.[f_CategoriesTypes_ListIconSVG] (
+                                dbo.[f_Categories_TypeID]([Categories__ParentID])
+                                                            ) as [ListIconSVG],
+                        dbo.[f_Categories_FullName]([Category_ID],@Lang_ID) as [Categories_FullName]
+            FROM        (
+                            SELECT  *,
+                                    dbo.[f_Articles__ClassificationID]([ID]) as [Classification_ID],
+                                    dbo.[f_Categories__ParentID]([Category_ID],999,0) as [Categories__ParentID]
+                            FROM    (   SELECT  [Article_ID]
+                                                ,[Order] as [CustomSlots_Order]
+                                        FROM    [dbo].[CustomSlots-Articles-Refs]
+                                        WHERE   [CustomSlot_ID]=14 and 
+                                                dbo.[f_CustomSlotsArticlesRefs__isShow](    [ID]
+                                                                                            ,[Article_ID]
+                                                                                            ,[From_OnAt]
+                                                                                            ,[To_OnAt]
+                                                                                            ,[isActive]
+                                                                                            ,1
+                                                                                            ,@User_ID
+                                                                                            ,@User_MembershipType_ID
+                                                                                            ,@User_OnAt
+                                                                                            ,1                      )=1 ) AS [CustomSlots-Articles-Refs]
+                                    INNER JOIN dbo.Articles  
+                                        ON [CustomSlots-Articles-Refs].[Article_ID] = dbo.[Articles].[ID]
+                            WHERE   dbo.[f_Articles__isShow](   [ID]
+                                                                ,[From_OnAt]
+                                                                ,[To_OnAt]
+                                                                ,[Status]
+                                                                ,[Category_ID]
+                                                                ,[Parent_ID]
+                                                                ,[isActive]
+                                                                ,1
+                                                                ,@User_ID
+                                                                ,@User_MembershipType_ID
+                                                                ,@User_OnAt
+                                                                ,NULL
+                                                                ,NULL               )=1
+                        ) AS [_]
+            ORDER BY    [CustomSlots_Order] asc 
+
+                    ";
+        #endregion
+        
+        #region Photogalleries
+        str_SQL += @"
+
+            SELECT      *,
+                        dbo.[f_Articles_Title]([ID],@Lang_ID) as [Name],
+                        dbo.[f_Articles_Description]([ID],@Lang_ID) as [Description],
+                        dbo.[f_ArticlesStructure__ArticlesStructureItemsID_1st] (
+                                [ArticlesStructureID_1st]
+                                ,@User_ID
+                                ,@User_MembershipType_ID
+                                ,@User_OnAt
+                                                                                ) as [ArticlesStructureItemsID_1st],
+                        dbo.[f_ArticlesStructure__ArticlesStructureItems_COUNT](  
+                                dbo.[f_Articles__ArticlesStructureID_1st] (
+                                       [ID]
+                                      ,NULL
+                                      ,@User_ID
+                                      ,@User_MembershipType_ID
+                                      ,@User_OnAt
+                                                                        )
+                                ,@User_ID
+                                ,@User_MembershipType_ID
+                                ,@User_OnAt
+                                                                                ) as [ArticlesStructureItemsID_COUNT]
+            FROM        (
+                            SELECT      *,
+                                        dbo.[f_Articles__ArticlesStructureID_1st](   
+                                                [ID]
+                                                ,NULL
+                                                ,@User_ID
+                                                ,@User_MembershipType_ID
+                                                ,@User_OnAt
+                                                                                ) as [ArticlesStructureID_1st]
+                            FROM        (   SELECT  [Article_ID]
+                                                    ,[Order] as [CustomSlots_Order]
+                                            FROM    [dbo].[CustomSlots-Articles-Refs]
+                                            WHERE   [CustomSlot_ID]=15 and 
+                                                    dbo.[f_CustomSlotsArticlesRefs__isShow](    [ID]
+                                                                                                ,[Article_ID]
+                                                                                                ,[From_OnAt]
+                                                                                                ,[To_OnAt]
+                                                                                                ,[isActive]
+                                                                                                ,1
+                                                                                                ,@User_ID
+                                                                                                ,@User_MembershipType_ID
+                                                                                                ,@User_OnAt
+                                                                                                ,1                      )=1 ) AS [CustomSlots-Articles-Refs]
+                                        INNER JOIN dbo.Articles  
+                                            ON [CustomSlots-Articles-Refs].[Article_ID] = dbo.[Articles].[ID]
+                            WHERE       dbo.[f_Articles__isShow](   [ID]
+                                                                    ,[From_OnAt]
+                                                                    ,[To_OnAt]
+                                                                    ,[Status]
+                                                                    ,[Category_ID]
+                                                                    ,[Parent_ID]
+                                                                    ,[isActive]
+                                                                    ,1
+                                                                    ,@User_ID
+                                                                    ,@User_MembershipType_ID
+                                                                    ,@User_OnAt
+                                                                    ,NULL
+                                                                    ,NULL               )=1
+                        ) AS [_]
+            ORDER BY    [CustomSlots_Order] asc 
+
+                    ";
+        #endregion
+
+        #region Latest Articles
+        str_SQL += @"
+
+            SELECT      *,
+                        dbo.[f_Articles_Title]([ID],@Lang_ID) as [Name],
+                        dbo.[f_Articles_Description]([ID],@Lang_ID) as [Description]
+            FROM        (   SELECT  [Article_ID]
+                                    ,[Order] as [CustomSlots_Order]
+                            FROM    [dbo].[CustomSlots-Articles-Refs]
+                            WHERE   [CustomSlot_ID]=16 and 
+                                    dbo.[f_CustomSlotsArticlesRefs__isShow](    [ID]
+                                                                                ,[Article_ID]
+                                                                                ,[From_OnAt]
+                                                                                ,[To_OnAt]
+                                                                                ,[isActive]
+                                                                                ,1
+                                                                                ,@User_ID
+                                                                                ,@User_MembershipType_ID
+                                                                                ,@User_OnAt
+                                                                                ,1                      )=1 ) AS [CustomSlots-Articles-Refs]
+                        INNER JOIN dbo.Articles  
+                            ON [CustomSlots-Articles-Refs].[Article_ID] = dbo.[Articles].[ID]
+            WHERE       dbo.[f_Articles__isShow](   [ID]
+                                                    ,[From_OnAt]
+                                                    ,[To_OnAt]
+                                                    ,[Status]
+                                                    ,[Category_ID]
+                                                    ,[Parent_ID]
+                                                    ,[isActive]
+                                                    ,1
+                                                    ,@User_ID
+                                                    ,@User_MembershipType_ID
+                                                    ,@User_OnAt
+                                                    ,NULL
+                                                    ,NULL               )=1
+            ORDER BY    [CustomSlots_Order] asc 
+
+                    ";
+        #endregion
+
+        #region Testimonials
+        str_SQL += @"
+
+            SELECT      [ID]
+                        ,dbo.[f_CustomSlotsArticles_Title]([ID]," + config_Lang_ID.ToString() + @") as [Title]
+                        ,dbo.[f_CustomSlotsArticles_Description]([ID]," + config_Lang_ID.ToString() + @") as [Description]
+                        ,[CustomSlot_ID]
+                        ,[hasImage]
+                        ,[SVG]
+                        ,[Link_URL]
+                        ,[Link_Target]
+            FROM        [dbo].[CustomSlots_Articles]
+            WHERE       [CustomSlot_ID]=17 and 
+                        dbo.[f_CustomSlotsArticles__isShow](    [ID]
+                                                                ,[CustomSlot_ID]
+                                                                ,[From_OnAt]
+                                                                ,[To_OnAt]
+                                                                ,[isActive]
+                                                                ,1
+                                                                ,@User_ID
+                                                                ,@User_MembershipType_ID
+                                                                ,@User_OnAt            )=1
+            ORDER BY    [Order] asc   
+
+                    ";
+        #endregion
+
+        #region Partners
+        str_SQL += @"
+
+            SELECT      [ID]
+                        ,dbo.[f_CustomSlotsArticles_Title]([ID]," + config_Lang_ID.ToString() + @") as [Title]
+                        ,dbo.[f_CustomSlotsArticles_Description]([ID]," + config_Lang_ID.ToString() + @") as [Description]
+                        ,[CustomSlot_ID]
+                        ,[hasImage]
+                        ,[SVG]
+                        ,[Link_URL]
+                        ,[Link_Target]
+            FROM        [dbo].[CustomSlots_Articles]
+            WHERE       [CustomSlot_ID]=18 and 
+                        dbo.[f_CustomSlotsArticles__isShow](    [ID]
+                                                                ,[CustomSlot_ID]
+                                                                ,[From_OnAt]
+                                                                ,[To_OnAt]
+                                                                ,[isActive]
+                                                                ,1
+                                                                ,@User_ID
+                                                                ,@User_MembershipType_ID
+                                                                ,@User_OnAt            )=1
+            ORDER BY    [Order] asc   
+
+                    ";
+        #endregion
+
+
+        DS = ref_Basic.DBAcc.DataSetSel(str_SQL);
+        #endregion
+
+
+
+
+
+        #region Form Board
+        if (!Basic.f_DS_isEmpty(DS, 0))
+        {
+            str_Board = "";
+            foreach (DataRow DR in DS.Tables[0].Rows)
+            {
+                str_Board += @"
+
+                                <div class='agent-block'>
+                                    <div class='inner-box'>"
+
+                                            + (Basic.bool_isTrue(DR["hasImage"])?@"
+                                        <div class='image-box'>
+                                            <figure class='image'>
+                                            <a [--Link_URL--] [--Link_Target--] >
+                                                <img src='../../Photos/CustomSlots-Articles/"+DR["ID"].ToString()+@"/Image/M.png'>
+                                            </a>
+                                            </figure>
+                                        </div>
+                                                                            ":"") + @"
+                                        <div class='info-box'>"
+                                                + (!Basic.isNULL(DR["Title"]) ? @"
+                                            <h4 class='name'><a [--Link_URL--] [--Link_Target--] >" + DR["Title"].ToString() + "</a></h4>" : "")
+                                                + (!Basic.isNULL(DR["Description"]) ? @"
+                                            <span class='designation'><br/></span>
+                                            <ul class='social-links'><li>" + DR["Description"].ToString() + "</li></ul>" : "") + @"
+                                        </div>
+                                    </div>
+                                </div>
+
+                            ";
+                str_Board = str_Board.Replace(  "[--Link_URL--]",
+                                                (
+                                                    !Basic.isNULL(DR["Link_URL"]) ? 
+                                                        ("href='" + Basic_Common.URLform(DR["Link_URL"].ToString(), config_Lang_Symb) + "'") 
+                                                        : 
+                                                        (
+                                                            !Basic.isNULL(DR["Content"])?
+                                                                "href='../Board-Details/?ID=" + DR["ID"].ToString()+"'"
+                                                                :
+                                                                ""
+                                                        )
+                                                )
+                                            )
+                                            .Replace("[--Link_Target--]", Basic.bool_isTrue(DR["Link_Target"]) ? "target=_blank" : "");
+            }
+        }
+        #endregion
+
+        #region Form Certificates
+        if (!Basic.f_DS_isEmpty(DS, 1))
+        {
+            str_Certificates = "";
+            foreach (DataRow DR in DS.Tables[1].Rows)
+            {
+                str_Certificates += @"
+
+                                <div class='new-property'>
+                                    <div class='row'>
+                                        <!-- Content Column -->
+                                        <div class='content-column col-lg-6 col-md-12 col-sm-12'>
+                                        <div class='inner-column'>
+                                        <h3><a [--Link_URL--] >" +DR["Name"].ToString()+@"</a></h3>"
+
+                                            +(!Basic.isNULL(DR["Description"])?@"
+                                        <div class='text'>" + DR["Description"] .ToString()+ "</div>" : "") + @"
+       
+                                        <div class='text'>
+                                        <ul class='property-info clearfix'>"
+
+                                                    + (!Basic.isNULL(DR["Memberships"]) && Convert.ToInt32(DR["Memberships"]) > 0 ? @"
+                                            <li><i class='-_icon'><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='id-badge' class='svg-inline--fa fa-id-badge fa-w-12' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path fill='currentColor' d='M336 0H48C21.5 0 0 21.5 0 48v416c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48zM144 32h96c8.8 0 16 7.2 16 16s-7.2 16-16 16h-96c-8.8 0-16-7.2-16-16s7.2-16 16-16zm48 128c35.3 0 64 28.7 64 64s-28.7 64-64 64-64-28.7-64-64 28.7-64 64-64zm112 236.8c0 10.6-10 19.2-22.4 19.2H102.4C90 416 80 407.4 80 396.8v-19.2c0-31.8 30.1-57.6 67.2-57.6h5c12.3 5.1 25.7 8 39.8 8s27.6-2.9 39.8-8h5c37.1 0 67.2 25.8 67.2 57.6v19.2z'></path></svg></i> "+DR["Memberships"].ToString()+" </li>" : "")
+
+                                                    + (!Basic.isNULL(DR["Articles"]) && Convert.ToInt32(DR["Articles"]) > 0 ? @"
+                                            <li><i class='-_icon'><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='copy' class='svg-inline--fa fa-copy fa-w-14' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='currentColor' d='M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z'></path></svg></i> " +DR["Articles"].ToString()+" </li>" : "")
+
+                                                    + (!Basic.isNULL(DR["Quizzes"]) && Convert.ToInt32(DR["Quizzes"]) > 0 ? @"
+                                            <li><i class='-_icon'><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='clipboard-check' class='svg-inline--fa fa-clipboard-check fa-w-12' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path fill='currentColor' d='M336 64h-80c0-35.3-28.7-64-64-64s-64 28.7-64 64H48C21.5 64 0 85.5 0 112v352c0 26.5 21.5 48 48 48h288c26.5 0 48-21.5 48-48V112c0-26.5-21.5-48-48-48zM192 40c13.3 0 24 10.7 24 24s-10.7 24-24 24-24-10.7-24-24 10.7-24 24-24zm121.2 231.8l-143 141.8c-4.7 4.7-12.3 4.6-17-.1l-82.6-83.3c-4.7-4.7-4.6-12.3.1-17L99.1 285c4.7-4.7 12.3-4.6 17 .1l46 46.4 106-105.2c4.7-4.7 12.3-4.6 17 .1l28.2 28.4c4.7 4.8 4.6 12.3-.1 17z'></path></svg></i> "+DR["Quizzes"].ToString()+" </li>" : "") + @"
+
+                                        </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                "
+
+                                    + (Basic.bool_isTrue(DR["hasImage"]) ? @"
+                                <div class='image-column col-lg-6 col-md-12 col-sm-12'>
+                                    <div class='inner-column'>
+                                    <figure class='image'><img src='../../Photos/Certificates/"+DR["ID"].ToString()+@"/Image/L.png' alt=''></figure>
+                                </div>" : "") + @"
+
+                                </div>
+                                </div>
+                                </div>
+
+                            ";
+            }
+        }
+        #endregion
+
+        #region Form Speakers
+        if (!Basic.f_DS_isEmpty(DS, 2))
+        {
+            str_Speakers = "";
+            foreach (DataRow DR in DS.Tables[2].Rows)
+            {
+                str_Speakers += @"
+
+                                <div class='col-lg-3 col-md-6 feature-block-two'>
+                                    <div class='inner-box'>
+                                        <div class='icon-box'>"
+                                                + (Basic.bool_isTrue(DR["hasImage"]) ? @"
+                                            <img src='../../Photos/Classifications/"+DR["ID"].ToString()+@"/S.png' alt=''>" : "") + @"
+                                        </div>
+                                        <h4>Houses</h4>
+                                        <div class='overlay' style='" + (Basic.bool_isTrue(DR["hasImage"]) ? "background-image: url(../../Photos/Classifications/" + DR["ID"].ToString() + @"/S.png);" : "") + @"'>
+                                            <h4>"+DR["Name"].ToString()+@"</h4>
+                                            <div class='text'>"+DR["Description"].ToString()+ @"</div>
+                                            <div class='link-btn'><a href='../../Speakers-Details/?ID="+DR["ID"].ToString()+@"' class='theme-btn btn-style-five'><span><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='hand-point-up' class='svg-inline--fa fa-hand-point-up fa-w-12' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'><path fill='currentColor' d='M135.652 0c23.625 0 43.826 20.65 43.826 44.8v99.851c17.048-16.34 49.766-18.346 70.944 6.299 22.829-14.288 53.017-2.147 62.315 16.45C361.878 158.426 384 189.346 384 240c0 2.746-.203 13.276-.195 16 .168 61.971-31.065 76.894-38.315 123.731C343.683 391.404 333.599 400 321.786 400H150.261l-.001-.002c-18.366-.011-35.889-10.607-43.845-28.464C93.421 342.648 57.377 276.122 29.092 264 10.897 256.203.008 242.616 0 224c-.014-34.222 35.098-57.752 66.908-44.119 8.359 3.583 16.67 8.312 24.918 14.153V44.8c0-23.45 20.543-44.8 43.826-44.8zM136 416h192c13.255 0 24 10.745 24 24v48c0 13.255-10.745 24-24 24H136c-13.255 0-24-10.745-24-24v-48c0-13.255 10.745-24 24-24zm168 28c-11.046 0-20 8.954-20 20s8.954 20 20 20 20-8.954 20-20-8.954-20-20-20z'></path></svg></span></a></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            ";
+            }
+        }
+        #endregion
+
+        #region Form Videos
+        if (!Basic.f_DS_isEmpty(DS, 3))
+        {
+            str_Videos = "";
+            foreach (DataRow DR in DS.Tables[3].Rows)
+            {
+                str_Videos += @"
+                                
+                                <div class='property-block all mix sale col-lg-4 col-md-6 col-sm-12'>
+                                    <div class='inner-box'>
+                                        <div class='image-box'>"
+                                                + (Basic.bool_isTrue(DR["hasImage"]) ? @"
+                                            <figure class='image'><img src='../../Photos/Articles/" + DR["ID"].ToString() + "/Image/M.png' alt=''></figure>" : "")
+                                                + (!Basic.isNULL(DR["ListIconSVG"]) ? @"
+                                            <span class='for'>" + DR["ListIconSVG"].ToString() + "</span>" : "")
+                                                + (!Basic.isNULL(DR["Classifications_FullName"]) ? @"
+                                            <span class='featured'>" + DR["Classifications_FullName"].ToString() + "</span>" : "") + @"
+                                            <ul class='info clearfix'>
+                                                <li><i class='la la-calendar-check-o'></i>" + Basic.f_Date_format_forList(DR["From_OnAt"]) + @"</li>
+                                            </ul>
+                                        </div>
+                                        <div class='lower-content'>
+                                            <ul class='tags'>
+                                                <li><a href='../../Page/?CategoryID=" + DR["Category_ID"].ToString() + "'>" + DR["Categories_FullName"].ToString() + @"</a></li>
+                                            </ul>"
+                                                + (Basic.bool_isTrue(DR["Classifications_hasImage"]) ? @"
+                                            <div class='thumb'><img src='../../Photos/Classifications/" + DR["Classification_ID"].ToString() + "/Image/S.png' alt=''></div>" : "") + @"
+                                            <h3><a [--Link_URL--] [--Link_Target--] class='<!--Link_Class-->' >" + DR["Title"].ToString() + @"</a></h3>"
+                                                + (!Basic.isNULL(DR["Description"]) ? @"
+                                            <div class='lucation'>" + DR["Description"].ToString() + "</div>" : "") + @"
+                                        </div>
+                                    </div>
+                                </div>
+
+                            ";
+                str_Videos = str_Videos.Replace("[--Link_URL--]",
+                                                (
+                                                    !Basic.isNULL(DR["Link_URL"]) ?
+                                                        ("href='" + Basic_Common.URLform(DR["Link_URL"].ToString(), config_Lang_Symb) + "'")
+                                                        :
+                                                        (
+                                                            Basic_Common.ArticleLink(DR["ID"],DR["isShowInMaster"])
+                                                        )
+                                                )
+                                            )
+                                            .Replace("[--Link_Target--]", Basic.bool_isTrue(DR["Link_Target"]) ? "target=_blank" : "")
+                                            .Replace("<!--Link_Class-->", Basic.isNULL(DR["Link_Target"]) ? "html5lightbox" : "");
+            }
+        }
+        #endregion
+
+        #region Form PhotoGalleries
+        if (!Basic.f_DS_isEmpty(DS, 4))
+        {
+            str_PhotoGalleries = "";
+            foreach (DataRow DR in DS.Tables[4].Rows)
+            {
+                str_PhotoGalleries += @"
+                                
+                                <div class='popular-item-two'>
+                                    <div class='inner-box'>
+                                        <div class='image-box'>
+                                            <figure class='image'><img src='../../Photos/Articles/" + DR["Articles"].ToString() + "/Structure/" + DR["ArticlesStructureID_1st"].ToString() + "/Items/" + DR["ArticlesStructureItemsID_1st"].ToString() + @"/Image/M.png' alt=''></figure>
+                                            <div class='overlay-box'>"
+                                                    + (!Basic.isNULL(DR["Description"]) ? @"
+                                                <h3 class='place'><a [--Link_URL--] [--Link_Target--] >" + DR["Description"].ToString() + @"</a></h3>" : "") + @"
+                                                <div class='view-all'><a [--Link_URL--] [--Link_Target--] ><i class='la flaticon-link'></i></a></div>
+                                            </div>
+                                        </div>
+                                        <div class='info-box'>
+                                            <h4 class='category'><a [--Link_URL--] [--Link_Target--] >" + DR["Title"].ToString()+@"</a></h4>
+                                            <span class='properties'>" + DR["ArticlesStructureItemsID_COUNT"].ToString() + @" <i class='-_icon'><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='images' class='svg-inline--fa fa-images fa-w-18' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path fill='currentColor' d='M480 416v16c0 26.51-21.49 48-48 48H48c-26.51 0-48-21.49-48-48V176c0-26.51 21.49-48 48-48h16v208c0 44.112 35.888 80 80 80h336zm96-80V80c0-26.51-21.49-48-48-48H144c-26.51 0-48 21.49-48 48v256c0 26.51 21.49 48 48 48h384c26.51 0 48-21.49 48-48zM256 128c0 26.51-21.49 48-48 48s-48-21.49-48-48 21.49-48 48-48 48 21.49 48 48zm-96 144l55.515-55.515c4.686-4.686 12.284-4.686 16.971 0L272 256l135.515-135.515c4.686-4.686 12.284-4.686 16.971 0L512 208v112H160v-48z'></path></svg></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            ";
+                str_PhotoGalleries = str_PhotoGalleries.Replace("[--Link_URL--]",
+                                                        (
+                                                            Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"])
+                                                        )
+                                                                )
+                                                                .Replace("[--Link_Target--]", "")
+                                                                .Replace("<!--Link_Class-->", "");
+            }
+        }
+        #endregion
+
+        #region Form Latest
+        if (!Basic.f_DS_isEmpty(DS, 5))
+        {
+            str_Latest = "";
+            foreach (DataRow DR in DS.Tables[5].Rows)
+            {
+                str_Latest += @"
+                                
+                                <div class='news-block col-lg-4 col-md-6 col-sm-12'>
+                                    <div class='inner-box'>"
+                                            + (Basic.bool_isTrue(DR["hasImage"]) ? @"
+                                        <div class='image-box'>
+                                            <figure class='image'><a [--Link_URL--] ><img src='../../Photos/Articles/"+DR["ID"].ToString()+"/Image/M.png"+@"' alt=''></a></figure>
+                                        </div>" : "") + @"
+                                        <div class='lower-content'>
+                                            <ul class='info'>
+                                                <li><i class='la la-calendar'></i>" + Basic.f_Date_format_forList(DR["From_OnAt"]) + @"</li>
+                                            </ul>
+                                            <h3><a [--Link_URL--] >"+DR["Title"].ToString()+@"</a></h3>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            ";
+                str_Latest = str_Latest.Replace("[--Link_URL--]",
+                                                        (
+                                                            Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"])
+                                                        )
+                                                )
+                                                .Replace("[--Link_Target--]", "")
+                                                .Replace("<!--Link_Class-->", "");
+            }
+        }
+        #endregion
+
+        #region Form Testimonials
+        if (!Basic.f_DS_isEmpty(DS, 6))
+        {
+            str_Testimonials = "";
+            foreach (DataRow DR in DS.Tables[6].Rows)
+            {
+                str_Testimonials += @"
+
+                                <div class='testimonial-block'>
+                                    <div class='inner-box'>"
+                                            + (Basic.bool_isTrue(DR["hasImage"]) ? @"
+                                        <div class='image-box'>
+                                            <figure class='image'><img src='../../Photos/CustomSlots-Articles/"+DR["ID"].ToString()+@"/Image/S.png' alt=''></figure>
+                                        </div>" : "") + @"
+                                        <div class='content-box'>"
+                                                + (!Basic.isNULL(DR["Description"]) ? @"
+                                            <div class='text'>" + DR["Description"].ToString() + "</div>" : "")
+                                                + (!Basic.isNULL(DR["Title"]) ? @"
+                                            <span class='city'>" + DR["Title"].ToString() + "</span>" : "") + @"
+                                            <span class='icon la la-quote-right'></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            ";
+            }
+        }
+        #endregion
+
+        #region Form Partners
+        if (!Basic.f_DS_isEmpty(DS,7))
+        {
+            str_Partners = "";
+            foreach (DataRow DR in DS.Tables[7].Rows)
+            {
+                str_Partners += @"
+
+                                <li class='slide-item'>
+                                    <figure class='image-box'>
+                                    <a [--Link_URL--] [--Link_Target--] >
+                                        <img src='../../Photos/CustomSlots-Articles/" + DR["ID"].ToString() + @"/Image/S.png' alt=''>
+                                    </a>
+                                    </figure>
+                                </li>
+
+                            ";
+                str_Partners = str_Partners.Replace ("[--Link_URL--]",
+                                                (
+                                                    !Basic.isNULL(DR["Link_URL"]) ?
+                                                        ("href='" + Basic_Common.URLform(DR["Link_URL"].ToString(), config_Lang_Symb) + "'")
+                                                        :
+                                                        ""
+                                                )
+                                                    )
+                                                    .Replace("[--Link_Target--]", Basic.bool_isTrue(DR["Link_Target"]) ? "target=_blank" : "");
+            }
+        }
+        #endregion
+    }
+}

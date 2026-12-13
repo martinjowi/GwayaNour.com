@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class CP_MasterPage : System.Web.UI.MasterPage
+{
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!Page.IsPostBack)
+        {
+            lnk_AdminName.Text = Request.Cookies["Admin_Name"].Value;
+        }
+        //lnk_AdminName.Text += Session["Admin_Name"].ToString();
+    }
+    protected void btn_LogOut_Click(object sender, EventArgs e)
+    {
+        HttpCookie Cookie;
+
+        Cookie = Request.Cookies["Admin_ID"];
+        Cookie.Value = "0";
+        Cookie.Expires = DateTime.Now.AddYears(-10);
+        Response.Cookies.Add(Cookie);
+
+        Cookie = Request.Cookies["Admin_Name"];
+        Cookie.Value = "0";
+        Cookie.Expires = DateTime.Now.AddYears(-10);
+        Response.Cookies.Add(Cookie);
+
+        Cookie = Request.Cookies["Admin_Level"];
+        Cookie.Value = "0";
+        Cookie.Expires = DateTime.Now.AddYears(-10);
+        Response.Cookies.Add(Cookie);
+
+        Cookie = Request.Cookies["Admin_ModuleID"];
+        Cookie.Value = "0";
+        Cookie.Expires = DateTime.Now.AddYears(-10);
+        Response.Cookies.Add(Cookie);
+
+        /*
+        Response.Cookies["Admin_ID"].Value = "0";
+        Response.Cookies["Admin_ID"].Expires = DateTime.Now.AddMinutes(-50);
+        Response.Cookies.Remove("Admin_ID");
+        Response.Cookies["Admin_Name"].Value = "0";
+        Response.Cookies["Admin_Name"].Expires = DateTime.Now.AddMinutes(-50);
+        Response.Cookies.Remove("Admin_Name");
+        Response.Cookies["Admin_Level"].Value = "0";
+        Response.Cookies["Admin_Level"].Expires = DateTime.Now.AddMinutes(-50);
+        Response.Cookies.Remove("Admin_Level");
+        Response.Cookies["Admin_ModuleID"].Value = "0";
+        Response.Cookies["Admin_ModuleID"].Expires = DateTime.Now.AddMinutes(-50);
+        Response.Cookies.Remove("Admin_ModuleID");
+        */
+          
+        /*
+        Session.Remove("Admin_ID");
+        Session.Remove("Admin_Name");
+        Session.Remove("Admin_Password");
+        Session.Remove("Admin_Level");
+        Session.Remove("Admin_Corporate_ID");
+        Session.Remove("Admin_CorporateName");
+        */
+
+
+        Response.Redirect("../Login/?retURL=" + Server.UrlEncode(Request.RawUrl));
+    }
+}

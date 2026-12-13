@@ -1,0 +1,5 @@
+body, div, span, td, .name, .name span {text-align:left;}
+.name span, .product-list-0311-cntnt {float:left !important;}
+header, .rd-mobilemenu, .rd-mobilepanel, #ui_menu_Side, .category_menu, .product-filter, .breadcrumb, .ui-Search, .ui-Add, .listControls, .bootstrap-datetimepicker-widget {display:none;}
+
+.col-sm-9 {width:100%; max-width:100%;}

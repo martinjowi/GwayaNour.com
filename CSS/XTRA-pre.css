@@ -1,0 +1,155 @@
+body
+{
+    color:#fff; 
+    background-image:url(../Config/_/_/BG.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+  
+.fa, .fas, .fal, .far { font-family: FontAwesome; }
+.hsc_pp.auto_actslider i:before { content: "\f04c"; }
+.pr-subtitle.-Light {color: #faca15;}
+.-userSlider-icon {line-height:100px;}
+.-userSlider-icon svg {max-height:50%; max-width:50%;}
+.left-header_social i svg {max-height: 50%; max-width: 50%; margin-bottom: -10%;}
+.btn.flat-btn svg {height:30px; margin-bottom:-5px;}
+.-icon.-_M svg {height:25px;}
+.-icon.-_Sub{opacity:0.5;}
+.loader .-Logo { position:fixed; margin:auto; bottom:10px; left:10px; width:30%; z-index:999; opacity: 1;}
+
+.half-hero-wrap h1 {
+    text-shadow: 2px 2px 4px #000000;
+}
+.half-hero-wrap h3 
+{
+    color:#faca15;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+.nav-footer {letter-spacing: 0;}
+.btn span {letter-spacing:0; font-size:large; font-family:'GE_SS_Two_Light';}
+.fs-folio-counter div.all-album {display:none;}
+.product .post-det { background-color:rgba(255,255,255,.02); border:solid 1px rgba(255,255,255,.03); border-top:none;}
+.post-det p {color:rgba(255,255,255,.5); font-weight:normal;}
+.gallery-item.-float {position:relative !important; top:auto !important;  left:auto !important;}
+.gallery-item.-full {width:100% !important;}
+section.-freeCntnt {padding-top:0;}
+section.-freeCntnt > .container.-Title {margin-top:80px;}
+
+/* Hide the browser's default radio button */
+
+/* Create a custom radio button */
+
+/* On mouse-over, add a grey background color */
+
+/* When the radio button is checked, add a blue background */
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+
+/* Show the indicator (dot/circle) when checked */
+
+/* Style the indicator (dot/circle) */
+form.-Quiz {font-size:150%;}
+.main_social li svg { max-width: 70%; max-height: 70%; margin-top: 15%; }
+.custom-form .section-separator {margin-top:10px; margin-bottom:10px;}
+
+._Quiz_ .-_Question .-_Option {font-size:x-large; width:100%;}
+._Quiz_ .-FullMasg {Xz-index:999; background-color:#215587;}
+._Quiz_ .-FullMasg .-MainTxt {font-size:xxx-large;}
+
+.-Quiz .-_Info .-item {float:right; Xmargin:0 20px;}
+.-_Dismiss {z-index:999;}
+.left-header_social li {display: grid;}
+.comment-title-area.crunchify-text {width:100%;}
+.pr-subtitle.-Light {text-align:center; margin-top:20px;}
+.-_Option a, .-_Option a span{font-size:inherit !important; width:100%; font-family:'GE_SS_Two_Light';}
+.btn:not(.-_noArrow):after {top:calc(50% - 5px);}
+ .share-btn span ii {
+    position: absolute;
+    transition: all 0.2s ease-in-out;
+    left: 0;
+    width: 58px;
+    padding-left: 2px;
+    height: 30px;
+    top: calc(50% - 20px);
+    color: #fff;
+    line-height: 28px;
+    font-size: 30px;
+    font-weight: normal;
+}
+.-_Quiz-Back {margin-top:20px;}
+.-_QuestionsCounter {position:absolute; top:0; z-index:999; color:#fff; width:100%;}
+.-_QuestionsCounter .-Current {font-size:larger;}
+.-_QuestionsCounter .-Total {color:#fff;}
+ .-UserID { font-size:smaller;}
+ .-Quiz .-_Info {text-align:center !important;}
+ .-Quiz .-_Info .-item {float: none; display:inline-block; font-size:large; width:100%; text-align:center !important;}
+ .-Quiz .-_Info td {display:inline-block; padding:2px; vertical-align:middle; font-size:larger; font-family:'GE_SS_Two_Light';}
+ .__userArticleStatus {display:none;}
+ .__userArticleStatus.-_Type2 {position:absolute; top:0; z-index:9;}
+ .__userArticleStatus svg{height:30px;}
+ .fs-hero-wrap {top:0; left:0; bottom:0;}
+.main-header {border-bottom:solid 3px #fff;}
+.left-header {top:77px; border-right:solid 3px #fff;}
+.fs-pg-idicator_wrap {height:78px;}
+.page-scroll-nav, .fixed-bottom-panel {border-top:solid 3px #fff;}
+.content-nav_holder {border-top:solid 3px #fff;}
+ .btn {border-radius:10px;}
+ .body-color-bg {background-color:transparent;}
+ .hero-conatiner {background-color:transparent;}
+.-Quiz .-_Info td:first-child {height:25px;}
+.-Quiz .-_Info:last-child {margin-top:30px;}
+ .error-wrap {top:10%;}
+ .custom-form a, .custom-form button {padding:10px; border-radius:10px; display:inline-block;}
+ .pr-subtitle > table {margin:auto;}
+ orange {color:#faca15; font-family:inherit;}
+ .section-title:after {width:100%;}
+ .col-wc_dec {display:none;}
+ .-freeCntnt p {padding:0 10px;}
+ .nav-footer {line-height:20px; padding-top:15px;}
+ .section-title h3 {margin-top:-20px;}
+ .-Quiz .-_Info .-item span.X-MainTXT {color:#faca15;}
+ .-_centerCntnt {display: flex; flex-direction: row; flex-wrap: nowrap; align-content: center; justify-content: center; align-items: center;}
+@keyframes lds-ripple {
+  0% {
+    top: 18px;
+    left: 18px;
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    top: 0px;
+    left: 0px;
+    width: 36px;
+    height: 36px;
+    opacity: 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media only screen and (max-width: 1064px)
+{
+    .col-md-12.-_Info {width:100%;}
+    .fs-folio-counter {bottom:78px;}
+    .share-btn span {top:25%; left:25%; font-size:larger; font-weight:bold;}
+    .share-btn span ii {top:calc(50% - 8px);}
+}
+@media only screen and (max-width: 564px)
+{
+    .hsc {border-top:solid 3px #fff;}
+    .start-btn {Xheight:63px; border-top:solid 3px #fff;}
+    .share-btn span {left:0;}
+}

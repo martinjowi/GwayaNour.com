@@ -1,0 +1,174 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Net.Mail;
+
+public partial class SpeakersDetails_Default : __Content
+{
+    public DataRow ival_DR = null;
+    public string ival_List = null;
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+    }
+
+    public void formContent()
+    {
+        string str_SQL = "";
+        DataSet DS = null;
+
+        #region DATA
+        str_SQL += @"
+
+            DECLARE @Lang_ID bigint
+            SET @Lang_ID=" + Basic.secureInt(config_Lang_ID) + @"
+
+            DECLARE @User_ID bigint
+            SET @User_ID=" + (!Basic.isNULL(config_User_ID) ? Basic.secureInt(config_User_ID) : "NULL") + @"
+
+            DECLARE @User_MembershipType_ID bigint
+            SET @User_MembershipType_ID=" + (!Basic.isNULL(config_MembershipType_ID) ? Basic.secureInt(config_MembershipType_ID) : "NULL") + @"
+
+            DECLARE @User_OnAt smalldatetime
+            SET @User_OnAt=dbo.[OnAt-Now]()
+
+                    ";
+        str_SQL += @"
+
+            DECLARE @ID bigint
+            SET @ID=" + Basic.secureInt(Request.Params["ID"]) + @"
+
+                    ";
+
+        #region Speakers
+        str_SQL += @"
+
+            SELECT      *,
+                        dbo.[f_Classifications_Name]([ID],@Lang_ID) as [Name],
+                        dbo.[f_Classifications_Description]([ID],@Lang_ID) as [Description],
+                        dbo.[f_Classifications_Content]([ID],@Lang_ID) as [Content]
+            FROM        dbo.[Classifications] 
+            WHERE       [ID]=@ID and 
+                        dbo.[f_Classifications__isShow](    [ID]
+                                                            ,[Parent_ID]
+                                                            ,[Category_ID]
+                                                            ,[isActive]
+                                                            ,1
+                                                            ,@User_ID
+                                                            ,@User_MembershipType_ID
+                                                            ,@User_OnAt
+                                                            ,NULL
+                                                            ,NULL                       )>=0
+
+                    ";
+        #endregion
+
+        #region Videos
+        str_SQL += @"
+
+            SELECT      *,
+                        dbo.[f_Articles_Title]([ID],@Lang_ID) as [Name],
+                        dbo.[f_Articles_Description]([ID],@Lang_ID) as [Description],
+                        dbo.[f_Classifications_FullName]([Classification_ID],@Lang_ID) as [Classifications_FullName],
+                        dbo.[f_Classifications_hasImage]([Classification_ID]) as [Classifications_hasImage],
+                        dbo.[f_CategoriesTypes_ListIconSVG] (
+                                dbo.[f_Categories_TypeID]([Categories__ParentID])
+                                                            ) as [ListIconSVG],
+                        dbo.[f_Categories_FullName]([Category_ID],@Lang_ID) as [Categories_FullName]
+            FROM        (
+                            SELECT  *
+                                    ,dbo.[f_Articles__CategoryID](  [ID]
+                                                                    ,[Category_ID]
+                                                                    ,[Parent_ID]
+                                                                    ,1
+                                                                    ,999            ) as [Categories__ParentID]
+                                    ,dbo.[f_Articles__ClassificationID]([ID]) as [Classification_ID]
+                                    ,dbo.[f_Articles__isShow](   [ID]
+                                                                ,[From_OnAt]
+                                                                ,[To_OnAt]
+                                                                ,[Status]
+                                                                ,[Category_ID]
+                                                                ,[Parent_ID]
+                                                                ,[isActive]
+                                                                ,[Order]
+                                                                ,1
+                                                                ,@User_ID
+                                                                ,@User_MembershipType_ID
+                                                                ,@User_OnAt
+                                                                ,NULL
+                                                                ,NULL
+                                                                ,NULL
+                                                                ,NULL                       ) as [__isShow]
+                            FROM    [dbo].[Articles]
+                        )  AS [_]
+            WHERE       [__isShow]>=0
+                        ) AS [_]
+            ORDER BY    [Order] asc 
+
+                    ";
+        #endregion
+        
+        DS = ref_Basic.DBAcc.DataSetSel(str_SQL);
+        #endregion
+
+        if (!Basic.f_DS_isEmpty(DS))
+            ival_DR = DS.Tables[0].Rows[0];
+        else
+            return;
+
+        #region Form Videos
+        if (!Basic.f_DS_isEmpty(DS, 1))
+        {
+            ival_List = "";
+            foreach (DataRow DR in DS.Tables[1].Rows)
+            {
+                ival_List += @"
+                                
+                                <div class='property-block all mix sale col-lg-4 col-md-6 col-sm-12'>
+                                    <div class='inner-box'>
+                                        <div class='image-box'>"
+                                                + (Basic.bool_isTrue(DR["hasImage"]) ? @"
+                                            <figure class='image'><img src='../../Photos/Articles/" + DR["ID"].ToString() + "/Image/M.png' alt=''></figure>" : "")
+                                                + (!Basic.isNULL(DR["ListIconSVG"]) ? @"
+                                            <span class='for'>" + DR["ListIconSVG"].ToString() + "</span>" : "")
+                                                + (!Basic.isNULL(DR["Classifications_FullName"]) ? @"
+                                            <span class='featured'>" + DR["Classifications_FullName"].ToString() + "</span>" : "") + @"
+                                            <ul class='info clearfix'>
+                                                <li><i class='la la-calendar-check-o'></i>" + Basic.f_Date_format_forList(DR["From_OnAt"]) + @"</li>
+                                            </ul>
+                                        </div>
+                                        <div class='lower-content'>
+                                            <ul class='tags'>
+                                                <li><a href='../../Page/?CategoryID=" + DR["Category_ID"].ToString() + "'>" + DR["Categories_FullName"].ToString() + @"</a></li>
+                                            </ul>"
+                                                + (Basic.bool_isTrue(DR["Classifications_hasImage"]) ? @"
+                                            <div class='thumb'><img src='../../Photos/Classifications/" + DR["Classification_ID"].ToString() + "/Image/S.png' alt=''></div>" : "") + @"
+                                            <h3><a [--Link_URL--] [--Link_Target--] class='<!--Link_Class-->' >" + DR["Title"].ToString() + @"</a></h3>"
+                                                + (!Basic.isNULL(DR["Description"]) ? @"
+                                            <div class='lucation'>" + DR["Description"].ToString() + "</div>" : "") + @"
+                                        </div>
+                                    </div>
+                                </div>
+
+                            ";
+                ival_List = ival_List.Replace("[--Link_URL--]",
+                                                (
+                                                    !Basic.isNULL(DR["Link_URL"]) ?
+                                                        ("href='" + Basic_Common.URLform(DR["Link_URL"].ToString(), config_Lang_Symb) + "'")
+                                                        :
+                                                        (
+                                                            Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"])
+                                                        )
+                                                )
+                                            )
+                                            .Replace("[--Link_Target--]", Basic.bool_isTrue(DR["Link_Target"]) ? "target=_blank" : "")
+                                            .Replace("<!--Link_Class-->", Basic.isNULL(DR["Link_Target"]) ? "html5lightbox" : "");
+            }
+        }
+        #endregion
+    }
+}

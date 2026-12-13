@@ -1,0 +1,1028 @@
+/*
+    Template Name    : Find Home
+	Description		 : Find Home - Real Estate HTML Template
+    Version          : 1.0.0
+    */
+/************ TABLE OF CONTENTS ***************
+1. Fonts
+2. Reset
+3. Global
+4. Main Header Style
+5. Main Slider
+5. Property Search Section / Two / Three
+6. Property Section / Two
+7. Recent Property Section
+8. Property Detail
+9. Review Comment Form
+10. Property Filter Section
+11. Property List View
+12. Property Grid View
+13. Property Modern View
+14. Property Map Section
+15. Fun Facts Section
+16. About Us
+17. Popular Places Section
+18. Popular Places Section Two
+18. Services Section
+19. Call To Action
+20. Agents Section
+21. Agent Detail
+22. Why Choose Us
+23. Process Section
+24. Styled Pagination
+25. Clients Section
+26. News Section
+27. News Section Two
+27. Blog Section
+28. Blog List View
+29. Blog Grid View
+30. Blog Detail
+31. Testimonial Section
+32. FAQ's Section
+33. FAQ Form Section
+34. Contact Section
+35. Map Section
+36. Main Footer
+37. Sidebar Page Container
+38. Appointment Section
+39. App Section
+**********************************************/
+
+/*** 
+
+====================================================================
+			Fonts
+====================================================================
+
+***/
+
+/*@import url('https://fonts.googleapis.com/css?family=Arimo:400,400i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i');
+*/
+/*
+font-family: 'Raleway', sans-serif;
+font-family: 'Arimo', sans-serif;
+*/
+
+@import url('flaticon.css');
+@import url('line-awesome.css');
+@import url('animate.css');
+@import url('owl.css');
+@import url('jquery-ui.css');
+@import url('jquery.fancybox.min.css');
+
+/*** 
+
+====================================================================
+	Reset
+====================================================================
+
+***/
+
+*{
+	margin:0px;
+	padding:0px;
+	border:none;
+	outline:none;
+	font-size: 100%;
+}
+
+/*** 
+
+====================================================================
+	Global Settings
+====================================================================
+
+***/
+html{
+	scroll-behavior: smooth;
+}
+body {
+	
+	font-size:14px;
+	color:var(--eLearning-fore-color-dark);
+	line-height: 2em;
+	font-weight:400;
+	background:var(--eLearning-back-color-light);
+	-webkit-font-smoothing: antialiased;
+	-moz-font-smoothing: antialiased;
+	font-family: 'Arimo', sans-serif;
+}
+
+a{
+	text-decoration:none;
+	cursor:pointer;
+	color:var(--eLearning-back-color-dark);
+}
+
+a:hover,
+a:focus,
+a:visited{
+	text-decoration:none;
+	outline:none;
+}
+
+h1,h2,h3,h4 {
+	position:relative;
+	font-weight:normal;
+	margin:0px;
+	background:none;
+	line-height:1.2em;
+	font-family: 'Raleway', sans-serif;
+}
+
+textarea{
+	overflow:hidden;	
+	resize: none;
+}
+
+button{
+	outline: none !important;
+	cursor: pointer;
+}
+
+p,.text{
+	font-size: 16px;
+	line-height: 26px;
+	font-weight: 400;
+	color: #555555;
+	margin: 0;
+}
+
+::-webkit-input-placeholder{color: inherit;}
+::-moz-input-placeholder{color: inherit;}
+::-ms-input-placeholder{color: inherit;}
+
+ul,li{
+	list-style:inherit;
+	padding:0px;
+	margin:0px;	
+}
+
+/*Btn Style One*/
+
+/*Btn Style Two*/
+
+/*Btn Style Three*/
+
+/*Btn Style Four*/
+
+/*Btn Style Fiver*/
+
+/*Btn Style Six*/
+
+img{
+	display:inline-block;
+	max-width:100%;
+	height:auto;	
+}
+
+/*** 
+
+====================================================================
+	Scroll To Top style
+====================================================================
+
+***/
+/*** 
+
+====================================================================
+	Main Header style
+====================================================================
+
+***/
+
+.main-header{
+	position: relative;
+	width:100%;
+	z-index: 9999;
+	list-style:none;
+}
+
+/*=== Header Lower ===*/
+
+/*search box btn*/
+
+
+/*** 
+
+====================================================================
+			Main Slider
+====================================================================
+
+***/
+
+/*.main-slider .tp-dottedoverlay{
+	background:rgba(37,37,37,0.30);
+	}*/
+
+/*==================================================
+			Header Style
+			===================================================*/
+
+
+/*==================================================
+			Header Style One
+			===================================================*/
+
+/*================================================
+			Header Style Three
+			==================================================*/
+
+/*			.header-style-three .top-right ul li:before{
+				position: absolute;
+				right: 0;
+				top: 0;
+				font-size: 14px;
+				line-height: 30px;
+				color: #fff;
+				font-weight: 400;
+				content: "/";
+				}*/
+
+				/*===  Header Upper ===*/
+
+				/*===  Header Upper ===*/
+
+/*.header-style-three .main-menu .navigation > li:before{
+	position: absolute;
+	right: -5px;
+	top:20px;
+	font-size:15px;
+	line-height:20px;
+	font-weight:700;
+	color:#555555;
+	content: "|";
+	}*/
+/*** 
+
+====================================================================
+				Sticky Header
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Section Title
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+			Page Title
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+		Property Search Section
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+		Property Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Property Search Section Two
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Property Section
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+		Property Section
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+		Property Section Two
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Recent Property Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Property Detail
+====================================================================
+
+***/
+
+/*=== Flooring Tabs ===*/
+
+/*=== Nearest Places ===*/
+
+/*=== Reviews Area ===*/
+
+/*** 
+
+====================================================================
+		Review Comment Form
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+		Property Filter Section
+====================================================================
+
+***/
+
+/***
+
+====================================================================
+			Property List View
+====================================================================
+
+***/
+
+/***
+
+====================================================================
+			Property Grid View
+====================================================================
+
+***/
+
+/*.property-grid-view .styled-pagination{
+	margin-top: 40px;
+	}*/
+
+/***
+
+====================================================================
+			Property Modern View
+====================================================================
+
+***/
+
+/***
+
+====================================================================
+			Property Map Section
+====================================================================
+
+***/
+
+/***
+
+====================================================================
+			Fun Facts Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		About Us
+====================================================================
+
+***/
+
+@-webkit-keyframes ripple {
+	70% {box-shadow: 0 0 0 70px rgba(255, 255, 255, 0);}
+	100% {box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);}
+}
+
+@keyframes ripple {
+	70% {box-shadow: 0 0 0 70px rgba(255, 255, 255, 0);}
+	100% {box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);}
+} 
+
+/*== About US Style Two ==*/
+
+/*** 
+
+====================================================================
+		Popular Places Section
+====================================================================
+
+***/  
+
+/*** 
+
+====================================================================
+		Popular Places Section Two
+====================================================================
+
+***/
+
+/*.popular-item-two .view-all:before{
+	position: absolute;
+	top: 7px;
+	right: 100%;
+	width: 0px;
+	height: 4px;
+	background-color: var(--eLearning-back-color-light);
+	content: '';
+	margin-right: 12px;
+	}*/
+
+/*.popular-item-two .view-all:after{
+	position: absolute;
+	top: 16px;
+	right: 100%;
+	width: 0px;
+	height: 2px;
+	background-color: var(--eLearning-back-color-light);
+	content: '';
+	margin-right: 12px;
+	}*/
+/*
+.popular-item-two .info-box:before{
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 0;
+	width: 100%;
+	background-color: #eeeeee;
+	content: "";
+	-webkit-transition: all 300ms ease;
+	-moz-transition: all 300ms ease;
+	-ms-transition: all 300ms ease;
+	-o-transition: all 300ms ease;
+	transition: all 300ms ease;
+	}*/
+
+/*** 
+
+====================================================================
+		Services Section
+====================================================================
+
+***/
+/*
+.services-section{
+	position: relative;
+	padding: 120px 0 30px;
+}
+
+.services-section .sec-title{
+	margin-bottom: 130px;
+}
+
+.service-block{
+	position: relative;
+	margin-bottom: 90px;
+}
+
+.service-block .inner-box{
+	position: relative;
+	border: 1px solid #d7d7d7;
+	padding: 35px 35px 45px;
+}
+
+.service-block .icon-box{
+	position: absolute;
+	right: 50px;
+	top: -45px;
+	height: 90px;
+	width: 90px;
+	font-size: 46px;
+	line-height: 90px;
+	text-align: center;
+	color: #fff;
+	background-color: var(--eLearning-back-color-dark);
+	-webkit-transform: rotate(45deg);
+	-moz-transform: rotate(45deg);
+	-ms-transform: rotate(45deg);
+	-o-transform: rotate(45deg);
+	transform: rotate(45deg);
+	-webkit-transition: all 300ms ease;
+	-moz-transition: all 300ms ease;
+	-ms-transition: all 300ms ease;
+	-o-transition: all 300ms ease;
+	transition: all 300ms ease;
+	overflow: hidden;
+}
+
+.service-block .inner-box:hover .icon-box{
+	color: var(--eLearning-back-color-light);
+}
+
+.service-block .icon-box:before{
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	width: 100%;
+	background-color: var(--eLearning-fore-color-dark);
+	content: "";
+	-webkit-transform: scale(0);
+	-moz-transform: scale(0);
+	-ms-transform: scale(0);
+	-o-transform: scale(0);
+	transform: scale(0);
+	-webkit-transition: all 500ms ease;
+	-moz-transition: all 500ms ease;
+	-ms-transition: all 500ms ease;
+	-o-transition: all 500ms ease;
+	transition: all 500ms ease;
+}
+
+.service-block .inner-box:hover .icon-box:before{
+	-webkit-transform: scale(1);
+	-moz-transform: scale(1);
+	-ms-transform: scale(1);
+	-o-transform: scale(1);
+	transform: scale(1);
+	opacity: 1;
+}
+
+.service-block .icon-box .icon{
+	display: inline-block;
+	-webkit-transform: rotate(-45deg);
+	-moz-transform: rotate(-45deg);
+	-ms-transform: rotate(-45deg);
+	-o-transform: rotate(-45deg);
+	transform: rotate(-45deg);
+}
+
+.service-block h4{
+	position: relative;
+	font-size: 18px;
+	line-height: 1.2em;
+	color: #000000;
+	font-weight: 700;
+	text-transform: uppercase;
+	margin-bottom: 25px;
+}
+
+.service-block h4 a{
+	color: #000000;
+	-webkit-transition: all 300ms ease;
+	-moz-transition: all 300ms ease;
+	-ms-transition: all 300ms ease;
+	-o-transition: all 300ms ease;
+	transition: all 300ms ease;
+}
+
+.service-block h4 a:hover{
+	color: var(--eLearning-back-color-dark);
+}
+
+.service-block .text{
+	position: relative;
+	display: block;
+	font-size: 14px;
+	line-height: 30px;
+	color: #777777;
+	font-weight: 400;
+	margin-bottom: 18px;
+}
+
+.service-block .link-box{
+	position: relative;
+}
+
+.service-block .link-box a{
+	display: inline-block;
+	font-size: 14px;
+	line-height: 24px;
+	color: var(--eLearning-back-color-dark);
+	font-weight: 700;
+	font-family: "Raleway", sans-serif;
+	-webkit-transition: all 300ms ease;
+	-moz-transition: all 300ms ease;
+	-ms-transition: all 300ms ease;
+	-o-transition: all 300ms ease;
+	transition: all 300ms ease;
+}
+
+.service-block .link-box a:hover{
+	color: var(--eLearning-fore-color-dark);
+	}*/
+
+/*** 
+
+====================================================================
+		Call To Action
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Agents Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Agent Detail
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Why Choose Us
+====================================================================
+
+***/
+/*
+.why-choose-us{
+	position: relative;
+	padding: 120px 0 70px;
+}
+
+.feature-block{
+	position: relative;
+	margin-bottom: 50px;
+}
+
+.feature-block .inner-box{
+	position: relative;
+	padding-left: 85px;
+}
+
+.feature-block .icon-box{
+	position: absolute;
+	left: 0;
+	top: 0;
+	font-size: 60px;
+	line-height: 1.2em;
+	color: #bbbbbb;
+	text-align: left;
+	-webkit-transition: all 300ms ease;
+	-moz-transition: all 300ms ease;
+	-ms-transition: all 300ms ease;
+	-o-transition: all 300ms ease;
+	transition: all 300ms ease;
+}
+
+.feature-block .inner-box .icon-box{
+	color: var(--eLearning-back-color-dark);
+}
+
+.feature-block h4{
+	position: relative;
+	display: block;
+	font-size: 19px;
+	line-height: 1.2em;
+	color: var(--eLearning-fore-color-dark);
+	font-weight: 600;
+	margin-bottom: 15px;
+}
+
+.feature-block h4 a{
+	color: var(--eLearning-fore-color-dark);
+	display: inline-block;
+	-webkit-transition:all 300ms ease;
+	-moz-transition:all 300ms ease;
+	-ms-transition:all 300ms ease;
+	-o-transition:all 300ms ease;
+	transition:all 300ms ease;
+}
+
+.feature-block h4 a:hover{
+	color: var(--eLearning-back-color-dark);
+}
+
+.feature-block .text{
+	position: relative;
+	font-size: 14px;
+	line-height: 30px;
+	color: #777777;
+	font-weight: 400;
+	}*/
+
+/*** 
+
+====================================================================
+		Process Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+			Styled Pagination
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Clients Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		News Section
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+		News Section Two
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Blog Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Blog List View
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Blog Grid View
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Blog Detail
+====================================================================
+
+***/
+
+/*post share options*/
+
+/***
+
+==================================================================
+		Testimonial Section
+==================================================================
+
+***/
+/***
+
+==================================================================
+			Testimonial Page Section
+==================================================================
+
+***/
+
+
+
+/*** 
+
+====================================================================
+		FAQ's Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		FAQ Form Section
+====================================================================
+
+***/
+
+/***
+
+==================================================================
+		Contact Section
+==================================================================
+
+***/
+
+/*== Map Column ===*/
+
+/*== Info Column ===*/
+
+.error{
+	color: red;
+}
+
+/*=== Social Icon three ===*/
+
+/***
+
+==================================================================
+				Map Section
+==================================================================
+
+***/
+
+/***
+
+==================================================================
+				Main Footer
+==================================================================
+
+***/
+
+/*=== Subscribe Form ===*/
+
+::-webkit-input-placeholder{color:#aaaaaa;}
+::-moz-input-placeholder{color:#aaaaaa;}
+::-ms-input-placeholder{color:#aaaaaa;}
+
+/*=== Social Icon Two ===*/
+
+/*=== Widgets Section ===*/
+
+/*=== Contact Widget ===*/
+
+/*=== Cities Widget ===*/
+
+/*=== Popular Posts ===*/
+
+/*=== Footer Bottom ===*/
+
+/***
+
+==================================================================
+			Sidebar Page Container
+==================================================================
+
+***/
+
+/* Sort By */
+
+/*=== Search Properties ===*/
+
+/*=== Agent Widget ===*/
+
+/*=== Agent Form Widget ===*/
+
+/*=== Categories ===*/
+
+/*=== Latest News ===*/
+
+/*=== Tags ===*/
+
+/*=== Search Box ===*/
+
+
+/*** 
+
+====================================================================
+	Error Section
+====================================================================
+
+***/
+
+/*Comming Soon*/
+
+
+
+/*** 
+
+====================================================================
+	Countdown style
+====================================================================
+
+***/
+
+
+
+/*** 
+
+====================================================================
+	Login Section
+====================================================================
+
+***/
+
+
+/***
+
+====================================================================
+		Dashboard
+====================================================================
+
+***/
+
+.alert{
+	margin-bottom: 50px;
+}
+
+
+/***
+
+====================================================================
+	Properties Box
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+		Property Search Section
+====================================================================
+
+***/
+
+/*** 
+
+====================================================================
+		Appointment Section
+====================================================================
+
+***/
+
+
+
+/*** 
+
+====================================================================
+		App Section
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+	About Counter Section
+====================================================================
+
+***/
+
+/*fact counter*/
+
+
+
+
+/*** 
+
+====================================================================
+  Feature Section
+====================================================================
+
+***/
+
+
+/*** 
+
+====================================================================
+	Talk Section
+====================================================================
+
+***/

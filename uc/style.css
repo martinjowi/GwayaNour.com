@@ -1,0 +1,13 @@
+.logo-footer  
+{
+    opacity: 0.2; 
+    filter: alpha(opacity=20);
+    max-width:100%;
+    margin:10px;
+    cursor:pointer;
+	-webkit-transition:0.5s ease;
+	-moz-transition:0.5s ease;
+	-o-transition:0.5s ease;
+	transition:0.5s ease; 
+}
+.logo-footer:hover { opacity: 1; filter: alpha(opacity=1); }

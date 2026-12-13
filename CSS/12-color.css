@@ -1,0 +1,26 @@
+/*--
+	Color styles
+--*/ 
+.color-bg , .left-header_social li:before , .left-header:after , .hc_dec:after , .hc_dec_color , .hc_dec_color:after , .hero-slider-wrap_pagination .swiper-pagination-bullet.swiper-pagination-bullet-active:before    , .scroller , .share-icon  , .hero-corner-dec2 , .hero-decor-numb:before  , .fixed-column-wrap_title h2:before  , .section-separator:after , .section-title:before , .section-separator span , .fixed-bottom-panel .gallery-filters a.gallery-filter-active:after , .content-nav li a.rn:before , .fs-slider-wrap_pagination .swiper-pagination-bullet.swiper-pagination-bullet-active:before , .pagination  a:after , .hero-section-dec  , .start-btn:before , .grid-carousel-title  h3:before , .element-item:before , .main_social li a:hover   , .pl-row  span.pl-row-anim2 , .woocommerce .woocommerce-notices-wrapper .button  {
+	background:#faca15;
+}
+.color-bg {
+	background:#eabd2d;
+}
+ .half-hero-wrap h1 span , .hsc:hover, .hs_counter .current   , .hero-scroll-down-notifer i , .btn:after , .hsc_pp , .sliding-menu a.back:before  , .close-share-btn       , .to-top-btn  , .box-media-zoom   , .start-btn  i  , .clone-counter:before  , .section-title h3 span , .submen-dec:before , .contact-details li a:hover , .close-contact_form , .aside-show_cf, .fs-folio-counter div.all-album , .content-nav li a i , .share-btn:hover span , .pagination  a:hover , .pagination  a.current-page , .blog-btn i , .blog-search-wrap button , .ss-slider-cont , .grid-carousel-title  h3 a:hover , .hsc_total , .psn_button i , .main_social li a , .loader_count , #message p strong, .grid-item_price span, .product .post-det h3 span{
+	color:#faca15;
+}
+.start-btn  {
+	border-color:#faca15;
+}
+.hc_dec , .pl-spinner:before , .loading-text-container:before{
+	border-left-color:#faca15;
+}
+.hc_dec , .pl-spinner:before , .loading-text-container:before{
+	border-right-color:#faca15;
+}
+
+.woocommerce .button.add_cart:hover {
+    border-color: #faca15;
+    background: #faca15;
+}

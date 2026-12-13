@@ -1,0 +1,31 @@
+.box-media-zoom, .ss-slider-cont {text-align:center !important;}
+.-Avatar i {top:calc(50% - 15px) !important;}
+
+.__Prizes__ .column-wrap-container.fl-wrap {
+    padding: 0;
+}
+
+.__Prizes__ section.scroll_sec {
+    padding-top: 10px;
+}
+
+.__Prizes__ .product .post-det {
+    padding: 10px;
+}
+
+.__Prizes__ .grid-item_price span.price {
+    font-size: xx-large;
+}
+
+.__Prizes__ .grid-item_price span svg {
+    width: auto;
+    height: 15px;
+    fill: currentColor;
+}
+
+
+
+
+@media screen and (max-width: 779px) {
+  .error-wrap {top: 10%;}
+}

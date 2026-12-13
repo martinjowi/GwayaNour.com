@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<!-- paulirish.com/2008/conditional-stylesheets-vs-css-hacks-answer-neither/ -->
+<!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="en"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8" lang="en"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+  <meta charset="utf-8" />
+
+  <!-- Set the viewport width to device width for mobile -->
+  <meta name="viewport" content="width=device-width" />
+
+  <title>FlipClock.js</title>
+  
+  <meta name="description" content="{exp:stash:get name="page_description"}">
+
+  <!-- <meta name="google-site-verification" content="" /> -->
+
+  <!-- Included CSS Files (Uncompressed) -->
+  <!--
+  <link rel="stylesheet" href="stylesheets/foundation.css">
+  -->
+  
+  <!-- Included CSS Files (Compressed) -->
+  <link rel="stylesheet" href="/_themes/flipclockjs/css/foundation.css">
+  <link rel="stylesheet" href="/_themes/flipclockjs/css/font-awesome.css">
+  <link rel="stylesheet" href="/_themes/flipclockjs/css/flipclock.css">
+  <link rel="stylesheet" href="/_themes/flipclockjs/css/app.css">
+  
+  <link href="http://fonts.googleapis.com/css?family=Oleo+Script|Ubuntu:300" rel="stylesheet" type="text/css" data-noprefix>
+  
+  <script src="/_themes/flipclockjs/js/libs/prism.js"></script>
+  <script src="/_themes/flipclockjs/js/libs/modernizr.foundation.js"></script>
+  
+
+  <!-- IE Fix for HTML5 Tags -->
+  <!--[if lt IE 8]>
+  	<script src="/_themes/flipclockjs/css//assets/css/font-awesome-ie7.css"></script>
+  <![endif]-->
+  
+  <!--[if lt IE 9]>
+    <script src="/_themes/flipclockjs/js/http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+    
+</head>
+
+<body>
+
+<div class="container hinge-nav">
+	
+	<header class="header waypoint " id="download">
+		
+		<h1><a href="/">FlipClock.js</a> <span class="version">0.8.0 Beta</span></h1>
+		
+		<div class="flip-counter clock"></div>
+
+<div class="buttons">
+	<a href="https://github.com/objectivehtml/FlipClock/archive/master.zip" class="grand-button hide-for-small"><i class="icon-download"></i> Download</a>
+	<a href="https://github.com/objectivehtml/FlipClock" class="grand-button"><i class="icon-github"></i> Fork</a>
+	<a href="https://twitter.com/flipclockjs" class="grand-button"><i class="icon-twitter"></i> Follow</a>
+</div>
+		
+	</header>
+	
+	<div id="main" class="page hinge-nav">
+		
+		<div class="row">
+	
+	<div class="three columns">
+		
+		<div class="sidebar">
+	
+	<ul>
+			
+		<li><a href="#overview">Why FlipClock.js?</a></li>
+		
+			
+		<li><a href="#authors">Authors</a></li>
+		
+			
+		<li><a href="#contributions">Contributions</a></li>
+		
+			
+		<li><a href="#requirements">Requirements</a></li>
+		
+			
+		<li><a href="#basic-example">Basic Example</a></li>
+		
+			
+		<li><a href="#options">Options</a></li>
+		
+			
+		<li><a href="#events">Events</a></li>
+		
+			
+		<li><a href="#callbacks">Callbacks</a></li>
+		
+			
+		<li><a href="#methods">Methods</a></li>
+		
+			
+		<li><a href="/faces">Clock Faces</a></li>
+		
+			
+		<li><a href="/api">Developer API</a></li>
+		
+			
+		<li><a href="/legacy">Legacy Docs</a></li>
+		
+	
+	</ul>
+	
+		
+</div>
+		
+	</div>
+	
+	<div class="nine columns unhinge-nav">
+			
+			
+		
+			
+							
+										
+				<h2 id="overview" class="waypoint">Why FlipClock.js?</h2>
+				
+				<p>So why use this library when there are many others with the same name? Well, this library was created because the other solutions weren&#8217;t abstract enough to provide a deep level of customization without rewriting the code. (Besides the domain was available, who could pass it up?). Some libraries have a huge cascade of conditionals, while others simply hard-code too much into their scripts. Most projects had a very narrow scope. After reviewing as many of the existing solutions as possible, it was determined a proper extendible API needed to be written to create any kind of clock or counter (and the flip effect is just cool). The following are the logical requirements that were considered when creating the API.</p>
+
+<ul>
+	<li>Use as a clock</li>
+	<li>Use as a timer</li>
+	<li>Use as a countdown</li>
+	<li>Themeable using pure CSS</li>
+	<li>Clean & Dry Syntax</li>
+	<li>Abstract everything into reusable objects</li>
+	<li>Full-Featured Developer API to create custom &#8220;Clock Faces&#8221;</li>
+</ul>
+				
+					
+			
+							
+									<hr id="authors" class="waypoint">
+										
+				<h3 >Authors</h3>
+				
+				<ul>
+	<li><a href="https://objectivehtml.com">Objective HTML</a></li>
+	<li><a href="https://twitter.com/justin_kimbrell">Justin Kimbrell</a></li>
+</ul>
+				
+					
+			
+							
+									<hr id="contributions" class="waypoint">
+										
+				<h3 >Contributions</h3>
+				
+				<p>Big thanks to all the examples on the Internet. But in particular, a huge thanks goes out to Adem Ilter who built <a href="http://codepen.io/ademilter/pen/czIGo">this example</a>, which provided the best animation and least amount of code to prove the concept.</p>
+				
+					
+			
+							
+									<hr id="requirements" class="waypoint">
+										
+				<h3 >Requirements</h3>
+				
+				<ul>
+	<li><a href="http://jquery.com/">jQuery 1.7.x+</a></li>
+</ul>
+				
+					
+			
+							
+									<hr id="basic-example" class="waypoint">
+										
+				<h2 >Basic Example</h2>
+				
+				<h3>Loading the Scripts</h3>
+	
+<p>FlipClock.js requires a few files to work properly. The minified source contains all the clock faces for maximum portability.</p>
+
+<pre><code class="language-clike">
+&lt;html>
+	&lt;head>
+		&lt;link rel="stylesheet" href="/assets/css/flipclock.css">
+	&lt;/head>
+	&lt;body>
+		&lt;div class="your-clock">&lt;/div>
+		
+		&lt;script src="/assets/js/libs/jquery.js">&lt;/script>
+		&lt;script src="/assets/js/flipclock/flipclock.min.js">&lt;/script>
+	&lt;/body>
+&lt;/html>
+</code></pre>
+
+<h3>Instantiating</h3>
+	
+<p>FlipClock.js requires jQuery for DOM manipulation. It works a typical jQuery plugin, but instead of returning a jQuery object, a FlipClock object is returned.</p>
+
+<pre><code class="language-clike">
+var clock = $('.your-clock').FlipClock({
+// ... your options here
+});
+</code></pre>
+
+<pre><code class="language-clike">
+var clock = new FlipClock($('.your-clock'), {
+// ... your options here
+});
+</code></pre>
+
+<p><em>Note, both these examples would produce the example same thing. Use the syntax that works best for you.</em></p>
+				
+					
+			
+							
+									<hr id="options" class="waypoint">
+										
+				<h2 >Options</h2>
+				
+				<h3>Factory Options</h3>
+
+<p>The factor options will change the way the FlipClock.Factory object is instantiated.</p>
+
+<dl>
+	<dt>classes</dt>
+	<dd><b>(object)</b> This is an object of CSS classes to use to append to DOM objects</dd>
+	<dt>clockFace</dt>
+	<dd><b>(string)</b> This is the name of the clock that is used to build the clock display. The default value is <em>HourlyCounter</em>.</dd>
+	<dt>clockFaceOptions</dt>
+	<dd><b>(object)</b> An object of options to be passed to the clock face. Each clock may implement its own unique set of options.</dd>
+	<dt>defaultClockFace</dt>
+	<dd><b>(string)</b> This is the default clock face to use if the defined clock face does not exist. The default value is <em>HourlyCounter</em>.</dd>
+</dl>
+
+<h3>Default Clock Face Options</h3>
+
+<p>Each clock face inherits a base set of clock face options, but each clock face choose to implement them or not, in addition to other options that are unique that specific clock face. Check the docs for the clock face you are using if you are looking for more options.</p>
+
+<dl>
+	<dt>autoPlay</dt>
+	<dd><b>(boolean)</b> If this is set to <em>false</em>, the clock will not automatically add the play class to start the animation. If the play class is not added, the clock value can still change but with no animation. The default value is <em>true</em>.</dd>
+	<dt>autoStart</dt>
+	<dd><b>(boolean)</b> If this is set to <em>false</em>, the clock will not automatically start. The default value is <em>true</em>.</dd>
+	<dt>countdown</dt>
+	<dd><b>(boolean)</b> If this is set to <em>true</em>, the clock will count down instead of up. The default value is <em>false</em>. Note, the default animation will always visually flip downwards.</dd>
+	<dt>defaultLanguage</dt>
+	<dd><b>(string)</b> Override the default language value. The default value is &quot;english&quot;.</dd>
+	<dt>language</dt>
+	<dd><b>(string)</b> This is the language you want to use. If the specified language doesn&#39;t exist, the default language will be used. Use this value to set the language. Only override the defaultLangauge parameter if you have a real need to do so.</dd>
+	<dt>minimumDigits</dt>
+	<dd><b>(int)</b> The number of minimum digits to display on the clock face. The default value is 0.</dd>
+</dl>
+				
+					
+			
+							
+									<hr id="events" class="waypoint">
+										
+				<h2 >Events</h2>
+				
+				<p>FlipClock has a full featured events API. Events are triggered by virtually every object and for every action that is performed. By design, it&#8217;s encouraged to always use events over callbacks if you are in a situation asking yourself which one to use. If an event is missing that you need, be sure to submit a pull request or issue on Github.</p>
+
+<p><a href="/events" class="button flat">Full Event Reference</a></p>
+
+<h3 id="event-on">on()</h3>
+
+<p>Bind an event to an object and return a new FlipClock.Event object.</p>
+
+<pre><code class="language-clike">
+var event = clock.on('some:event' function() {
+	// This code will trigger every time this event is triggered.
+});
+</code></pre>	
+
+<h3 id="event-once">once()</h3>
+
+<p>Bind an event to an object to only be triggered once and return a new FlipClock.Event object.</p>
+
+<pre><code class="language-clike">
+clock.once('some:event' function() {
+	// This code will be triggered once
+});
+</code></pre>
+
+<h3 id="event-off">off()</h3>
+
+<p>Remove all the events by a specific name created for the object. This method is chainable.</p>
+
+<pre><code class="language-clike">
+clock.off('some:event');
+</code></pre>
+
+<h3 id="event-trigger">trigger()</h3>
+
+<p>Trigger an event for the object. This method is chainable.</p>
+
+<pre><code class="language-clike">
+clock.trigger('some:event', 'some_value');
+</code></pre>
+				
+					
+			
+							
+									<hr id="callbacks" class="waypoint">
+										
+				<h2 >Callbacks</h2>
+				
+				<p>Callbacks are commonly used troughout JavaScript libraries so it was necessary to include them in FlipClock. Callbacks are simple and relatively straight forward but there are lot of use cases that callbacks make difficult. Before you use a callback, you should consider using <a href="#events">events</a>.</p>
+
+<dl>
+	<dt>onDestroy</dt>
+	<dd>This callback is triggered when the timer is destroyed</dd>
+	<dt>onCreate</dt>
+	<dd>This callback is triggered when the clock face is created</dd>
+	<dt>onInit</dt>
+	<dd>This callback is triggered when the FlipClock object is initialized</dd>
+	<dt>onInterval</dt>
+	<dd>This callback is triggered with each interval of the timer</dd>
+	<dt>onStart</dt>
+	<dd>This callback is triggered when the clock is started</dd>
+	<dt>onStop</dt>
+	<dd>This callback is triggered when the clock is stopped</dd>
+	<dt>onReset</dt>
+	<dd>This callback is triggered when the timer has been reset</dd>
+</dl>	
+
+<pre><code class="language-clike">
+var clock = new FlipClock($('.clock'), 100, {
+
+	// Create a minute counter
+	clockFace: 'MinuteCounter',
+
+	// The onStart callback
+	onStart: function() {
+		// Do something
+	},
+
+	// The onStop callback
+	onStop: function() {
+		// Do something
+	},
+
+	// The onReset callback
+	onReset: function() {
+		// Do something
+	}
+});
+</code></pre>
+				
+					
+			
+							
+									<hr id="methods" class="waypoint">
+										
+				<h2 >Methods</h2>
+				
+				<p>The following methods all belong to the <a href="#factory">FlipClock.Factory</a> class.</a>
+
+<div class="panel">
+	<h5>Chainable Methods</h5>
+
+	<p>If a method is chainable then it can be executed with the following syntax. Note, just because you *can* do something (like the example), doesn&#39;t always mean you should. Readible code is the name of the game. :)</p>
+
+<pre><code class="language-clike">
+clock.stop().setFaceValue(100).start(function() {
+	setTimeout(function() {
+		clock.stop().reset().start();
+	}, 3000);
+});
+</code></pre>
+</div>
+
+<h3 id="start">start()</h3>
+
+<p>Start the clock. This method is chainable.</p>
+
+<pre><code class="language-clike">
+clock.start(function() {
+// Optional callback will fire when the clock starts
+});
+</code></pre>		
+
+
+
+<h3 id="stop">stop()</h3>
+
+<p>Stop the clock. This method is chainable.</p>
+
+<pre><code class="language-clike">
+clock.stop(function() {
+// Optional callback will fire after the clock stops
+});
+</code></pre>
+
+
+
+<h3 id="stop">reset()</h3>
+
+<p>Reset the clock back to the original value. This method is chainable.</p>
+
+<pre><code class="language-clike">
+clock.reset(function() {
+// Optional callback will fire after the clock resets
+});
+</code></pre>
+
+
+
+<h3 id="getTime">getFaceValue()</h3>
+
+<p>Returns the clock face&#39;s value.</p>
+
+<pre><code class="language-clike">
+var time  = clock.getFaceValue();
+</code></pre>
+
+
+
+<h3 id="setTime">setFaceValue(value)</h3>
+
+<p>Set the clock face value. This method is chainable.</p>
+
+<pre><code class="language-clike">
+clock.setFaceValue(value);
+</code></pre>
+
+
+
+<h3 id="setCountdown">getCountdown()</h3>
+
+<p>Returns the true or false and indicates if the clock face is counting down.</p>
+
+<pre><code class="language-clike">
+clock.setCountdown(true);
+</code></pre>
+
+
+
+<h3 id="setCountdown">setCountdown(value)</h3>
+
+<p>Sets the clock face to a countdown if true, or forces the clock to count up if false.</p>
+
+<pre><code class="language-clike">
+clock.setCountdown(true);
+</code></pre>
+				
+					
+			
+					
+			
+					
+			
+					
+		
+		
+	</div>
+	
+</div>
+		
+	</div>
+	
+	<footer class="footer">
+	
+		<p class="footer-copy">&copy; 2014 - <a href="https://objectivehtml.com">Objective HTML, LLC</a></p>
+					
+	</footer>
+
+    <script src="/_themes/flipclockjs/js/libs/jquery.js"></script>
+	<script src="/_themes/flipclockjs/js/libs/sammy.min.js"></script>
+	<script src="/_themes/flipclockjs/js/libs/waypoints.min.js"></script>
+	<script src="/_themes/flipclockjs/js/flipclock/flipclock.js"></script>
+	<script src="/_themes/flipclockjs/js/app.js"></script>
+		
+		
+	<script type="text/javascript">
+	
+		var _gaq = _gaq || [];
+		_gaq.push(['_setAccount', 'UA-40061689-1']);
+		_gaq.push(['_trackPageview']);
+	
+		(function() {
+			var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+			ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+			var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+		})();
+	
+	</script>
+</div>
+
+</body>
+</html>

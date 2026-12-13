@@ -1,0 +1,71 @@
+/* Artfully masterminded by ZURB  */
+
+/* -------------------------------------------------- 
+   Table of Contents
+-----------------------------------------------------
+:: Shared Styles
+:: Page Style
+*/
+
+
+/* -----------------------------------------
+   Shared Styles
+----------------------------------------- */
+
+
+
+
+
+
+/* -----------------------------------------
+   Page Styles
+----------------------------------------- */
+
+
+.clock {
+	width: auto;
+	height: 116px;
+	margin: 0 auto;
+	display:inline-block;
+}
+
+.flip-clock-divider .flip-clock-label {
+	font-size: 24px;
+	color: rgb(204, 204, 204);
+}
+
+.flip-clock-divider.seconds .flip-clock-label { right: -114px; }
+.flip-clock-divider.minutes .flip-clock-label { right: -110px; }
+.flip-clock-divider.hours .flip-clock-label { right: -102px; }
+.flip-clock-dot { background: rgb(160, 160, 160); }
+.buttons { text-align: center; margin: 60px 0 0;}
+
+
+@media screen and (max-width: 767px) {
+
+    .clock { margin: 0 auto; height: 80px; }
+	
+	.flip-clock-wrapper ul { height: 50px; line-height: 50px; }
+	.flip-clock-wrapper ul li a div.up:after { top: 24px; }
+	.flip-clock-divider { height: 50px; }
+	.flip-clock-dot { height: 6px; width: 6px; left: 7px;}
+	.flip-clock-dot.top { top: 17px; }
+	.flip-clock-dot.bottom { bottom: 8px; }
+	
+	.flip-clock-divider .flip-clock-label { font-size: 16px; }
+	.flip-clock-divider.hours .flip-clock-label { right: -66px; }
+	.flip-clock-divider.minutes .flip-clock-label { right: -78px; }
+	.flip-clock-divider.seconds .flip-clock-label { right: -78px; }
+	
+	.flip-clock-wrapper ul { width: 37px; }
+	.flip-clock-wrapper ul li a div div.inn { font-size: 20px; }
+}
+
+.flip-clock-wrapper.clock-example { margin: 40px 0 20px 0;}
+
+.clock-example .flip-clock-label { font-size: 16px; }
+.clock-example .flip-clock-meridium a,
+.clock-example .flip-clock-meridium a:hover { font-size: 24px; color: rgb(74, 73, 74); position: absolute; top: 10px; }
+
+
+

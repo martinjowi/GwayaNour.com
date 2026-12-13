@@ -1,0 +1,826 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+
+using System.Web;
+
+/// <summary>
+/// Summary description for Basic
+/// </summary>
+public class TEACHER_Basic
+{
+    //public DBAccess.DBAccess DBAcc;
+    public DBAccess_wLog.DBAccess_wLog DBAcc;
+
+
+    public string str_Format_Date = "dd MMM yyyy";
+    public string str_Format_Time = "hh:mm:ss tt";
+    public string str_Format_DateTime = "dd MMM yyyy hh:mm:ss tt";
+
+	public TEACHER_Basic()
+    {
+        #region Set DBacc
+        DBAcc = new DBAccess_wLog.DBAccess_wLog(System.Configuration.ConfigurationSettings.AppSettings["CP_connStr"]);
+        #endregion
+	}
+
+    public string f_Get_UserCountry()
+    {
+        return "eg";
+    }
+
+    public static string secureInt(object _Val)
+    {
+        return Convert.ToDouble(_Val).ToString();
+    }
+    public static string secureStr(object _Val)
+    {
+        return _Val.ToString().Replace("'", "''");
+    }
+    public static string secureEnum_Int(object _Val)
+    {
+        return _Val.ToString().Replace("'", "''");
+    }
+    public static string secureDate(object _Val)
+    {
+        return secureDateTime(_Val.ToString(), "dd MMM yyyy");
+    }
+    public static string secureDateTime(object _Val)
+    {
+        return secureDateTime(_Val, "dd MMM yyyy hh:mm:ss tt");
+    }
+    public static string secureDateTime(object _Val, string _Format)
+    {
+        return Convert.ToDateTime(_Val).ToString(_Format);
+    }
+    public static string secureTime(object _Val)
+    {
+        return secureStr(_Val);
+        //return secureDateTime(_Val, "hh:mm:ss tt");
+    }
+    public static string formateOffer(object _Val)
+    {
+        return String.Format("{0:#,#.}", _Val);
+    }
+    public static string formateMoney(object _Val)
+    {
+        return String.Format("{0:#,#.}", _Val);
+    }
+    public static string f_FileExtension(string _File)
+    {
+        return (_File.Substring(_File.LastIndexOf(".")+1));
+    }
+
+    //-----------------------------------------------------------------
+
+    public static bool isNULL(object _Val)
+    {
+        if (_Val == Convert.DBNull ||
+            _Val == null)
+        {
+            return true;
+        }
+        //--------------------------
+        return false;
+    }
+    public static bool isTrue(object _Val)
+    {
+        if (_Val == Convert.DBNull ||
+            _Val == null)
+        {
+            return false;
+        }
+        //--------------------------
+        return Convert.ToBoolean(_Val);
+    }
+    public static bool f_DS_isEmpty(DataSet _DS) { return f_DS_isEmpty(_DS, 0); }
+    public static bool f_DS_isEmpty(DataSet _DS, int _Table)
+    {
+        if (_DS != null
+            && _DS.Tables.Count >= _Table + 1
+            && _DS.Tables[_Table].Rows.Count >= 1
+            && _DS.Tables[_Table].Rows[0][0] != Convert.DBNull)
+        {
+            return false;
+        }
+        return true;
+    }
+    public static double f_Int_errTo0(object _Val)
+    {
+        try
+        {
+            return Convert.ToDouble(_Val);
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+    public static int f_isApp()
+    {
+        /*
+            retVal:     0   ->  not App
+                        1   ->  is app - Android
+                        2   ->  is app - ios
+        */
+
+        //GETS THE CURRENT USER CONTEXT
+        HttpContext context = HttpContext.Current;
+
+        if (context.Request.Params["app"] != null)
+        {
+            return Convert.ToInt32(context.Request.Params["app"].Trim());
+        }
+
+        return 0;
+    }
+    public static bool f_isMobileBrowser()
+    {
+        //GETS THE CURRENT USER CONTEXT
+        HttpContext context = HttpContext.Current;
+
+        //FIRST TRY BUILT IN ASP.NT CHECK
+        if (context.Request.Browser.IsMobileDevice)
+        {
+            return true;
+        }
+        //THEN TRY CHECKING FOR THE HTTP_X_WAP_PROFILE HEADER
+        if (context.Request.ServerVariables["HTTP_X_WAP_PROFILE"] != null)
+        {
+            return true;
+        }
+        //THEN TRY CHECKING THAT HTTP_ACCEPT EXISTS AND CONTAINS WAP
+        if (context.Request.ServerVariables["HTTP_ACCEPT"] != null &&
+            context.Request.ServerVariables["HTTP_ACCEPT"].ToLower().Contains("wap"))
+        {
+            return true;
+        }
+        //AND FINALLY CHECK THE HTTP_USER_AGENT 
+        //HEADER VARIABLE FOR ANY ONE OF THE FOLLOWING
+        if (context.Request.ServerVariables["HTTP_USER_AGENT"] != null)
+        {
+            //Create a list of all mobile types
+            string[] mobiles =
+                new[]
+                {
+                    "midp", "j2me", "avant", "docomo", 
+                    "novarra", "palmos", "palmsource", 
+                    "240x320", "opwv", "chtml",
+                    "pda", "windows ce", "mmp/", 
+                    "blackberry", "mib/", "symbian", 
+                    "wireless", "nokia", "hand", "mobi",
+                    "phone", "cdm", "up.b", "audio", 
+                    "SIE-", "SEC-", "samsung", "HTC", 
+                    "mot-", "mitsu", "sagem", "sony"
+                    , "alcatel", "lg", "eric", "vx", 
+                    "NEC", "philips", "mmm", "xx", 
+                    "panasonic", "sharp", "wap", "sch",
+                    "rover", "pocket", "benq", "java", 
+                    "pt", "pg", "vox", "amoi", 
+                    "bird", "compal", "kg", "voda",
+                    "sany", "kdd", "dbt", "sendo", 
+                    "sgh", "gradi", "jb", "dddi", 
+                    "moto", "iphone"
+                };
+
+            //Loop through each item in the list created above 
+            //and check if the header contains that text
+            foreach (string s in mobiles)
+            {
+                if (context.Request.ServerVariables["HTTP_USER_AGENT"].
+                                                    ToLower().Contains(s.ToLower()))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+    public static bool f_isMobileBrowser_android()
+    {
+        //GETS THE CURRENT USER CONTEXT
+        HttpContext context = HttpContext.Current;
+
+        var agent = context.Request.UserAgent.ToLower();
+
+        // Check if IOS
+        if (agent == null)
+        {
+        }
+        else if (agent.Contains("android"))
+        {
+            return true;
+        }
+
+        return false;
+    }
+    public static bool f_isMobileBrowser_ios()
+    {
+        //GETS THE CURRENT USER CONTEXT
+        HttpContext context = HttpContext.Current;
+
+        var agent = context.Request.UserAgent.ToLower();
+
+        // Check if IOS
+        if (agent == null)
+        {
+        }
+        else if (agent.Contains("ios") || agent.Contains("iphone") || agent.Contains("ipad") || agent.Contains("ipad"))
+        {
+            return true;
+        }
+
+        return false;
+    }
+    public static DataRow f_DS_getDR(DataSet _DS, int _Table, string _KeyColumn, object _Key)
+    {
+        foreach (DataRow DR in _DS.Tables[_Table].Rows)
+        {
+            if (DR[_KeyColumn].ToString().Trim() == _Key.ToString().Trim())
+            {
+                return DR;
+            }
+        }
+        return null;
+    }
+    public static object f_DS_getVal(DataSet _DS, int _Table, string _KeyColumn, string _ValueColumn, object _Key)
+    {
+        foreach (DataRow DR in _DS.Tables[_Table].Rows)
+        {
+            if (DR[_KeyColumn].ToString().Trim() == _Key.ToString().Trim())
+            {
+                return DR[_ValueColumn];
+            }
+        }
+        return null;
+    }
+    public static bool f_File_isPhoto(object _Filename)
+    {
+        if (_Filename == null ||
+            _Filename.ToString().Trim() == "")
+            return false;
+        //-------------------------------------------------
+        if (_Filename.ToString().ToLower().EndsWith(".jpg")
+            || _Filename.ToString().ToLower().EndsWith(".jpeg")
+            || _Filename.ToString().ToLower().EndsWith(".bmp")
+            || _Filename.ToString().ToLower().EndsWith(".gif")
+            || _Filename.ToString().ToLower().EndsWith(".tiff")
+            || _Filename.ToString().ToLower().EndsWith(".png"))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public static object f_Mobile__ForDBuse(object _Val)
+    {
+        if (Basic.f_Int_errTo0(_Val) <= 0)
+        {
+            return 0;
+        }
+        else
+        {
+            return Convert.ToDouble("1" + _Val.ToString());
+        }
+    }
+    public static object f_Mobile__fromDB(object _Val)
+    {
+        if (_Val != null && _Val!=Convert.DBNull)
+        {
+            return _Val.ToString().Substring(1);
+        }
+
+        return _Val;
+    }
+    public static bool f_Param_isPassed(string _Param_Name)
+    {
+
+        //GETS THE CURRENT USER CONTEXT
+        HttpRequest Request = HttpContext.Current.Request;
+
+        if (Request.Params[_Param_Name] != null && Request.Params[_Param_Name].Trim()!="")
+        {
+            return true;
+        }
+
+        return false;
+    }
+    public static bool f_isEmbed()
+    {
+        if (!f_Param_isPassed("isEmbed")){
+            return false;}
+
+        if (HttpContext.Current.Request.Params["isEmbed"].Trim() == "1"){
+            return true;}
+
+        return false;
+    }
+    public static bool f_isNoFilterBar()
+    {
+        if (!f_Param_isPassed("isNoFilterBar"))
+        {
+            return false;
+        }
+
+        if (HttpContext.Current.Request.Params["isNoFilterBar"].Trim() == "1")
+        {
+            return true;
+        }
+
+        return false;
+    }
+    public static string f_Minute_to_Hour(object _Val)
+    {
+        return Math.Round(Convert.ToDouble(_Val) / Convert.ToDouble(60), 2).ToString();
+    }
+    public static DateTime f_TimeToDatetime(object _At, object _On)
+    {
+        return Convert.ToDateTime(f_Date_format_forEntry(_On) + " " + f_Time_format_forEntry(_At));
+    }
+    public static string f_Date_WeekDay_Short(object _On)
+    {
+        return Convert.ToDateTime(_On).DayOfWeek.ToString().Substring(0,3);
+    }
+    public static bool bool_isTrue(object _Val)
+    {
+        if (_Val == Convert.DBNull ||
+            _Val == null)
+            return false;
+        //--------------------------
+        return Convert.ToBoolean(_Val);
+    }
+    public static int bool_toInt(object _Val)
+    {
+        if (_Val == Convert.DBNull ||
+            _Val == null)
+            return 1;
+        //--------------------------
+        return Convert.ToInt32(_Val)+2;
+    }
+    public static bool int_IsNumeric(string str)
+    {
+        try
+        {
+            str = str.Trim();
+            int foo = int.Parse(str);
+            return (true);
+        }
+        catch (FormatException)
+        {
+            // Not a numeric value
+            return (false);
+        }
+    }
+    public static double int_100ORmore(object _Val)
+    {
+        if (Convert.ToDouble(_Val) > 100)
+        {
+            return Convert.ToDouble(_Val);
+        }
+        return 100;
+    }
+    public static bool int_in(double _Val, double[] _Ins)
+    {
+        foreach (double dbl in _Ins)
+        {
+            if (_Val == dbl)
+                return true;
+        }
+        return false;
+    }
+    
+    //-----------------------------------------------------------------
+
+    public int[] f_DS_indeces_forVal(DataSet _DS, int _TableIndex, string _colName, string _Val, bool _ExactVal, bool _FirstFound)
+    {
+        /*
+            return rows indeces by searching all rows for the given value in the given column
+            Null        :   not found
+            _ExactVal   :   1 : column=Val
+                            0 : Val found in column          
+         ************************************************************************************/
+        
+
+        int[] retVal;
+        //---------------------------------
+
+        int int_colIndex=_DS.Tables[_TableIndex].Columns.IndexOf(_colName);
+        if(int_colIndex==null || int_colIndex<0)return null;
+
+
+
+        int int_rowIndex=0;
+        string str_rowsIndecesArr="";
+
+        #region Search
+        foreach (DataRow DR in _DS.Tables[_TableIndex].Rows)
+        {
+            if (
+                DR[int_colIndex] != Convert.DBNull &&
+                (
+                    (_ExactVal && DR[int_colIndex].ToString().Trim() == _Val.Trim())
+                    ||
+                    (!_ExactVal && DR[int_colIndex].ToString().IndexOf(_Val.Trim()) >= 0)
+                )
+              )
+            {
+                if (_FirstFound)
+                {
+                    retVal = new int[1];
+                    retVal[0] = int_rowIndex;
+                    return retVal;
+                }
+                else
+                {
+                    str_rowsIndecesArr += str_rowsIndecesArr.Trim() != "" ? "," : "";
+                    str_rowsIndecesArr += int_rowIndex.ToString();
+                }
+            }
+            int_rowIndex++;
+        }
+        //HttpContext.Current.Response.End();
+        #endregion
+
+        if (str_rowsIndecesArr.Trim()=="")return null;
+
+        #region Set retVal
+        retVal =new int[str_rowsIndecesArr.Split(new char[]{','}).Length];
+        int i=0;
+        foreach (string str in str_rowsIndecesArr.Split(new char[] { ',' }))
+        {
+            retVal[i] = Convert.ToInt32(str);
+            i++;
+        }
+        #endregion
+
+        //---------------------------------
+
+        return retVal;
+    }
+    public void f_Error(int _errCode, HttpResponse _Response)
+    {
+        /*
+            1   ->  no Location
+            2   ->  no Langs
+        */
+        _Response.End();
+    }
+    public string f_Link(string _Link, string _Params, bool _TrackParams, HttpRequest _Request)
+    {
+        string str_URL = _Link;
+        //--------------------------------------------
+        if (_TrackParams)
+        {
+            //Module_ID
+            if (f_URL_hasParam(_Request.RawUrl, "M"))
+            {
+                str_URL = f_URL_addParam(str_URL, "M", f_URL_getParam(_Request.RawUrl, "M"));
+            }
+
+            //Currency_ID
+            if (f_URL_hasParam(_Request.RawUrl, "CurID"))
+            {
+                str_URL = f_URL_addParam(str_URL, "CurID", f_URL_getParam(_Request.RawUrl, "CurID"));
+            }
+
+            //Currency_Symbol
+            if (f_URL_hasParam(_Request.RawUrl, "CurSmbl"))
+            {
+                str_URL = f_URL_addParam(str_URL, "CurSmbl", f_URL_getParam(_Request.RawUrl, "CurSmbl"));
+            }
+        }
+        //--------------------------------------------
+        if (_Params != null && _Params.Trim()!="")
+        {
+            str_URL = f_URL_addParams(str_URL, _Params);
+        }
+        //--------------------------------------------
+        return str_URL;
+    }
+    public string f_GetIPAddress(System.Web.HttpContext _context)
+    {
+        string ipAddress = _context.Request.ServerVariables["HTTP_X_FORWARDED_FOR"];
+
+        if (!string.IsNullOrEmpty(ipAddress))
+        {
+            string[] addresses = ipAddress.Split(',');
+            if (addresses.Length != 0)
+            {
+                return addresses[0];
+            }
+        }
+
+        return _context.Request.ServerVariables["REMOTE_ADDR"];
+    }
+
+    public static string f_Date_format_forEntry(object _Date)
+    {
+        return Convert.ToDateTime(_Date).ToString("dd MMM yyyy");
+    }
+    public static string f_Date_format_forList(object _Date)
+    {
+        return Convert.ToDateTime(_Date).ToString("dd/MM/yyyy");
+    }
+    public static string f_Date_format_forID(object _Date)
+    {
+        return Convert.ToDateTime(_Date).ToString("ddMMyyyy");
+    }
+    public static string f_Time_format_forList(object _Date)
+    {
+        try
+        {
+            return Convert.ToDateTime("1 jan 2000 " + _Date.ToString()).ToString("hh:mmtt");
+        }
+        catch
+        {
+            return Convert.ToDateTime(_Date.ToString()).ToString("hh:mmtt");
+        }
+    }
+    public static string f_Time_format_forList_24H(object _Date)
+    {
+        try
+        {
+            return Convert.ToDateTime("1 jan 2000 " + _Date.ToString()).ToString("hh:mm");
+        }
+        catch
+        {
+            return Convert.ToDateTime(_Date.ToString()).ToString("HH:mm");
+        }
+    }
+    public static string f_Time_format_forEntry(object _Date)
+    {
+        try
+        {
+            return Convert.ToDateTime("1 jan 2000 " + _Date.ToString()).ToString("hh:mm tt");
+        }
+        catch
+        {
+            return Convert.ToDateTime(_Date.ToString()).ToString("hh:mm tt");
+        }
+    }
+    public static string f_DateTime_format_forList(object _Date)
+    {
+        if (_Date == null || _Date == Convert.DBNull)
+            return "";
+
+        return Convert.ToDateTime(_Date).ToString("dd/MM/yyyy hh:mm tt");
+    }
+    public static string f_DateTime_format_forID(object _Date)
+    {
+        if (_Date == null || _Date == Convert.DBNull)
+            return "";
+
+        return Convert.ToDateTime(_Date).ToString("ddMMyyyy hhmm");
+    }
+    public static string f_DateTime_format_forEntry(object _Date)
+    {
+        return Convert.ToDateTime(_Date).ToString("dd MMM yyyy hh:mm:ss tt");
+    }
+    public static string f_Minutes_format_Time(object _Val)
+    {
+        return TimeSpan.FromMinutes(Convert.ToInt32(_Val)).ToString(@"hh\:mm");
+    }
+    public static DateTime f_TodayNow(object _Employee_ID, object _TimeCorr)
+    {
+        return DateTime.Now;
+    }
+
+    public string f_URL_Tracked(string _URL,string _Params)
+    {
+        return f_URL_addParams(_URL, _Params);
+    }
+    public bool f_URL_hasParam(string _URL, string _Param_Key)
+    {
+        if (_URL.ToLower().IndexOf("?" + _Param_Key.ToLower() + "=") >= 0
+            || _URL.ToLower().IndexOf("&" + _Param_Key.ToLower() + "=") >= 0)
+        {
+            return true;
+        }
+        return false;
+    }
+    public string f_URL_addParam(string _URL, string _Param_Key, string _Param_Value)
+    {
+        string str_retURL = _URL;
+        str_retURL = f_URL_removeParam(str_retURL, _Param_Key);
+        str_retURL += str_retURL.IndexOf("?") > 0 ? "&" : "?";
+        str_retURL += _Param_Key + "=" + _Param_Value;
+        return str_retURL;
+    }
+    public string f_URL_addParams(string _URL, string _Params)
+    {
+        if (_Params == null || _Params.Trim() == "")
+        {
+            return _URL;
+        }
+
+        //--------------------
+
+        string str_URL = _URL;
+
+        foreach (string _Param in _Params.Split(new char[] { '&' }))
+        {
+            str_URL = f_URL_addParam(str_URL, _Param.Split(new char[] { '=' })[0], _Param.Split(new char[] { '=' })[1]);
+        }
+        return str_URL;
+    }
+    public string f_URL_removeParams(string _URL, string _Params)
+    {
+        if (_Params == null || _Params.Trim() == "")
+        { return _URL; }
+        //-----------
+        string str_RET = _URL;
+        foreach (string _Param0 in _Params.Split(new char[] { '&' }))
+        {
+            foreach (string _Param1 in _Param0.Split(new char[] { ',' }))
+            {
+                str_RET = f_URL_removeParam(str_RET, _Param1);
+            }
+        }
+        return str_RET;
+    }
+    public string f_URL_removeParam(string _URL, string _Param)
+    {
+        string str_URL = "";
+        int int_indexStart = 0;
+        int int_indexEnd = 0;
+
+        str_URL = _URL;
+
+        #region get start index
+        int_indexStart = str_URL.ToLower().IndexOf("?" + _Param.ToLower() + "=");
+        if (int_indexStart < 0)
+            int_indexStart = str_URL.ToLower().IndexOf("&" + _Param.ToLower() + "=");
+        #endregion
+
+        if (int_indexStart <= 0)
+            return str_URL;
+        //int_indexStart += 1;
+
+        #region get end index
+        int_indexEnd = str_URL.ToLower().IndexOf("&", int_indexStart + 1);
+        if (int_indexEnd < 0)
+            int_indexEnd = str_URL.Length;
+        int_indexEnd -= 1;
+        #endregion
+
+        str_URL = str_URL.Remove(int_indexStart, int_indexEnd - int_indexStart + 1);
+        str_URL += "^rmv^";
+        str_URL = str_URL.Replace("?&", "?").Replace("&&", "&").Replace("?^rmv^", "").Replace("&^rmv^", "").Replace("^rmv^", "")
+            .Replace("/&", "/?").Replace(".aspx&", ".aspx?").Replace(".php&", ".php?").Replace(".html&", ".html?").Replace(".htm&", ".htm?");
+
+
+        return str_URL;
+    }
+    public string f_URL_getParam(string _URL, string _Param)
+    {
+        string str_URL = "";
+        int int_indexStart = 0;
+        int int_indexEnd = 0;
+
+        str_URL = _URL;
+
+        #region get start index
+        int_indexStart = str_URL.ToLower().IndexOf("?" + _Param.ToLower() + "=");
+        if (int_indexStart < 0)
+            int_indexStart = str_URL.ToLower().IndexOf("&" + _Param.ToLower() + "=");
+        #endregion
+
+        if (int_indexStart <= 0)
+            return null;
+        int_indexStart += _Param.Length + 2;
+
+        #region get end index
+        int_indexEnd = str_URL.ToLower().IndexOf("&", int_indexStart);
+        if (int_indexEnd < 0)
+            int_indexEnd = str_URL.Length;
+        int_indexEnd -= 1;
+        #endregion
+
+        return str_URL.Substring(int_indexStart, int_indexEnd - int_indexStart + 1);
+    }
+    public string f_URL_getLangSymbol(string _URL)
+    {
+        if (_URL.ToLower().Contains("/en/") || _URL.ToLower().Contains("\\en\\"))
+        { return "en"; }
+        else
+        { return "ar"; }
+    }
+
+    public object f_getLangID_FromSymbol(string _LangSymbol)
+    {
+        switch (_LangSymbol.ToLower().Trim())
+        {
+            case "en":
+                return 1;
+                break;
+            case "ar":
+                return 2;
+                break;
+        }
+        return 1;
+    }
+    public object f_getLangSymbol_FromID(object _LangID)
+    {
+        switch (Convert.ToInt32(_LangID))
+        {
+            case 1:
+                return "en";
+                break;
+            case 2:
+                return "ar";
+                break;
+        }
+        return "ar";
+    }
+    public object f_getDefaultCurrencyID(object _Module_ID, object _Location_ID)
+    {
+        return 1;
+    }
+    public object f_getCurrencySymbol_FromID(object _CurrencyID, object _LangID)
+    {
+        return "LE";
+    }
+    //----------------------------------------------------------------
+
+    /*
+    public DBAccess_wLog.DBAccess_wLog[] f_DBAs_a7la_DBs(double _Type, DateTime _On_From, DateTime _On_To, double _ID_From, double _ID_To)
+    {
+        DBAccess_wLog.DBAccess_wLog[] DBAcc;
+        DataSet DS;
+
+        //------------------------------------------------------
+
+        DS = DBAcc_co.DataSetSel(@"   dbo.sp_a7la_DBs " + (_Type != null ? secureInt(_Type) : "NULL") + @" 
+                                                        ," + (_On_From != null ? ("'" + secureDate(_On_From) + "'") : "NULL") + @"
+                                                        ," + (_On_To != null ? ("'" + secureDate(_On_To) + "'") : "NULL") + @"
+                                                        ," + (_ID_From != null && _ID_From != -1 ? secureInt(_ID_From) : "NULL") + @"
+                                                        ," + (_ID_To != null && _ID_To != -1 ? secureInt(_ID_To) : "NULL") + @"                   ");
+
+        if (!f_DS_isEmpty(DS))
+        {
+            DBAcc = new DBAccess_wLog.DBAccess_wLog[DS.Tables[0].Rows.Count];
+            for (int i = 0; i < DS.Tables[0].Rows.Count; i++)
+            {
+                //DBAcc[i] = new DBAccess_wLog.DBAccess_wLog(System.Configuration.ConfigurationSettings.AppSettings["a7la_usersCurr_connStr"].Replace("[--DBname--]", DS.Tables[0].Rows[i][0].ToString()), Convert.ToDouble(System.Configuration.ConfigurationSettings.AppSettings["a7la_co_Module_ID"]));
+                DBAcc[i] = new DBAccess_wLog.DBAccess_wLog(System.Configuration.ConfigurationSettings.AppSettings["a7la_usersCurr_connStr"].Replace("[--DBname--]", DS.Tables[0].Rows[i][0].ToString()));
+            }
+        }
+        else
+        {
+            DBAcc = null;
+        }
+
+        //------------------------------------------------------
+
+        return DBAcc;
+    }
+    public string[] f_DBnames_a7la_DBs(double _Type, DateTime _On_From, DateTime _On_To, double _ID_From, double _ID_To)
+    {
+        string[] DBAcc;
+        DataSet DS;
+
+        //------------------------------------------------------
+
+        DS = DBAcc_co.DataSetSel(@"   dbo.sp_a7la_DBs " + (_Type != null ? secureInt(_Type) : "NULL") + @" 
+                                                        ," + (_On_From != null ? ("'" + secureDate(_On_From) + "'") : "NULL") + @"
+                                                        ," + (_On_To != null ? ("'" + secureDate(_On_To) + "'") : "NULL") + @"
+                                                        ," + (_ID_From != null && _ID_From >= 0 ? secureInt(_ID_From) : "NULL") + @"
+                                                        ," + (_ID_To != null && _ID_To >= 0 ? secureInt(_ID_To) : "NULL") + @"                   ");
+
+        if (!f_DS_isEmpty(DS))
+        {
+            DBAcc = new string[DS.Tables[0].Rows.Count];
+            for (int i = 0; i < DS.Tables[0].Rows.Count; i++)
+            {
+                DBAcc[i] = DS.Tables[0].Rows[i][0].ToString();
+            }
+        }
+        else
+        {
+            DBAcc = null;
+        }
+
+        //------------------------------------------------------
+
+        return DBAcc;
+    }
+    public string f_DBname_deals(DBAccess_wLog.DBAccess_wLog _DBAcc_Deals_X, double _Module_ID)
+    {
+        DBAccess_wLog.DBAccess_wLog DBAcc_Deals = new DBAccess_wLog.DBAccess_wLog();
+        #region Set DBAcc_Deals
+        if (_DBAcc_Deals_X != null)
+        {
+            DBAcc_Deals = _DBAcc_Deals_X;
+        }
+        else
+        {
+            DBAcc_Deals = new DBAccess_wLog.DBAccess_wLog(System.Configuration.ConfigurationSettings.AppSettings["a7la_deals_Main_connStr"]);
+        }
+        #endregion
+        return DBAcc_Deals.DataSetSel(@"   SELECT dbo.f_deals_Modules_DBName(" + _Module_ID.ToString() + @")    ").Tables[0].Rows[0][0].ToString();
+    }
+    */
+}
+
+

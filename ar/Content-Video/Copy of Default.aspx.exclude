@@ -1,0 +1,205 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="../MasterPage.master" AutoEventWireup="true" CodeFile="../../Code/Content-Video/Default.aspx.cs" Inherits="ContentVideo_Default" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE" Runat="Server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="head_POST" Runat="Server">
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="Header" Runat="Server">
+</asp:Content>
+<asp:Content ID="Content4" ContentPlaceHolderID="Body" Runat="Server">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="content full-height" data-pagetitle="Lamborgini Video Project">
+
+
+
+
+
+
+
+
+    <div class="fl-wrap full-height   video-single-wrapper">
+
+        <div class="show-details shibtn unvisthum2 sd_btn sd_btn2">Project Details <i class="fal fa-long-arrow-right"></i></div>
+        
+        <div class="video-holder-wrap fhhw">
+
+            <div class="bg par-elem" data-bg="../../temp/banner1.gif" style="background-image: url(&quot;https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/10.jpg&quot;);"></div>
+            <div class="overlay"></div>
+            <div class="half-hero-wrap">
+                <div class="hhw_header">
+                    <div class="rotate_text hero-decor-let"><div>25 MAY 2020</div></div>
+                </div>
+				<h1>Lokomotive  Agency<br>     <span> Video </span> Project</h1>							
+                <h4>Praesent eu massa vel diam laoreet elementum ac sed felis. Donec suscipit ultricies risus sed mollis. Donec volutpat porta risus posuere imperdiet.</h4>
+			    <div class="clearfix"></div>
+            </div>
+                        						        <!--hero_promo-wrap-->
+            <div class="hero_promo-wrap bot-element2">
+                <div class="hero_promo-title">
+                    <h4>Play Video in YouTube</h4>
+                    <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p>
+                </div>
+                <div class="hero_promo-button">
+					<div class="bg" data-bg="https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/3.jpg"></div>
+					<div class="overlay"></div>
+                    <a href="https://www.youtube.com/watch?v=fWo6LtquHvs" class="image-popup"  ><i class="fas fa-play"></i></a>
+                </div>
+            </div>
+							            <!-- gallery -->
+            <div class="dynamic-gal hdyn_gal" 
+                data-dynamicPath="[{'src': 'https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/19.jpg'},{'src': 'https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/3-3.jpg'},{'src': 'https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/6.jpg'},{'src': 'https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/8-2.jpg'},{'src': 'https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/11.jpg'},]">   
+                <i class="fal fa-search"></i> 
+                <span>Project Gallery</span>
+            </div>
+
+		</div>
+        
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="det-overlay act-closedet"></div>
+    <div class="fix-pr-det hid-det hid-det-anim">
+        <div class="fix-pr-det-dec"></div>
+        <div class="fix-pr-det-dec2 color-bg"></div>
+        <div class="act-closedet closedet_style"><i class="fal fa-times"></i></div>
+
+        <div class="pr-det-container    fl-wrap full-height hidden-section">
+        <div class="initscroll pr-details-wrap zo-no-overflow">
+
+
+
+
+
+
+        <div class="fixed-column-wrap">
+        <div class="fixed-column-wrap-content">																					
+		<div class="bg"  data-bg="https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/11.jpg"></div>
+		<div class="overlay"></div>
+        <div class="progress-bar-wrap bot-element">
+            <div class="progress-bar"></div>
+        </div>
+        <div class="fixed-column-wrap_title first-tile_load">
+            <h2>PORTFOLIO <br>SINGLE</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in pulvinar neque. Nulla finibus lobortis pulvinar.  </p>
+		</div>
+        <div class="fixed-column-dec"></div>
+        <div class="fixed-column-linedec"></div>
+        <div class="scroll-notifer">Scroll Down  </div>                            
+        </div>
+        </div>
+
+
+
+
+        <div class="clear"></div>
+                                
+        
+        
+                                
+        <section  class="scroll_sec vc_template -freeCntnt" style="padding-top:0px; padding-bottom:0px;">
+                 
+
+                                
+                                
+        </section>
+        </div>
+        </div>
+        <!--content-nav_holder-->
+        <div class="content-nav_holder" style="display:none">
+            <div class="content-nav">
+                <ul>
+                    <li>																						                                                    
+                        <a href="" class="ln ajax"><i class="fal fa-long-arrow-left"></i><span>Prev - Branding Presentation</span></a>
+                        <div class="content-nav-media">
+                            <div class="bg"  data-bg=""></div>
+                        </div>
+					</li>
+                    <li>
+						<a href="" class="rn ajax"><span >Next - Travel Outdoor Website</span> <i class="fal fa-long-arrow-right"></i></a>
+                        <div class="content-nav-media">
+                            <div class="bg"  data-bg="https://webredox.net/demo/wp/zonar/wp-content/uploads/2020/11/7-1-758x520.jpg"></div>
+                        </div>
+					</li>
+                </ul>
+            </div>
+        </div>
+        <!--content-nav_holder end -->
+    </div>
+                    <!-- project details  end-->
+                    <!--thumbnail-container-->
+    <div class="thumbnail-container tc2">
+        <div class="thumbnail-wrap">
+        </div>
+    </div>
+    <!--thumbnail-container end-->
+    <div class="body-color-bg"></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</asp:Content>
+

@@ -1,0 +1,48 @@
+body { text-align: left; }
+textarea, input[type="text"], input[type="password"], input[type="datetime"], input[type="datetime-local"], input[type="date"], input[type="month"], input[type="time"], input[type="week"], input[type="number"], input[type="email"], input[type="url"], input[type="search"], input[type="tel"], input[type="color"], input[type="file"], select, select.form-control {
+    text-align: left;
+    padding-left:10px; padding-right:5px; }
+.pull-right {float: left !important;}
+.pull-left {float: right !important;}
+.buttons .back i {
+    -moz-transform: scaleX(-1);
+    -o-transform: scaleX(-1);
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+    filter: FlipH;
+    -ms-filter: "FlipH";
+}
+aside .box ul.list-unstyled li a.children:after 
+{
+    left: auto; 
+    right: 15px;
+    -moz-transform: scaleX(-1);
+    -o-transform: scaleX(-1);
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+    filter: FlipH;
+    -ms-filter: "FlipH";
+}
+aside .box ul.list-unstyled li a {text-align: left; padding-left:25px; padding-right:18px;}
+.category_menu>li>ul {right: auto; left: 107%;}
+.box.category ul.category_menu > li > ul a {text-align: left;}
+.box.category .category_menu>li>ul>li {float: left; text-align:left;}
+.product-filter_elem {float: right;}
+.product-thumb .name {text-align: left;}
+.product-thumb .product-btn-add, .product-thumb .product-btn {float: right; margin-right: auto;  margin-left: 4px;}
+.product-list .product-thumb .caption, .product-list .product-thumb .cart-button {float: right; margin-left:5px;}
+.product-list .product-thumb .image, .product-list .product-thumb .caption, .product-list .product-thumb .aside {float: left;}
+.product-list .product-thumb .caption {border-left: none; border-right: 1px solid #eeeeee;}
+
+
+.field-label {text-align: left;}
+
+
+
+
+@media (min-width: 768px)
+{
+    .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9 {
+        float: left;
+    }
+}

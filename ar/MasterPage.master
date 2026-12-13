@@ -1,0 +1,91 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="../Code/MasterPage.master.cs" Inherits="_MasterPage" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE" Runat="Server">
+    
+    <link href="../css/XTRA.css" rel="stylesheet">
+    <link href="../../CSS/Fonts.css" rel="stylesheet">
+    <asp:ContentPlaceHolder id="head_PRE" runat="server">
+    </asp:ContentPlaceHolder>
+
+</asp:Content>
+
+
+
+
+
+
+
+
+<asp:Content ID="Content2" ContentPlaceHolderID="head_POST" Runat="Server">
+
+    <asp:ContentPlaceHolder id="head_POST" runat="server">
+    </asp:ContentPlaceHolder>
+
+</asp:Content>
+
+
+
+
+
+
+
+
+<asp:Content ID="Content3" ContentPlaceHolderID="Header" Runat="Server">
+
+    <asp:ContentPlaceHolder id="Header" runat="server">
+    </asp:ContentPlaceHolder>
+
+</asp:Content>
+
+
+
+
+
+<asp:Content ID="Content5" ContentPlaceHolderID="Navigation" Runat="Server">
+
+    <div class="nav-holder">
+        <div class="nav-holder-wrap but-hol">
+            <div class="nav-container fl-wrap">
+                <!-- nav -->
+                <nav class="nav-inner" id="menu">
+                    <ul>
+                    <li id="menu-item---1" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children"><a href="../Home/">الحاجات الجديدة</a></li>
+                    <li id="menu-item---2" class="menu-item menu-item-type-post_type menu-item-object-page"><a>عايز تشوف ايه</a>
+                    <ul class="sub-menu">
+	                    <li id="menu-item---0" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="../Categories/" class="ajax">الانواع</a></li>
+	                    <%= str_Menu_Upper %>
+                    </ul>
+                    </li>
+                    <li id="menu-item---5" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="../Shop/" class="ajax">الهدايا</a></li>
+                    <li id="menu-item---3" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="../About Us/" class="ajax">احنا مين</a></li>
+                    <li id="menu-item---4" class="menu-item menu-item-type-post_type menu-item-object-page"><a href="../Contact Us/" class="ajax">اتواصل معانا</a></li>
+                    </ul>
+                </nav>
+                <!-- nav end-->
+            </div>
+            <div class="nav-footer">
+            <table border=0 cellpadding=0 cellspacing=0>
+            <tr>
+            <td>© gwayanour.com / كل الحقوق محفوظة </td>
+            </tr>
+            <tr>
+            <td>developed by <a target=_blank href="http://www.sam-ware.com/?pop=1">SAMware</a></td>
+            </tr>
+            </table>
+            </div>
+            <div class="nav-holder-wrap_line"></div>
+            <div class="nav-holder-wrap_dec"></div>
+        </div>
+    </div>
+
+</asp:Content>
+
+
+
+<asp:Content ID="Content4" ContentPlaceHolderID="Body" Runat="Server">
+
+    <asp:ContentPlaceHolder id="Body" runat="server">
+    </asp:ContentPlaceHolder>
+
+</asp:Content>
+
