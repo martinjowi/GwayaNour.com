@@ -1,332 +1,164 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="../MasterPage.master" AutoEventWireup="true" CodeFile="../../Code/Quiz/Default.aspx.cs" Inherits="Quiz_Default" %>
+<%@ Page Title="" Language="C#" MasterPageFile="../AppMaster.master" AutoEventWireup="true" CodeFile="../../Code/Quiz/Default.aspx.cs" Inherits="Quiz_Default" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE" Runat="Server">
+<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE2" Runat="Server">
 
 <script type='text/javascript' src="../../JS/Specials/Quiz.js"></script>
 
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="head_POST" Runat="Server">
+<asp:Content ID="Content2" ContentPlaceHolderID="head_POST2" Runat="Server">
 </asp:Content>
-<asp:Content ID="Content3" ContentPlaceHolderID="Header" Runat="Server">
+<asp:Content ID="Content3" ContentPlaceHolderID="Header2" Runat="Server">
 </asp:Content>
-<asp:Content ID="Content4" ContentPlaceHolderID="Body" Runat="Server">
+<asp:Content ID="Content4" ContentPlaceHolderID="Body2" Runat="Server">
 
+<%
+    /* ============================================================
+       QUESTION STATE
+       ============================================================ */
+    if (!Basic.isNULL(DS_nextQuestion)
+        && !Basic.f_DS_isEmpty(DS_nextQuestion))
+    {
+        int int_Total = 0;
+        int int_Current = 0;
+        try { int_Total = Convert.ToInt32(var_QuestionsCounter_Total); } catch { int_Total = 0; }
+        try { int_Current = Convert.ToInt32(var_QuestionsCounter_Current); } catch { int_Current = 0; }
+%>
+<div class="gn-wrap" data-pagetitle="الاسئلة">
 
+    <div class="gn-quiz-head">
+        <span class="gn-quiz-count">سؤال <%= var_QuestionsCounter_Current %> / <%= var_QuestionsCounter_Total %></span>
+        <span class="gn-quiz-label">اختبر نفسك</span>
+    </div>
 
+    <div class="gn-segments">
+        <%
+            for (int i = 1; i <= int_Total; i++)
+            {
+        %>
+        <i class="<%= i <= int_Current ? "is-on" : "" %>"></i>
+        <%
+            }
+        %>
+    </div>
 
+    <div class="gn-question">
+        <div class="hint">اختر الإجابة الصحيحة</div>
+        <div class="q"><%= DS_nextQuestion.Tables[0].Rows[0]["Title"].ToString() %></div>
+    </div>
 
-
-
-
-
-
-<div class="content -_Main full-height _Quiz_" data-pagetitle="الاسئلة">
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-    <%
-        if (!Basic.isNULL(DS_nextQuestion)
-            && !Basic.f_DS_isEmpty(DS_nextQuestion))
-        {
-    %>
-    <div class="fs-hero-wrap">
-        <!--
-        <div class="bg" data-bg="../../CONFIG/_/Login/BG.png"></div>
-        <div class="overlay"></div>
-        -->
-		<h3 class="comment-reply-title -_QuestionsCounter">
-        <div class="comment-title-area crunchify-text">
-            <div class="pr-subtitle -Light">
-            <table border=0 cellpadding=0 cellspacing=0>
-            <tr>
-            <td>سؤال&nbsp;</td>
-            <td><span class="-Current"><%= var_QuestionsCounter_Current %></span></td>
-            <td><span class="-Total">/<%= var_QuestionsCounter_Total %></span></td>
-            </tr>
-            </table>
-            </div>
-        </div>                          
-        </h3>
-
-        <div class="error-wrap fl-wrap">
-        <div class="container">
-                                
-            <div id="respond" class="comment-respond -_Question">
-
-
-		    <h3 id="reply-title" class="comment-reply-title">
-            <div class="comment-title-area crunchify-text"><div class="pr-subtitle -Light"><span><%= DS_nextQuestion.Tables[0].Rows[0]["Title"].ToString() %></span></div></div>
-            <div class="section-separator fl-wrap sp2"><span></span></div>                             
-            </h3>
-                            
-            <div class="add-comment custom-form">
-                            
-            <div class="row">
-            <% 
+    <div class="gn-options">
+        <%
+            string[] arr_Letters = { "أ", "ب", "ج", "د", "هـ", "و" };
+            int int_OptionIdx = 0;
             foreach (System.Data.DataRow DR in DS_nextQuestion.Tables[1].Rows)
-                {
-            %>
-            <div class="col-md-6 -_Option"><a class="btn ajax  fl-btn color-bg" href='<%= Basic.f_URL_addParam("QuestionOptionID",DR["ID"].ToString()) %>'><span><%= DR["Title"] %></span></a></div>
-            <% 
-                }
-            %>
-            </div>
-                                          
-       
-
-
-            </div>
-
-		    <h3 id="H4" class="comment-reply-title">            
-            <div class="comment-title-area crunchify-text"><div class="pr-subtitle -Light"></div></div>
-            <div class="section-separator fl-wrap sp2"><span></span></div>
-            <a href='<%= f_Exit_url() %>' class="btn flat-btn xcolor-bg ajax -_Quiz-Back"><span>الرجوع</span></a>         
-            </h3>
-
-            </div>
-
-        </div>
-        </div>
-        <div class="body-color-bg"></div>
-    </div>
-    <% 
-        }
-    %>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <% 
-        if (!Basic.isNULL(DR_QuizResult) 
-            && DR_QuizResult[0]!=Convert.DBNull)
-        {
-    %>
-        <% 
-            if (Basic.bool_isTrue(DR_QuizResult["isPassed"]))
             {
+                string str_Letter = int_OptionIdx < arr_Letters.Length
+                                        ? arr_Letters[int_OptionIdx]
+                                        : (int_OptionIdx + 1).ToString();
         %>
-    <div class="fs-hero-wrap -FullMasg -Success">
-        <div class="bg" data-bg="../../CONFIG/_/Quiz/splash-Success.gif"></div>
-        <div class="overlay"></div>
-        <div class="error-wrap fl-wrap">
-        <div class="container">
-                                
-            <div id="Div1" class="comment-respond -_Question">
-
-		    <h3 id="H1" class="comment-reply-title">
-            <div class="comment-title-area crunchify-text"><div class="pr-subtitle -Light"><span>مبروك, نجحت في الاسئلة</span></div></div>
-            <div class="section-separator fl-wrap sp2"><span></span></div>                             
-            </h3>
-                            
-            <div class="add-comment custom-form -_QuizResult">
-                            
-            <div class="row">
-            <% 
-                if (!Basic.isNULL(DR_QuizResult["Mark%"]))
-                {
-            %>
-            <div class="col-md-12 -_Option -MainTxt"><a><orange><%= Basic_Common.f_TXT(7, (int)config_Lang_ID) %></orange>&nbsp;<orange><%= DR_QuizResult["CorrectAnswers"].ToString() %></orange> / <white><%= DR_QuizResult["Questions"].ToString()%></white></a></div>
-            <% 
-                }
-            %>
-            <% 
-                if (!Basic.isNULL(DR_QuizResult["bonusCoins"]))
-                {
-            %>
-            <div class="col-md-12 -_Option -SubTxt"><a><white>+<%= DR_QuizResult["bonusCoins"].ToString()%>&nbsp;<i class='-icon -_M -_Sub'><svg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='coins' class='svg-inline--fa fa-coins fa-w-16' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='currentColor' d='M0 405.3V448c0 35.3 86 64 192 64s192-28.7 192-64v-42.7C342.7 434.4 267.2 448 192 448S41.3 434.4 0 405.3zM320 128c106 0 192-28.7 192-64S426 0 320 0 128 28.7 128 64s86 64 192 64zM0 300.4V352c0 35.3 86 64 192 64s192-28.7 192-64v-51.6c-41.3 34-116.9 51.6-192 51.6S41.3 334.4 0 300.4zm416 11c57.3-11.1 96-31.7 96-55.4v-42.7c-23.2 16.4-57.3 27.6-96 34.5v63.6zM192 160C86 160 0 195.8 0 240s86 80 192 80 192-35.8 192-80-86-80-192-80zm219.3 56.3c60-10.8 100.7-32 100.7-56.3v-42.7c-35.5 25.1-96.5 38.6-160.7 41.8 29.5 14.3 51.2 33.5 60 57.2z'></path></svg></i></white></a></div>
-            <% 
-                }
-            %>
-            </div>
-                            
-
-            <a href='<%= f_Exit_url() %>' class="btn flat-btn xcolor-bg ajax"><span>الرجوع</span></a>
-
-
-            </div>
-
-            </div>
-
-        </div>
-        </div>
-        <div class="body-color-bg"></div>
-    </div>
-        <% 
-            }       
+        <a class="gn-option" href='<%= Basic.f_URL_addParam("QuestionOptionID", DR["ID"].ToString()) %>'>
+            <span class="letter"><%= str_Letter %></span>
+            <span class="txt"><%= DR["Title"] %></span>
+        </a>
+        <%
+                int_OptionIdx++;
+            }
         %>
-    
-        <% 
-            if (!Basic.bool_isTrue(DR_QuizResult["isPassed"]))
-            {
-        %>
-    <div class="fs-hero-wrap -FullMasg -Success">
-        <div class="bg" data-bg="../../CONFIG/_/Quiz/splash-Failed.gif"></div>
-        <div class="overlay"></div>
-        <div class="error-wrap fl-wrap">
-        <div class="container">
-                                
-            <div class="comment-respond -_Question">
-
-		    <h3 id="H3" class="comment-reply-title">
-            <div class="comment-title-area crunchify-text"><div class="pr-subtitle -Light"><span>للأسف, منجحتش في الاسئلة</span></div></div>
-            <div class="section-separator fl-wrap sp2"><span></span></div>                             
-            </h3>
-                            
-            <div class="add-comment custom-form">
-                            
-            <div class="row">
-            <div class="col-md-12 -_Option -MainTxt"><a><orange><%= Basic_Common.f_TXT(7, (int)config_Lang_ID) %></orange>&nbsp;<orange><%= DR_QuizResult["CorrectAnswers"].ToString() %></orange> / <white><%= DR_QuizResult["Questions"].ToString()%></white></a></div>
-            </div>
-                            
-            <!--<a href="../User-Info/" class="btn flat-btn color-bg ajax"><span>عيد الاسئلة</span></a>-->              
-
-            <a href='<%= f_Exit_url() %>' class="btn flat-btn xcolor-bg ajax"><span>الرجوع</span></a>
-    
-
-            </div>
-
-            </div>
-
-        </div>
-        </div>
-        <div class="body-color-bg"></div>
     </div>
-        <% 
-            }       
-        %>
-    <% 
-        }
-    %>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-    <% 
-        if (!Basic.isNULL(var_AnswerIsCorrect)
-            && Basic.bool_isTrue(var_AnswerIsCorrect))
-        {
-    %>
-    <div class="fs-hero-wrap -FullMasg -_Dismiss -CorrectAnswer">
-        <div class="bg" data-bg="../../CONFIG/_/Quiz/splash-CorrectAnswer.gif"></div>
+    <div style="margin-top:22px">
+        <a href='<%= f_Exit_url() %>' class="gn-btn gn-btn-outline">الرجوع</a>
     </div>
-    <% 
-        }
-    %>
-    
-    <% 
-        if (!Basic.isNULL(var_AnswerIsCorrect)
-            && !Basic.bool_isTrue(var_AnswerIsCorrect))
-        {
-    %>
-    <div class="fs-hero-wrap -FullMasg -_Dismiss -WrongAnswer">
-        <div class="bg" data-bg="../../CONFIG/_/Quiz/splash-WrongAnswer.gif"></div>
-    </div>
-    <% 
-        }
-    %>
-    
-    <% 
-        if (!Basic.isNULL(var_AnswerIsCorrect))
-        {
-    %>
-    <script>
-        $(function () {
-            setTimeout(
-            function () {
-                $(".-_Dismiss").hide("slow", function () { });
-            }, 5000);
-        });
-    </script>
-    <% 
-        }
-    %>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 </div>
+<%
+    }
+%>
 
 
+<%
+    /* ============================================================
+       RESULT STATE
+       ============================================================ */
+    if (!Basic.isNULL(DR_QuizResult)
+        && DR_QuizResult[0] != Convert.DBNull)
+    {
+        bool bool_Passed = Basic.bool_isTrue(DR_QuizResult["isPassed"]);
+%>
+<div class="gn-result" data-pagetitle="نتيجة الاختبار">
+
+    <div class="gn-confetti" aria-hidden="true">
+        <i style="top:26px;left:34px;background:#E53935;transform:rotate(20deg)"></i>
+        <i style="top:64px;left:300px;background:#FACC15;transform:rotate(-30deg)"></i>
+        <i style="top:130px;left:70px;background:#1F5A8C;transform:rotate(50deg)"></i>
+        <i style="top:170px;left:290px;background:#E53935;transform:rotate(-15deg)"></i>
+        <i style="top:22px;left:160px;background:#FACC15;transform:rotate(10deg)"></i>
+        <i style="top:110px;left:250px;background:#1F5A8C;transform:rotate(-20deg)"></i>
+    </div>
+
+    <% if (bool_Passed) { %>
+    <div class="gn-result-stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+    </div>
+    <div class="big">مبروك، نجحت في الأسئلة!</div>
+    <% } else { %>
+    <div class="gn-result-stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="color:#C5D3E3"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" style="color:#C5D3E3"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" style="color:#C5D3E3"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+    </div>
+    <div class="big">للأسف، منجحتش في الأسئلة</div>
+    <% } %>
+
+    <div class="gn-score-card">
+        <div class="gn-score-label"><%= Basic_Common.f_TXT(7, (int)config_Lang_ID) %></div>
+        <div class="gn-score"><%= DR_QuizResult["CorrectAnswers"].ToString() %> <span>/ <%= DR_QuizResult["Questions"].ToString() %></span></div>
+        <%
+            if (bool_Passed
+                && !Basic.isNULL(DR_QuizResult["bonusCoins"]))
+            {
+        %>
+        <div class="gn-coin-pill">
+            +<%= DR_QuizResult["bonusCoins"].ToString() %>
+            <span class="gn-coin-icon" aria-hidden="true"></span>
+        </div>
+        <%
+            }
+        %>
+    </div>
+
+    <div style="margin-top:22px">
+        <a href='<%= f_Exit_url() %>' class="gn-btn gn-btn-outline">الرجوع</a>
+    </div>
+
+</div>
+<%
+    }
+%>
 
 
-
-
-                
-
-
-
-
+<%
+    /* ============================================================
+       ANSWER FEEDBACK TOAST
+       ============================================================ */
+    if (!Basic.isNULL(var_AnswerIsCorrect))
+    {
+        bool bool_AnswerCorrect = Basic.bool_isTrue(var_AnswerIsCorrect);
+%>
+<div class="gn-toast -_Dismiss <%= bool_AnswerCorrect ? "is-correct" : "is-wrong" %>" data-gn-autohide="4800">
+    <span class="gn-toast-dot" aria-hidden="true">
+        <% if (bool_AnswerCorrect) { %>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <% } else { %>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <% } %>
+    </span>
+    <%= bool_AnswerCorrect ? "إجابة صح!" : "إجابة غلط" %>
+</div>
+<%
+    }
+%>
 
 </asp:Content>
-

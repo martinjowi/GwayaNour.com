@@ -1,0 +1,100 @@
+<%@ Master Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="../Code/AppMaster.master.cs" Inherits="AppMaster" %>
+
+<asp:Content ID="App_HeadPre" ContentPlaceHolderID="head_PRE" runat="server">
+    <asp:ContentPlaceHolder ID="head_PRE2" runat="server" />
+</asp:Content>
+
+<asp:Content ID="App_HeadPost" ContentPlaceHolderID="head_POST" runat="server">
+    <asp:ContentPlaceHolder ID="head_POST2" runat="server" />
+</asp:Content>
+
+<asp:Content ID="App_Body" ContentPlaceHolderID="Body" runat="server">
+
+    <div class="gn-app">
+
+        <!-- ===== top app bar ===== -->
+        <header class="gn-appbar">
+            <a class="gn-brand" href='<%= ResolveUrl(var_HomeURL) %>' aria-label="جوايا نور">
+                <img src='<%= ResolveUrl("~/CONFIG/ar/Logo-Header/_.png") %>' alt="جوايا نور" />
+            </a>
+
+            <div class="gn-appbar-right">
+                <% if (var_IsLoggedIn) { %>
+                <span class="gn-hello">ازيك <%= var_UserName %></span>
+                <span class="gn-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </span>
+                <% } else { %>
+                <a class="gn-hello" href='<%= ResolveUrl("~/ar/Login/") %>?retURL=<%= Server.UrlEncode(Request.RawUrl) %>'>سجل معانا</a>
+                <% } %>
+
+                <button type="button" class="gn-menu-btn" id="gnMenuBtn" aria-label="القائمة">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== drawer menu ===== -->
+        <div class="gn-drawer" id="gnDrawer" aria-hidden="true">
+            <div class="gn-drawer-panel">
+                <div class="gn-drawer-head">
+                    <img src='<%= ResolveUrl("~/CONFIG/ar/Logo-Header/_.png") %>' alt="جوايا نور" />
+                    <button type="button" class="gn-drawer-close" id="gnDrawerClose" aria-label="قفل القائمة">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+                    </button>
+                </div>
+
+                <nav class="gn-drawer-nav">
+                    <a href='<%= ResolveUrl("~/ar/Home/") %>' class="<%= var_IsHome ? "is-active" : "" %>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+                        الرئيسية
+                    </a>
+                    <a href='<%= ResolveUrl("~/ar/Categories/") %>'>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
+                        الأقسام
+                    </a>
+                    <a href='<%= ResolveUrl("~/ar/Coins/") %>' class="<%= var_IsCoins ? "is-active" : "" %>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"></circle><path d="M14.5 14.5 21 21"></path><path d="M6.5 9h5M9 6.5v5"></path></svg>
+                        المكافآت
+                    </a>
+                    <a href='<%= ResolveUrl("~/ar/User-Info/") %>' class="<%= var_IsAccount ? "is-active" : "" %>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        حسابي
+                    </a>
+                    <div class="gn-drawer-sep"></div>
+                    <% if (var_IsLoggedIn) { %>
+                    <a href='<%= ResolveUrl("~/Control/User/Logout/Default.aspx") %>?isSync=-1&amp;retURL=<%= Server.UrlEncode(Request.RawUrl) %>'>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+                        تسجيل خروج
+                    </a>
+                    <% } else { %>
+                    <a href='<%= ResolveUrl("~/ar/Login/") %>?retURL=<%= Server.UrlEncode(Request.RawUrl) %>'>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg>
+                        تسجيل دخول
+                    </a>
+                    <% } %>
+
+                    <asp:ContentPlaceHolder ID="Navigation2" runat="server" />
+                </nav>
+            </div>
+        </div>
+
+        <!-- ===== screen ===== -->
+        <main class="gn-screen">
+            <asp:ContentPlaceHolder ID="Header2" runat="server" />
+            <asp:ContentPlaceHolder ID="Body2" runat="server" />
+        </main>
+
+        <!-- ===== bottom navigation ===== -->
+        <nav class="gn-bottomnav" aria-label="التنقل السريع">
+            <a class="gn-nav-item <%= var_IsHome ? "is-active" : "" %>" href='<%= ResolveUrl("~/ar/Home/") %>'>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+            </a>
+            <a class="gn-nav-item <%= var_IsAccount ? "is-active" : "" %>" href='<%= ResolveUrl("~/ar/User-Info/") %>'>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+        </nav>
+
+    </div>
+
+</asp:Content>

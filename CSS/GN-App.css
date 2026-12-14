@@ -1,0 +1,2173 @@
+/* ============================================================
+   Gwaya Nour - App UI (new design system)
+   Palette: navy #0E2A47 / blue #1F5A8C / yellow #FACC15
+   Fonts : Baloo Bhaijaan 2 (headings) + Tajawal (body)
+   ============================================================ */
+
+:root {
+    --gn-navy: #0E2A47;
+    --gn-blue: #1F5A8C;
+    --gn-blue2: #2C74B3;
+    --gn-yellow: #FACC15;
+    --gn-yellow-dark: #E0A800;
+    --gn-bg: #F5F8FC;
+    --gn-line: #E3ECF5;
+    --gn-muted: #3F5B78;
+    --gn-red: #E53935;
+    --gn-soft: #FFF6CC;
+    --gn-green: #E3F7EA;
+    --gn-shadow: 0 10px 24px rgba(14, 42, 71, .30);
+}
+
+/* ---------- hide legacy theme chrome on app pages ---------- */
+body.gn-app-mode {
+    background: var(--gn-bg) !important;
+    direction: rtl;
+}
+
+    body.gn-app-mode .loader,
+    body.gn-app-mode .main-header,
+    body.gn-app-mode .left-header,
+    body.gn-app-mode .share-btn,
+    body.gn-app-mode .share-wrapper,
+    body.gn-app-mode .nav-overlay,
+    body.gn-app-mode .hc_dec_color,
+    body.gn-app-mode .element,
+    body.gn-app-mode .body-color-bg,
+    body.gn-app-mode .to-top-btn,
+    body.gn-app-mode .hero-scroll-down-notifer,
+    body.gn-app-mode .fs-pg-idicator_wrap,
+    body.gn-app-mode .page-scroll-nav {
+        display: none !important;
+    }
+
+    body.gn-app-mode #main {
+        display: block !important;
+        position: static !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+
+    body.gn-app-mode #wrapper,
+    body.gn-app-mode #wrapper.__wrapper__ {
+        position: static !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        -webkit-transform: none !important;
+        transform: none !important;
+    }
+
+    body.gn-app-mode .content,
+    body.gn-app-mode .fl-wrap,
+    body.gn-app-mode .full-height {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+/* ---------- app shell ---------- */
+.gn-app {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--gn-bg);
+    color: var(--gn-navy);
+    font-family: Tajawal, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    direction: rtl;
+    text-align: right;
+    padding-bottom: 104px;
+    box-shadow: 0 0 60px rgba(14, 42, 71, .06);
+    overflow-x: hidden;
+}
+
+    .gn-app *,
+    .gn-app *::before,
+    .gn-app *::after {
+        box-sizing: border-box;
+    }
+
+    .gn-app a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .gn-app img {
+        max-width: 100%;
+    }
+
+    .gn-app h1, .gn-app h2, .gn-app h3, .gn-app h4 {
+        margin: 0;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        color: var(--gn-navy);
+    }
+
+/* ---------- top app bar ---------- */
+.gn-appbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--gn-bg);
+}
+
+.gn-brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+    .gn-brand img {
+        height: 55px;
+        width: auto;
+        display: block;
+    }
+
+.gn-appbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gn-hello {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--gn-navy);
+    white-space: nowrap;
+}
+
+.gn-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #E3ECF5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gn-blue);
+    flex: none;
+    overflow: hidden;
+}
+
+    .gn-avatar svg {
+        width: 24px;
+        height: 24px;
+    }
+
+.gn-menu-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 0;
+    background: var(--gn-blue);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+    transition: background .2s ease;
+}
+
+    .gn-menu-btn:hover {
+        background: var(--gn-navy);
+    }
+
+    .gn-menu-btn svg {
+        width: 22px;
+        height: 22px;
+    }
+
+/* ---------- drawer / menu ---------- */
+.gn-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: none;
+    background: rgba(14, 42, 71, .45);
+}
+
+    .gn-drawer.is-open {
+        display: block;
+    }
+
+.gn-drawer-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(310px, 86vw);
+    height: 100%;
+    background: #fff;
+    padding: 18px 18px 28px;
+    box-shadow: -10px 0 30px rgba(14, 42, 71, .25);
+    animation: gnSlideIn .22s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes gnSlideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.gn-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+    .gn-drawer-head img {
+        height: 40px;
+    }
+
+.gn-drawer-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 0;
+    background: var(--gn-line);
+    color: var(--gn-navy);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gn-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .gn-drawer-nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+        border-radius: 16px;
+        font-weight: 800;
+        color: var(--gn-navy);
+        background: transparent;
+        transition: background .15s ease;
+    }
+
+        .gn-drawer-nav a:hover,
+        .gn-drawer-nav a.is-active {
+            background: var(--gn-soft);
+        }
+
+        .gn-drawer-nav a svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gn-blue);
+            flex: none;
+        }
+
+    .gn-drawer-nav .gn-drawer-sep {
+        height: 2px;
+        background: var(--gn-line);
+        border-radius: 2px;
+        margin: 10px 4px;
+    }
+
+/* ---------- layout helpers ---------- */
+.gn-screen {
+    padding: 4px 0 24px;
+}
+
+.gn-wrap {
+    padding: 18px 20px 0;
+}
+
+.gn-wrap-tight {
+    padding: 12px 20px 0;
+}
+
+.gn-sec-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--gn-blue);
+    margin: 0;
+}
+
+    .gn-sec-title::before {
+        content: "";
+        width: 6px;
+        height: 22px;
+        border-radius: 3px;
+        background: var(--gn-yellow);
+        flex: none;
+    }
+
+.gn-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.gn-more {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gn-blue);
+}
+
+/* ---------- cards ---------- */
+.gn-card {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 24px;
+    padding: 16px;
+}
+
+.gn-card + .gn-card {
+    margin-top: 14px;
+}
+
+.gn-card-flat {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 20px;
+    padding: 12px 16px;
+}
+
+.gn-muted {
+    color: var(--gn-muted);
+    font-weight: 700;
+}
+
+/* ---------- buttons ---------- */
+.gn-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 26px;
+    background: var(--gn-yellow);
+    color: var(--gn-navy);
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+    .gn-btn:hover {
+        background: #ffd83a;
+    }
+
+    .gn-btn:active {
+        transform: translateY(1px);
+    }
+
+    .gn-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+.gn-btn-outline {
+    background: #fff;
+    border: 2px solid var(--gn-blue);
+    color: var(--gn-blue);
+}
+
+    .gn-btn-outline:hover {
+        background: #eef5fb;
+    }
+
+.gn-btn-blue {
+    background: var(--gn-blue);
+    color: #fff;
+}
+
+    .gn-btn-blue:hover {
+        background: var(--gn-navy);
+    }
+
+.gn-btn-sm {
+    width: auto;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 20px;
+    font-size: 15px;
+}
+
+.gn-btn-block {
+    width: 100%;
+}
+
+.gn-btn-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+    .gn-btn-row .gn-btn {
+        flex: 2;
+    }
+
+    .gn-btn-row .gn-btn.gn-btn-outline {
+        flex: 1;
+    }
+
+/* ---------- forms ---------- */
+.gn-label {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gn-navy);
+    margin: 0 0 6px;
+}
+
+.gn-input,
+.gn-select,
+.gn-textarea {
+    width: 100%;
+    min-height: 52px;
+    border: 2px solid var(--gn-blue);
+    border-radius: 26px;
+    padding: 0 20px;
+    font-family: Tajawal, "Segoe UI", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gn-navy);
+    background: #fff;
+    outline: none;
+    margin-bottom: 16px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.gn-textarea {
+    border-radius: 22px;
+    padding: 14px 18px;
+    min-height: 110px;
+    resize: vertical;
+}
+
+.gn-input:focus,
+.gn-select:focus,
+.gn-textarea:focus {
+    border-color: var(--gn-navy);
+    box-shadow: 0 0 0 4px rgba(31, 90, 140, .12);
+}
+
+.gn-input[readonly] {
+    background: var(--gn-line);
+    border-color: var(--gn-blue);
+}
+
+.gn-field {
+    margin-bottom: 14px;
+}
+
+/* ---------- bottom navigation ---------- */
+.gn-bottomnav {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(432px, calc(100% - 48px));
+    height: 64px;
+    border-radius: 32px;
+    background: var(--gn-blue);
+    box-shadow: var(--gn-shadow);
+    display: flex;
+    z-index: 100;
+    padding: 6px;
+}
+
+.gn-nav-item {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 26px;
+    color: #fff;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    opacity: .8;
+    transition: background .15s ease, opacity .15s ease;
+}
+
+    .gn-nav-item svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .gn-nav-item.is-active {
+        background: var(--gn-navy);
+        opacity: 1;
+    }
+
+    .gn-nav-item:hover {
+        opacity: 1;
+    }
+
+/* ---------- auth / welcome screens ---------- */
+.gn-auth {
+    min-height: calc(100vh - 190px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 28px 0;
+}
+
+    .gn-auth .gn-auth-logo {
+        height: 130px;
+        width: auto;
+    }
+
+.gn-auth-title {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    color: var(--gn-blue);
+    margin: 34px 0 22px;
+}
+
+.gn-auth-form {
+    width: 100%;
+}
+
+.gn-auth-alt {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--gn-navy);
+    flex-wrap: wrap;
+}
+
+/* ---------- alerts ---------- */
+.gn-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.gn-alert-error {
+    background: #FFF0EF;
+    color: #B93A32;
+    border: 2px solid #F5C9C6;
+}
+
+.gn-alert-ok {
+    background: var(--gn-green);
+    color: #1E7A46;
+    border: 2px solid #BFE8CF;
+}
+
+.gn-toast {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 150;
+    margin: 0 auto;
+    max-width: 440px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gn-navy);
+    color: #fff;
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: var(--gn-shadow);
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+    .gn-toast.is-correct {
+        background: #1E7A46;
+    }
+
+    .gn-toast.is-wrong {
+        background: #B93A32;
+    }
+
+    .gn-toast.is-hidden {
+        opacity: 0;
+        transform: translateY(-14px);
+        pointer-events: none;
+    }
+
+.gn-toast-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gn-yellow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    color: var(--gn-navy);
+}
+
+/* ---------- profile (account) ---------- */
+.gn-profile-hero {
+    position: relative;
+    background: linear-gradient(var(--gn-blue), var(--gn-blue2));
+    border-radius: 0 0 36px 36px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 16px 30px;
+}
+
+.gn-profile-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 4px solid var(--gn-yellow);
+    background: #E3ECF5;
+    color: var(--gn-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+    .gn-profile-avatar svg {
+        width: 42px;
+        height: 42px;
+    }
+
+.gn-profile-name {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    color: #fff;
+    margin-top: 8px;
+}
+
+.gn-stat-row {
+    display: flex;
+    gap: 12px;
+}
+
+.gn-stat {
+    flex: 1;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 24px;
+    padding: 14px;
+    text-align: center;
+}
+
+.gn-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+    .gn-stat-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+.gn-stat-label {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.gn-stat-value {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+    .gn-stat-value.is-red { color: var(--gn-red); }
+    .gn-stat-value.is-blue { color: var(--gn-blue); }
+
+.gn-info-row {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 20px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .gn-info-row + .gn-info-row {
+        margin-top: 12px;
+    }
+
+.gn-info-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gn-blue);
+}
+
+    .gn-info-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .gn-info-icon.is-grey { background: var(--gn-line); }
+    .gn-info-icon.is-green { background: var(--gn-green); }
+    .gn-info-icon.is-red { background: #FFF0EF; color: #B93A32; }
+    .gn-info-icon.is-yellow { background: var(--gn-soft); color: #8A6A00; }
+
+.gn-info-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.gn-info-label {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gn-muted);
+}
+
+.gn-info-value {
+    font-weight: 700;
+    font-size: 18px;
+    direction: ltr;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- category covers ---------- */
+.gn-rail {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+}
+
+    .gn-rail::-webkit-scrollbar {
+        display: none;
+    }
+
+.gn-cover {
+    position: relative;
+    flex: none;
+    width: 168px;
+    height: 196px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(31, 90, 140, .25);
+    background: linear-gradient(160deg, #5BB3E6, #1F5A8C);
+    display: block;
+}
+
+    .gn-cover.gn-cover--yellow {
+        background: linear-gradient(160deg, #FFD84D, #F59E0B);
+    }
+
+    .gn-cover.gn-cover--red {
+        background: linear-gradient(160deg, #F28B82, #B93A32);
+    }
+
+    .gn-cover.gn-cover--blue {
+        background: linear-gradient(160deg, #5BB3E6, #1F5A8C);
+    }
+
+.gn-cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gn-cover-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14, 42, 71, .72), rgba(14, 42, 71, 0) 62%);
+}
+
+.gn-cover-title {
+    position: absolute;
+    right: 14px;
+    left: 14px;
+    bottom: 12px;
+    color: #fff;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.3;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+}
+
+.gn-cover-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+    .gn-cover-dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        background: #C5D3E3;
+    }
+
+        .gn-cover-dots i:first-child {
+            width: 18px;
+            background: var(--gn-red);
+        }
+
+/* ---------- big gospel cover ---------- */
+.gn-gospel {
+    position: relative;
+    margin: 18px 20px 0;
+    border-radius: 36px;
+    overflow: hidden;
+    background: linear-gradient(170deg, var(--gn-navy), var(--gn-blue));
+    box-shadow: 0 14px 30px rgba(14, 42, 71, .30);
+    color: #fff;
+    padding: 30px 26px 26px;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.gn-gospel-head {
+    text-align: left;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    direction: rtl;
+}
+
+    .gn-gospel-head .a {
+        font-size: 26px;
+        font-weight: 600;
+    }
+
+    .gn-gospel-head .b {
+        font-size: 84px;
+        font-weight: 800;
+        line-height: .9;
+    }
+
+.gn-gospel-globe {
+    position: relative;
+    height: 200px;
+    margin: 10px 0;
+}
+
+    .gn-gospel-globe .ring {
+        position: absolute;
+        top: 8px;
+        left: 20px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .16);
+    }
+
+    .gn-gospel-globe .book {
+        position: absolute;
+        top: 92px;
+        left: 54px;
+        width: 160px;
+        height: 132px;
+        border-radius: 80px 80px 14px 14px;
+        background: #C9964A;
+    }
+
+    .gn-gospel-globe .book2 {
+        position: absolute;
+        top: 146px;
+        left: 92px;
+        width: 88px;
+        height: 78px;
+        border-radius: 44px 44px 8px 8px;
+        background: var(--gn-navy);
+    }
+
+.gn-gospel-foot {
+    text-align: center;
+}
+
+    .gn-gospel-foot .t {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        margin-bottom: 14px;
+    }
+
+/* ---------- day list / episode list ---------- */
+.gn-progress-card {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 20px;
+    padding: 12px 16px;
+}
+
+.gn-progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gn-navy);
+}
+
+.gn-progress {
+    height: 10px;
+    border-radius: 5px;
+    background: var(--gn-line);
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+    .gn-progress > i {
+        display: block;
+        height: 100%;
+        border-radius: 5px;
+        background: var(--gn-yellow);
+    }
+
+.gn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.gn-day {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 24px;
+    color: var(--gn-navy);
+    transition: border-color .15s ease;
+}
+
+    .gn-day:hover {
+        border-color: var(--gn-yellow);
+    }
+
+    .gn-day.is-next {
+        border-color: var(--gn-yellow);
+    }
+
+.gn-day-num {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gn-line);
+    color: var(--gn-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    flex: none;
+}
+
+    .gn-day-num.is-done {
+        background: var(--gn-blue);
+        color: #fff;
+    }
+
+    .gn-day-num.is-next {
+        background: var(--gn-yellow);
+        color: var(--gn-navy);
+    }
+
+.gn-day-title {
+    flex: 1;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.gn-chip {
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 12px;
+    padding: 3px 12px;
+    background: var(--gn-line);
+    color: var(--gn-blue);
+    white-space: nowrap;
+}
+
+    .gn-chip.is-done {
+        background: var(--gn-line);
+        color: var(--gn-blue);
+    }
+
+    .gn-chip.is-next {
+        background: var(--gn-yellow);
+        color: var(--gn-navy);
+    }
+
+.gn-chevron {
+    width: 18px;
+    height: 18px;
+    color: var(--gn-blue);
+    flex: none;
+}
+
+/* ---------- episode cards ---------- */
+.gn-episode {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+    .gn-episode.is-next {
+        border-color: var(--gn-yellow);
+    }
+
+.gn-episode-media {
+    position: relative;
+    height: 180px;
+    background: linear-gradient(160deg, var(--gn-blue2), var(--gn-navy));
+}
+
+    .gn-episode-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.gn-episode-play {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gn-blue);
+    border: 3px solid #fff;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .gn-episode-play svg {
+        width: 16px;
+        height: 16px;
+    }
+
+.gn-episode-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: rgba(255, 255, 255, .6);
+}
+
+    .gn-episode-bar > i {
+        display: block;
+        height: 100%;
+        background: var(--gn-yellow);
+    }
+
+.gn-episode-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    gap: 10px;
+}
+
+.gn-episode-title {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+}
+
+.gn-episode-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 22px;
+}
+
+    .gn-episode-mini .n {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--gn-line);
+        color: var(--gn-blue);
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+    }
+
+/* ---------- lesson / day detail ---------- */
+.gn-day-hero {
+    margin: 16px 14px 0;
+    border-radius: 36px 36px 0 0;
+    background: linear-gradient(var(--gn-navy), #16406A);
+    height: 170px;
+    position: relative;
+    color: #fff;
+}
+
+.gn-back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--gn-blue);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+}
+
+    .gn-back-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+.gn-day-hero .back {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+}
+
+.gn-day-hero .cap {
+    position: absolute;
+    bottom: 26px;
+    right: 26px;
+}
+
+    .gn-day-hero .cap .k {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--gn-yellow);
+    }
+
+    .gn-day-hero .cap .v {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 42px;
+        line-height: 1.1;
+    }
+
+.gn-day-body {
+    margin: -18px 14px 0;
+    border-radius: 32px 32px 0 0;
+    background: var(--gn-bg);
+    padding: 26px 18px 0;
+}
+
+.gn-witness-tag {
+    display: inline-block;
+    background: #FFF3BF;
+    border-radius: 14px;
+    padding: 4px 14px;
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.gn-verse {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+    .gn-verse b {
+        color: var(--gn-red);
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    }
+
+.gn-figure {
+    height: 190px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #F7E3A1, #5BB3E6);
+    position: relative;
+    overflow: hidden;
+}
+
+.gn-quiz-cta {
+    background: linear-gradient(160deg, var(--gn-blue), var(--gn-blue2));
+    border-radius: 28px;
+    padding: 18px;
+    margin-top: 14px;
+    color: #fff;
+}
+
+    .gn-quiz-cta .t {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 21px;
+        color: var(--gn-yellow);
+        margin-bottom: 6px;
+    }
+
+/* ---------- quiz ---------- */
+.gn-quiz-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.gn-quiz-count {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    background: var(--gn-yellow);
+    border-radius: 16px;
+    padding: 2px 16px;
+    color: var(--gn-navy);
+}
+
+.gn-quiz-label {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gn-muted);
+}
+
+.gn-segments {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+    .gn-segments i {
+        flex: 1;
+        height: 8px;
+        border-radius: 4px;
+        background: #C5D3E3;
+    }
+
+        .gn-segments i.is-on {
+            background: var(--gn-yellow);
+        }
+
+.gn-question {
+    margin-top: 20px;
+    border-radius: 32px;
+    padding: 28px 22px;
+    background: linear-gradient(160deg, var(--gn-navy), var(--gn-blue));
+    color: #fff;
+    text-align: center;
+}
+
+    .gn-question .hint {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--gn-yellow);
+        margin-bottom: 8px;
+    }
+
+    .gn-question .q {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        line-height: 1.3;
+    }
+
+.gn-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.gn-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 3px solid var(--gn-line);
+    border-radius: 24px;
+    cursor: pointer;
+    font-family: Tajawal, "Segoe UI", sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--gn-navy);
+    text-align: right;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+    .gn-option:hover {
+        background: var(--gn-soft);
+        border-color: var(--gn-yellow);
+    }
+
+    .gn-option .letter {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--gn-line);
+        color: var(--gn-navy);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex: none;
+    }
+
+    .gn-option:hover .letter {
+        background: var(--gn-yellow);
+    }
+
+    .gn-option .txt {
+        flex: 1;
+    }
+
+/* ---------- result ---------- */
+.gn-result {
+    position: relative;
+    padding: 18px 24px 0;
+    text-align: center;
+}
+
+    .gn-result .big {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 28px;
+        color: var(--gn-blue);
+        margin-top: 6px;
+        line-height: 1.25;
+    }
+
+.gn-result-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    color: var(--gn-yellow);
+}
+
+    .gn-result-stars svg {
+        width: 34px;
+        height: 34px;
+    }
+
+.gn-score-card {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 28px;
+    margin-top: 20px;
+    padding: 16px;
+    text-align: right;
+}
+
+.gn-score-label {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gn-muted);
+}
+
+.gn-score {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 54px;
+    line-height: 1.1;
+    color: var(--gn-blue);
+    direction: ltr;
+    text-align: right;
+}
+
+    .gn-score span {
+        color: #C5D3E3;
+        font-size: 38px;
+    }
+
+.gn-coin-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gn-soft);
+    border-radius: 22px;
+    padding: 6px 18px;
+    margin-top: 6px;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--gn-navy);
+}
+
+.gn-coin-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gn-yellow);
+    border: 3px solid var(--gn-yellow-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .gn-coin-icon::after {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 3px solid var(--gn-yellow-dark);
+    }
+
+.gn-confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+    .gn-confetti i {
+        position: absolute;
+        width: 10px;
+        height: 16px;
+        border-radius: 3px;
+        opacity: .9;
+    }
+
+/* ---------- coins / rewards ---------- */
+.gn-wallet {
+    background: linear-gradient(150deg, var(--gn-blue), var(--gn-navy));
+    border-radius: 28px;
+    color: #fff;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--gn-shadow);
+}
+
+.gn-wallet-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gn-yellow);
+    color: var(--gn-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+    .gn-wallet-badge svg {
+        width: 30px;
+        height: 30px;
+    }
+
+.gn-wallet .k {
+    font-weight: 700;
+    font-size: 14px;
+    color: #D6E6F5;
+}
+
+.gn-wallet .v {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    line-height: 1;
+}
+
+.gn-reward-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 2px solid var(--gn-line);
+}
+
+    .gn-reward-row:first-of-type {
+        border-top: 0;
+    }
+
+.gn-reward-name {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.gn-reward-coins {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--gn-blue);
+    background: var(--gn-soft);
+    border-radius: 14px;
+    padding: 2px 14px;
+    direction: ltr;
+}
+
+/* ---------- notifications / switches ---------- */
+.gn-switch {
+    position: relative;
+    width: 56px;
+    height: 32px;
+    border-radius: 16px;
+    border: 0;
+    background: #C5D3E3;
+    cursor: pointer;
+    flex: none;
+    transition: background .18s ease;
+}
+
+    .gn-switch::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #fff;
+        transition: left .18s ease, background .18s ease;
+    }
+
+    .gn-switch.is-on {
+        background: var(--gn-blue);
+    }
+
+        .gn-switch.is-on::after {
+            left: 28px;
+            background: var(--gn-yellow);
+        }
+
+.gn-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+    .gn-setting-row + .gn-setting-row {
+        border-top: 2px solid var(--gn-line);
+    }
+
+.gn-setting-row .t {
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.gn-setting-row .d {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gn-muted);
+}
+
+/* ---------- success splash ---------- */
+.gn-splash {
+    position: relative;
+    text-align: center;
+    padding: 20px 20px 0;
+}
+
+/* ---------- section hub (categories) ---------- */
+.gn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.gn-hub-card {
+    position: relative;
+    min-height: 150px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #5BB3E6, #1F5A8C);
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    align-items: flex-end;
+    box-shadow: 0 8px 20px rgba(31, 90, 140, .22);
+}
+
+    .gn-hub-card--yellow {
+        background: linear-gradient(160deg, #FFD84D, #F59E0B);
+        color: var(--gn-navy);
+    }
+
+    .gn-hub-card--red {
+        background: linear-gradient(160deg, #F28B82, #B93A32);
+    }
+
+    .gn-hub-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .gn-hub-card .shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(14, 42, 71, .7), rgba(14, 42, 71, 0) 65%);
+    }
+
+    .gn-hub-card .ttl {
+        position: relative;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 19px;
+        line-height: 1.3;
+    }
+
+/* ---------- article detail ---------- */
+.gn-article {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--gn-navy);
+    word-wrap: break-word;
+}
+
+    .gn-article img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 18px;
+        margin: 10px 0;
+    }
+
+    .gn-article h1, .gn-article h2, .gn-article h3 {
+        color: var(--gn-blue);
+        margin: 18px 0 8px;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    }
+
+    .gn-article p {
+        margin: 0 0 12px;
+    }
+
+    .gn-article iframe {
+        width: 100%;
+        border-radius: 18px;
+        min-height: 210px;
+    }
+
+.gn-empty {
+    text-align: center;
+    color: var(--gn-muted);
+    font-weight: 700;
+    padding: 40px 20px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 400px) {
+    .gn-app {
+        font-size: 15px;
+    }
+
+    .gn-auth .gn-auth-logo {
+        height: 104px;
+    }
+
+    .gn-gospel {
+        min-height: 440px;
+    }
+
+    .gn-gospel-head .b {
+        font-size: 70px;
+    }
+}
+
+@media (min-width: 481px) {
+    body.gn-app-mode {
+        background: #E9EEF5 !important;
+    }
+}
+
+/* ---------- category filter chips ---------- */
+.gn-cat-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 4px;
+    margin: 0 -4px;
+    -webkit-overflow-scrolling: touch;
+}
+
+    .gn-cat-chips::-webkit-scrollbar {
+        display: none;
+    }
+
+.gn-cat-chip {
+    flex: none;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--gn-blue);
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+    .gn-cat-chip:hover {
+        border-color: var(--gn-yellow);
+    }
+
+    .gn-cat-chip.is-active {
+        background: var(--gn-blue);
+        border-color: var(--gn-blue);
+        color: #fff;
+    }
+
+/* ---------- article cards (grid) ---------- */
+.gn-article-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 22px;
+    overflow: hidden;
+    color: var(--gn-navy);
+    transition: border-color .15s ease;
+}
+
+    .gn-article-card:hover {
+        border-color: var(--gn-yellow);
+    }
+
+.gn-article-thumb {
+    position: relative;
+    display: block;
+    height: 118px;
+    background: linear-gradient(160deg, var(--gn-blue2), var(--gn-navy));
+    overflow: hidden;
+}
+
+    .gn-article-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.gn-article-ttl {
+    padding: 10px 12px 12px;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.gn-article-desc {
+    padding: 0 12px 12px;
+    margin-top: -6px;
+    font-size: 13px;
+    color: var(--gn-muted);
+}
+
+/* ---------- article list rows / episodes ---------- */
+.gn-day-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.gn-day-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gn-muted);
+}
+
+.gn-episode {
+    display: block;
+}
+
+.gn-episode-media {
+    display: block;
+}
+
+.gn-chevron svg {
+    width: 100%;
+    height: 100%;
+}
+
+.gn-day .__userArticleStatus,
+.gn-episode .__userArticleStatus {
+    position: relative;
+    top: auto;
+    z-index: 1;
+    flex: none;
+}
+
+.gn-article-card .__userArticleStatus {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+}
+
+/* ---------- content pages ---------- */
+.gn-article-hero {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--gn-blue2), var(--gn-navy));
+    color: #fff;
+    min-height: 180px;
+    display: flex;
+    align-items: flex-end;
+}
+
+    .gn-article-hero > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.gn-article-hero-body {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(transparent, rgba(14, 42, 71, .86));
+}
+
+    .gn-article-hero-body h1 {
+        margin: 0;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .gn-article-hero-body p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+        opacity: .92;
+    }
+
+/* article prev/next navigation (reuses the legacy user control) */
+.gn-article-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gn-article-nav li {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+    .gn-article-nav li a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 16px;
+        font-weight: 800;
+        font-size: 15px;
+        color: var(--gn-blue);
+    }
+
+.gn-article-nav .content-nav-media {
+    display: none;
+}
+
+.gn-article-nav ul:empty {
+    display: none;
+}
+
+/* video wrapper (legacy promo markup) */
+.gn-video-wrap .hero_promo-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gn-video-wrap .hero_promo-title h4 {
+    margin: 0;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--gn-navy);
+}
+
+.gn-video-wrap .hero_promo-title p {
+    margin: 4px 0 0;
+    color: var(--gn-muted);
+    font-size: 14px;
+}
+
+.gn-video-wrap .hero_promo-button {
+    position: relative;
+    height: 210px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--gn-blue2), var(--gn-navy));
+}
+
+    .gn-video-wrap .hero_promo-button .bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .gn-video-wrap .hero_promo-button .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(14, 42, 71, .28);
+    }
+
+    .gn-video-wrap .hero_promo-button a {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 34px;
+    }
+
+/* gallery grid (legacy swiper slides flattened into a grid) */
+.gn-gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+    .gn-gallery-grid .swiper-wrapper {
+        display: contents;
+    }
+
+    .gn-gallery-grid .swiper-slide {
+        width: auto !important;
+        margin: 0 !important;
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+        background: var(--gn-line);
+    }
+
+        .gn-gallery-grid .swiper-slide > img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+        }
+
+    .gn-gallery-grid .show-info,
+    .gn-gallery-grid .tooltip-info {
+        display: none;
+    }
+
+    .gn-gallery-grid .slide-numb a {
+        position: absolute;
+        inset: 0;
+        color: transparent;
+    }
+
+    .gn-gallery-grid .box-media-zoom {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+    }
+
+/* keep authored article media inside the card */
+.gn-app .gn-article .container,
+.gn-app .gn-article .row,
+.gn-app .gn-article .vc_column-inner,
+.gn-app .gn-article .wpb_wrapper {
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.gn-app .gn-article .gallery-items {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.gn-app .gn-article .gallery-items img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* ---------- contact page ---------- */
+.gn-contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+    .gn-contact-list li {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: var(--gn-bg);
+        border-radius: 16px;
+        padding: 12px 14px;
+        font-weight: 700;
+        color: var(--gn-navy);
+    }
+
+        .gn-contact-list li span {
+            color: var(--gn-muted);
+            font-size: 14px;
+        }
+
+        .gn-contact-list li a {
+            color: var(--gn-blue);
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+.gn-social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .gn-social-row li {
+        margin: 0;
+    }
+
+    .gn-social-row a {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: var(--gn-bg);
+        border: 2px solid var(--gn-line);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gn-blue);
+    }
+
+    .gn-social-row svg,
+    .gn-social-row img,
+    .gn-social-row i {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+    }
+
+/* ---------- prize / reward cards ---------- */
+.gn-reward-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 22px;
+    padding: 10px;
+}
+
+.gn-reward-img {
+    width: 84px;
+    height: 84px;
+    flex: none;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--gn-blue2), var(--gn-navy));
+    display: block;
+}
+
+    .gn-reward-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+.gn-reward-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.gn-reward-card .gn-reward-name {
+    font-size: 17px;
+}
+
+.gn-reward-card .gn-reward-coins {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    margin-top: 4px;
+}

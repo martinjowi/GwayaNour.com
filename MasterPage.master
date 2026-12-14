@@ -51,6 +51,7 @@ img.emoji {
 <!----><link rel='stylesheet' id='zonar-woocommerce-css'  href='../../CSS/14-zonar-woocommerce.css?ver=5.5.3' type='text/css' media='all' />
 <!----><link rel='stylesheet' id='js_composer_front-css'  href='../../CSS/15-js_composer-#.min.css?ver=6.4.2' type='text/css' media='all' />
 <link rel='stylesheet' id='zonar_fonts-css'  href='//fonts.googleapis.com/css?family=Mukta+Vaani%3A200%2C300%2C400%2C500%2C600%2C700%2C800%7CPlayfair+Display%3A400%2C500%2C700%7COswald%3A500%2C700%7CRoboto%3A500&#038;display=swap&#038;ver=1.0.0' type='text/css' media='all' />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&#038;family=Tajawal:wght@400;500;700;800&#038;display=swap" type="text/css" media="all" />
 <link rel="stylesheet" type="text/css" href="'../../CSS/loading.css"/>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
 <script src="http://code.jquery.com/mobile/1.1.0/jquery.mobile-1.1.0.min.js"></script>
@@ -131,6 +132,7 @@ img.emoji {
     </asp:ContentPlaceHolder>
 
     <link href="../../css/XTRA-Post.css" rel="stylesheet">
+    <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=1.0" rel="stylesheet" type="text/css" media="all" />
         
     <asp:ContentPlaceHolder id="head_POST" runat="server">
     </asp:ContentPlaceHolder>
@@ -367,6 +369,7 @@ img.emoji {
 <script type='text/javascript' src='../../JS/11-plugins.js?ver=1.0' id='zonar-plugins-js'></script>
 <script type='text/javascript' src='../../JS/12-scripts.js?ver=1.0' id='zonar-scripts-js'></script>
 <script type='text/javascript' src='../../JS/13-title-replace.js?ver=1.0' id='zonar-title-replace-js'></script>
+<script type="text/javascript" src="<%= ResolveUrl("~/JS/GN-App.js") %>?ver=1.0"></script>
 <!--<script type='text/javascript' src='../../JS/14-comment-reply.min.js?ver=5.5.3' id='comment-reply-js'></script>-->
 <!--<script type='text/javascript' src='../../JS/15-wp-embed.min.js?ver=5.5.3' id='wp-embed-js'></script>-->
 

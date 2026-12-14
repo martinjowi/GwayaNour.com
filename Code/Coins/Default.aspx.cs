@@ -49,19 +49,13 @@ public partial class Coins_Default : BASE_Page
         foreach (DataRow __DR in DS.Tables[1].Rows)
         {
             ui_Coins_Organizations += @"
-                
-            <section class='post-related fl-wrap'>
-                <div class='pr-subtitle'><!--Name--></div>
-                <div class='section-separator sp2 fl-wrap'><span></span></div>
-                <div class='fl-wrap zo-margin-bottom-20'></div>
-                <div class='row'>
-                    <div class='gallery-items big-pad fl-wrap products columns-3'>
-                        <div class='section-number -_Coins'><!--Coins--></div>
-                    </div>
+            <div class='gn-reward-row'>
+                <div>
+                    <div class='gn-reward-name'><!--Name--></div>
+                    <div class='gn-muted' style='font-size:13px'>مكافأة المؤسسة</div>
                 </div>
-                <div class='clearfix'></div>
-            </section>
-
+                <div class='gn-reward-coins'><!--Coins--></div>
+            </div>
                                         ";
             ui_Coins_Organizations = ui_Coins_Organizations
                                         .Replace("<!--Name-->", __DR["Name"].ToString())

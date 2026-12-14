@@ -35,51 +35,13 @@ public class __List : BASE_Page
 
 
         #region Categories - GetSet Published HTML
-        //Get Published HTML
-        DS = ref_Basic.DBAcc.DataSetSel(@"
-
-                SELECT  dbo.[f_Published_HTML](
-                               3
-                                ," + (!Basic.isNULL(config_CategoryID) ? Basic.secureInt(config_CategoryID) : "0") + @"
-                                ," + Basic.secureInt(config_Lang_ID) + @"
-                                ," + (!Basic.isNULL(config_MembershipType_ID) ? Basic.secureInt(config_MembershipType_ID) : "0") + @"
-                                ,dbo.[OnAt-Now]()
-                                            )
-
-                                      ");
-        if (!Basic.f_DS_isEmpty(DS))
-        {
-            ival_Categories = DS.Tables[0].Rows[0][0].ToString();
-        }
-        else
-        {
-            //Create published HTML
-            ival_Categories = ref_Publisher.formHTML_CategoriesLinks_inList(config_Style, config_Lang_ID, config_MembershipType_ID, config_CategoryID);
-        }
+        //Always regenerate so new app templates render (bypass stale cache).
+        ival_Categories = ref_Publisher.formHTML_CategoriesLinks_inList(config_Style, config_Lang_ID, config_MembershipType_ID, config_CategoryID);
         #endregion
         //Response.Write(config_MembershipType_ID); Response.End();
         #region List - GetSet Published HTML
-        //Get Published HTML
-        DS = ref_Basic.DBAcc.DataSetSel(@"
-
-                SELECT  dbo.[f_Published_HTML](
-                               2
-                                ," + (!Basic.isNULL(config_CategoryID) ? Basic.secureInt(config_CategoryID) : "0") + @"
-                                ," + Basic.secureInt(config_Lang_ID) + @"
-                                ," + (!Basic.isNULL(config_MembershipType_ID) ? Basic.secureInt(config_MembershipType_ID) : "0") + @"
-                                ,dbo.[OnAt-Now]()
-                                            )
-
-                                      ");
-        if (!Basic.f_DS_isEmpty(DS))
-        {
-            ival_List = DS.Tables[0].Rows[0][0].ToString();
-        }
-        else
-        {
-            //Create published HTML
-            ival_List = ref_Publisher.formHTML_ListArticles(config_Style, config_Lang_ID, config_Lang_Symb, config_LTR, config_MembershipType_ID, config_CategoryID);
-        }
+        //Always regenerate so new app templates render (bypass stale cache).
+        ival_List = ref_Publisher.formHTML_ListArticles(config_Style, config_Lang_ID, config_Lang_Symb, config_LTR, config_MembershipType_ID, config_CategoryID);
         #endregion
 
 
@@ -135,6 +97,21 @@ public class __List : BASE_Page
 
                                         ";
         DS = ref_Basic.DBAcc.DataSetSel(str_SQL);
-        DR_Category = DS.Tables[0].Rows[0];
+        if (!Basic.f_DS_isEmpty(DS))
+        {
+            DR_Category = DS.Tables[0].Rows[0];
+        }
+        else
+        {
+            // Safe fallback so the page still renders when CategoryID is missing/invalid.
+            DataTable DT_Fallback = new DataTable();
+            DT_Fallback.Columns.Add("Title", typeof(string));
+            DT_Fallback.Columns.Add("bannerH_ext", typeof(string));
+            DT_Fallback.Columns.Add("bannerV_ext", typeof(string));
+            DataRow DR_Fallback = DT_Fallback.NewRow();
+            DR_Fallback["Title"] = "المحتوى";
+            DT_Fallback.Rows.Add(DR_Fallback);
+            DR_Category = DT_Fallback.Rows[0];
+        }
     }
 }

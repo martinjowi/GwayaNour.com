@@ -1,0 +1,41 @@
+﻿<?xml version="1.0"?>
+<!--
+  For more information on how to configure your ASP.NET application, please visit
+  http://go.microsoft.com/fwlink/?LinkId=169433
+  -->
+<configuration>
+  <appSettings>
+	  <add key="WS_connstr" value="Data Source=.;Initial Catalog=GwayaNour.com;Integrated Security=True"/>
+  <!--<add key="WS_connstr" value="Data Source=92.205.235.93;Initial Catalog=gwayanour.com;uid=sa;pwd=DBpass*#567@6" />-->
+    <add key="WS_Module_ID" value="1"/>
+    <add key="WS_Name" value="GowayaNour"/>
+    <add key="WS_Default_Language_ID" value="1"/>
+    <add key="WS_AlertSmallMaxWH" value="1000"/>
+    <add key="WS_ThunmbnailMaxWH" value="200"/>
+    <add key="WS_MediumMaxWH" value="400"/>
+    <add key="WS_LargeMaxWH" value="700"/>
+    <add key="WS_LargestMaxWH" value="2500"/>
+    <add key="WS_crpdRatioH2W" value="0.6"/>
+    <add key="WS_NoOfArticlesPerPage" value="100"/>
+    <add key="WS_User_KeepMeLogged_Period" value="43200"/>
+    <add key="WS_ADs_QtyPerFeth" value="1"/>
+    <add key="OnlineTimeout" value="30000000"/>
+    <add key="ValidationSettings:UnobtrusiveValidationMode" value="None"/>
+	<add key="ADMIN_UserSession_inMinutes" value="43200"/>
+  </appSettings>
+  <!--
+    For a description of web.config changes see http://go.microsoft.com/fwlink/?LinkId=235367.
+
+    The following attributes can be set on the <httpRuntime> tag.
+      <system.Web>
+        <httpRuntime targetFramework="4.8" />
+      </system.Web>
+  -->
+  <system.web>
+    <compilation debug="true" strict="false" explicit="true" targetFramework="4.8"/>
+    <httpRuntime targetFramework="4.5" requestValidationMode="2.0" maxRequestLength="1048576" executionTimeout="600"/>
+	<pages clientIDMode="Predictable"
+         controlRenderingCompatibilityVersion="4.0"
+		   enableEventValidation="false" maintainScrollPositionOnPostBack="true" />
+  </system.web>
+</configuration>

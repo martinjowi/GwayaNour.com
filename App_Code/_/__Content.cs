@@ -53,38 +53,10 @@ public class __Content : BASE_Page
         #endregion
 
         #region GetSet Published HTML
-        //Get Published HTML
-        DS = ref_Basic.DBAcc.DataSetSel(@"
-
-                SELECT  dbo.[f_Published_HTML](
-                                31
-                                ," + Basic.secureInt(config_ArticleID) + @"
-                                ," + Basic.secureInt(config_Lang_ID) + @"
-                                ," + (!Basic.isNULL(config_MembershipType_ID) ? Basic.secureInt(config_MembershipType_ID) : "0") + @"
-                                ,dbo.[OnAt-Now]()
-                                            )
-
-                SELECT  dbo.[f_Published_HTML](
-                                33
-                                ," + Basic.secureInt(config_ArticleID) + @"
-                                ," + Basic.secureInt(config_Lang_ID) + @"
-                                ," + (!Basic.isNULL(config_MembershipType_ID) ? Basic.secureInt(config_MembershipType_ID) : "0") + @"
-                                ,dbo.[OnAt-Now]()
-                                            )
-
-                                      ");
-        if (!Basic.f_DS_isEmpty(DS))
-        {
-            ival_TitleNav = DS.Tables[0].Rows[0][0].ToString();
-            ival_Content = DS.Tables[1].Rows[0][0].ToString();
-        }
-        else
-        {
-            //Create published HTML
-            ref_Publisher_Article.Load(config_Lang_ID, config_MembershipType_ID, config_Lang_Symb, config_LTR, config_ArticleID);
-            ival_TitleNav = ref_Publisher_Article.ival_TitleNav;
-            ival_Content = ref_Publisher_Article.ival_Content;
-        }
+        //Always regenerate so new app templates render (bypass stale cache).
+        ref_Publisher_Article.Load(config_Lang_ID, config_MembershipType_ID, config_Lang_Symb, config_LTR, config_ArticleID);
+        ival_TitleNav = ref_Publisher_Article.ival_TitleNav;
+        ival_Content = ref_Publisher_Article.ival_Content;
         #endregion
         
         int int_indexS = -1, int_indexE = 0;

@@ -1,171 +1,61 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="../MasterPage.master" AutoEventWireup="true" CodeFile="../../Code/Content-Video/Default.aspx.cs" Inherits="ContentVideo_Default" %>
+<%@ Page Title="" Language="C#" MasterPageFile="../AppMaster.master" AutoEventWireup="true" CodeFile="../../Code/Content-Video/Default.aspx.cs" Inherits="ContentVideo_Default" %>
 
 <%@ Register src="../WUC_navBottom_Article.ascx" tagname="WUC_navBottom_Article" tagprefix="uc1" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE" Runat="Server">
+<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE2" Runat="Server">
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="head_POST" Runat="Server">
+<asp:Content ID="Content2" ContentPlaceHolderID="head_POST2" Runat="Server">
 </asp:Content>
-<asp:Content ID="Content3" ContentPlaceHolderID="Header" Runat="Server">
-</asp:Content>
-<asp:Content ID="Content4" ContentPlaceHolderID="Body" Runat="Server">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="content -_Main full-height _Content-Video_" data-pagetitle='<%= !Basic.isNULL(DR_Article)? DR_Article["Title"] : "" %>'>
-
-
-
-
-
-
-
-    <div class="fl-wrap full-height   video-single-wrapper">
-
-    
-            <% 
-                if (!string.IsNullOrEmpty(ival_Content))
-                { 
-            %>
-        <div class="show-details shibtn unvisthum2 sd_btn sd_btn2">شوف الباقي <i class="fal fa-long-arrow-right"></i></div>
-            <%
-                }
-            %>
-
-        
-        <div class="video-holder-wrap fhhw">
-
-            <%= ival_Banner %>
-                        						        
-            <%= ival_Video %>
-							            
-            <%= ival_Gallery %>
-
-		</div>
-        
-    </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <div class="det-overlay act-closedet"></div>
-    <div class="fix-pr-det hid-det hid-det-anim">
-        <div class="fix-pr-det-dec"></div>
-        <div class="fix-pr-det-dec2 color-bg"></div>
-        <div class="act-closedet closedet_style"><i class="fal fa-times"></i></div>
-
-        <div class="pr-det-container    fl-wrap full-height hidden-section">
-        <div class="initscroll pr-details-wrap zo-no-overflow">
-
-
-
-
-
-
-        
-
-
-
-
-        <div class="clear"></div>
-                                
-        
-        
-                                
-        <section  class="scroll_sec vc_template -freeCntnt" style="padding-top:0px; padding-bottom:0px;">
-                 
-            <%= ival_Content %>                  
-                                
-        </section>
-        </div>
-        </div>
-
-
-
-
-
-
-
-
-
-        
-
-        <div class="content-nav_holder">
-            <div class="content-nav">
-                <uc1:WUC_navBottom_Article ID="WUC_navBottom_Article1" runat="server" />
-            </div>
-        </div>
-
-    </div>
-                    <!-- project details  end-->
-                    <!--thumbnail-container-->
-    <div class="thumbnail-container tc2">
-        <div class="thumbnail-wrap">
+<asp:Content ID="Content3" ContentPlaceHolderID="Header2" Runat="Server">
+    <div class="gn-wrap-tight">
+        <div class="gn-sec-head" style="margin-top:14px">
+            <a class="gn-back-btn" href="javascript:history.back()" aria-label="رجوع">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </a>
+            <h2 class="gn-sec-title"><%= !Basic.isNULL(DR_Article) ? DR_Article["Title"].ToString() : "الفيديو" %></h2>
         </div>
     </div>
-    <!--thumbnail-container end-->
-    <div class="body-color-bg"></div>
+</asp:Content>
+<asp:Content ID="Content4" ContentPlaceHolderID="Body2" Runat="Server">
+
+<div class="gn-wrap" data-pagetitle='<%= !Basic.isNULL(DR_Article)? DR_Article["Title"] : "" %>'>
+
+    <% if (!Basic.isNULL(DR_Article)) { %>
+    <div class="gn-article-hero">
+        <% if (!Basic.isNULL(DR_Article["Image_ext"])) { %>
+        <img src='../../Photos/Articles/<%= DR_Article["ID"] %>/image/_.<%= DR_Article["Image_ext"] %>' alt='' />
+        <% } %>
+        <div class="gn-article-hero-body">
+            <h1><%= DR_Article["Title"] %></h1>
+            <% if (!Basic.isNULL(DR_Article["Description"])) { %>
+            <p><%= DR_Article["Description"] %></p>
+            <% } %>
+        </div>
+    </div>
+    <% } %>
+
+    <% if (!string.IsNullOrEmpty(ival_Video)) { %>
+    <div class="gn-card gn-video-wrap" style="margin-top:16px">
+        <%= ival_Video %>
+    </div>
+    <% } %>
+
+    <% if (!string.IsNullOrEmpty(ival_Gallery)) { %>
+    <div class="gn-gallery-grid" style="margin-top:16px">
+        <%= ival_Gallery %>
+    </div>
+    <% } %>
+
+    <% if (!string.IsNullOrEmpty(ival_Content)) { %>
+    <div class="gn-card gn-article" style="margin-top:16px">
+        <%= ival_Content %>
+    </div>
+    <% } %>
+
+    <div class="gn-card gn-article-nav" style="margin-top:16px">
+        <uc1:WUC_navBottom_Article ID="WUC_navBottom_Article1" runat="server" />
+    </div>
+
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </asp:Content>
-

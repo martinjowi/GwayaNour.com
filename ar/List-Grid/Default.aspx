@@ -1,87 +1,29 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="../MasterPage.master" AutoEventWireup="true" CodeFile="../../Code/List-Grid/Default.aspx.cs" Inherits="ListGrid_Default" %>
+<%@ Page Title="" Language="C#" MasterPageFile="../AppMaster.master" AutoEventWireup="true" CodeFile="../../Code/List-Grid/Default.aspx.cs" Inherits="ListGrid_Default" %>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE" Runat="Server">
+<asp:Content ID="Content1" ContentPlaceHolderID="head_PRE2" Runat="Server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="head_POST2" Runat="Server">
+</asp:Content>
+<asp:Content ID="Content3" ContentPlaceHolderID="Header2" Runat="Server">
+    <div class="gn-wrap-tight">
+        <div class="gn-sec-head" style="margin-top:14px">
+            <a class="gn-back-btn" href="javascript:history.back()" aria-label="رجوع">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </a>
+            <h2 class="gn-sec-title"><%= DR_Category["Title"] %></h2>
+        </div>
+    </div>
+</asp:Content>
+<asp:Content ID="Content4" ContentPlaceHolderID="Body2" Runat="Server">
 
-<script type='text/javascript' src="../../JS/Specials/List.js"></script>
+<div class="gn-wrap" data-pagetitle='<%= DR_Category["Title"].ToString() %>'>
+
+    <div class="gn-cat-chips"><%= ival_Categories %></div>
+
+    <div class="gn-grid" style="margin-top:14px">
+        <%= ival_List %>
+    </div>
+
+</div>
 
 </asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="head_POST" Runat="Server">
-</asp:Content>
-<asp:Content ID="Content3" ContentPlaceHolderID="Header" Runat="Server">
-</asp:Content>
-<asp:Content ID="Content4" ContentPlaceHolderID="Body" Runat="Server">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-         <!-- content-->    
-                <div class="content -_Main -hasFooter" data-pagetitle='<%= DR_Category["Title"].ToString() %>'>
-                    <div class="fixed-bottom-panel fs-fix-bom-panel">
-															                        <div class="gallery-filters-wrap">
-                            <div class="gallery-filters init_hidden_filter">
-
-                                <%= ival_Categories %>
-
-							</div>
-                            <div class="psn_button act-filter"><i class="fal fa-sort"></i> الاقسام </div>
-                        </div>
-															                    </div>
-                    <div class="fs-folio-counter">
-                        <div class="folio-counter">
-                            <div class="num-album"><span></span></div>
-                            <div class="all-album"></div>
-                        </div>
-                    </div>
-                    <div class="body-color-bg"></div>
-                    <!-- portfolio start -->
-                    <div class="gallery-items min-pad    fl-wrap    " id="port-scroll">
-																																										                        <!-- gallery-item-->
-                        
-                        <%= ival_List %>
-                        				
-                        						                                                                                    
-                    </div>
-                    <!-- portfolio end -->                            
-                    <div class="hero-scroll-down-notifer">
-                        <div class="scroll-down-wrap ">
-                            <div class="mousey">
-                                <div class="scroller"></div>
-                            </div>
-                        </div>
-                        <i class="far fa-angle-down"></i>
-                    </div>
-                    <div class="fs-pg-idicator_wrap fixed_fs-pg-i color-bg">
-                        <div class="progress-indicator">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                viewBox="-1 -1 44 44">
-                                <circle cx="16" cy="16" r="15.9155"
-                                    class="progress-bar__background" />
-                                <circle cx="16" cy="16" r="15.9155"
-                                    class="progress-bar__progress 
-                                    js-progress-bar" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-                <!-- content end--> 	
-                
-                
-
-
-
-
-
-
-</asp:Content>
-

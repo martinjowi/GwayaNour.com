@@ -11,6 +11,9 @@ public partial class Home_Default : BASE_Page
     public string ival_Banner_TXTs=null;
     public string ival_Banner_IMGs = null;
 
+    public DataTable DT_Sections = null;
+    public DataTable DT_Recent = null;
+
     protected void Page_Load(object sender, EventArgs e)
     {
         /*
@@ -40,6 +43,7 @@ public partial class Home_Default : BASE_Page
         }
         */
         formContent();
+        formAppData();
     }
     public void formContent()
     {
@@ -82,5 +86,44 @@ public partial class Home_Default : BASE_Page
             ival_Banner_TXTs = var_Banner_Vals[1];
         }
         #endregion
+    }
+
+    public void formAppData()
+    {
+        DataSet DS = ref_Basic.DBAcc.DataSetSel(@"
+
+            DECLARE @Lang_ID bigint
+            SET @Lang_ID=" + Basic.secureInt(config_Lang_ID) + @"
+
+            SELECT      c.[ID]
+                        ,dbo.[f_Categories_Name](c.[ID],@Lang_ID) as [Name]
+                        ,c.[bannerV_ext]
+                        ,c.[List_StructureType_ID]
+            FROM        [dbo].[Categories] c
+            WHERE       c.[isActive]=1 and
+                        c.[isShowInHP]=1
+            ORDER BY    c.[Order] asc, c.[ID] asc
+
+
+            SELECT      top 8
+                        a.[ID]
+                        ,dbo.[f_Articles_Title](a.[ID],@Lang_ID) as [Title]
+                        ,a.[Image_ext]
+                        ,a.[isShowInMaster]
+            FROM        [dbo].[Articles] a
+            WHERE       a.[isActive]=1
+            ORDER BY    a.[From_OnAt] desc, a.[ID] desc
+
+                                        ");
+
+        if (!Basic.f_DS_isEmpty(DS, 0))
+        {
+            DT_Sections = DS.Tables[0];
+        }
+
+        if (!Basic.f_DS_isEmpty(DS, 1))
+        {
+            DT_Recent = DS.Tables[1];
+        }
     }
 }

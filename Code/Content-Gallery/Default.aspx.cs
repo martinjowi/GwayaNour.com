@@ -24,7 +24,7 @@ public partial class ContentGallery_Default : __Content
         //Get Published HTML
         DS = ref_Basic.DBAcc.DataSetSel(@"
 
-                SELECT  dbo.[f_Published_HTML](
+                SELECT  TOP 0 dbo.[f_Published_HTML](
                                 34
                                 ," + Basic.secureInt(config_ArticleID) + @"
                                 ," + Basic.secureInt(config_Lang_ID) + @"
@@ -126,7 +126,7 @@ public partial class ContentGallery_Default : __Content
         //Get Published HTML
         DS = ref_Basic.DBAcc.DataSetSel(@"
 
-                SELECT  dbo.[f_Published_HTML](
+                SELECT  TOP 0 dbo.[f_Published_HTML](
                                 36
                                 ," + Basic.secureInt(config_ArticleID) + @"
                                 ," + Basic.secureInt(config_Lang_ID) + @"

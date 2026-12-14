@@ -437,28 +437,13 @@ public class Publisher
                 #region TXTs
                 str_Temp = @"
 
-                    <div class='swiper-slide hov_zoom'>
+                    <a class='gn-hub-card' href='[--LinkURL--]'>
                             <!--bannerV*
-                        <div class='bg'  data-bg='/Photos/Categories/[--ID--]/bannerV/_.[--bannerV_ext--]' data-swiper-parallax='10%'></div>
+                        <img src='/Photos/Categories/[--ID--]/bannerV/_.[--bannerV_ext--]' alt='[--Title--]' />
                             *bannerV-->
-                        <div class='overlay'></div>
-                        <div class='grid-carousel-title'>
-                                <!--Title*
-							<h3><a href='[--LinkURL--]' class='ajax'  target='_blank'>[--Title--]</a></h3>
-                                *Title-->
-							<div class='clearfix'></div>
-                                <!--Description*
-                            <h4>[--Description--]</h4>
-                                *Description-->
-                                <!--LinkTxt*
-			                <a href='[--LinkURL--]' class='btn ajax  fl-btn   color-bg' ><span>[--LinkTxt--]</span></a>
-                                *LinkTxt-->
-						</div>
-                            <!--*
-                        <div class='carousle-item-number'><span>[--RowNo--]</span></div>
-                            *-->
-                        <div class='carousle-item-dec'></div>
-                    </div>
+                        <span class='shade'></span>
+                        <span class='ttl'>[--Title--]</span>
+                    </a>
 
                                     ";
 
@@ -707,12 +692,12 @@ public class Publisher
         string varRet = "";
         varRet += @"
 
-            <a [--href--] class='gallery-filter ajax [--currClass--]' data-filter='.web-design'>" + _DR["Title"].ToString() + @"</a>
+            <a [--href--] class='gn-cat-chip [--currClass--]'>" + _DR["Title"].ToString() + @"</a>
 
                 ";
         varRet = varRet.Replace("[--href--]", "href='[--List-URL--]'");
         varRet = varRet.Replace("[--List-URL--]", Basic_Common.CategoryLink(_DR["ID"], _DR["List_StructureType_ID"]));
-        varRet = varRet.Replace("[--currClass--]", Convert.ToInt32(_DR["ID"]) == Convert.ToInt32(_CategoryID_curr) ? "gallery-filter-active" : "");
+        varRet = varRet.Replace("[--currClass--]", Convert.ToInt32(_DR["ID"]) == Convert.ToInt32(_CategoryID_curr) ? "is-active" : "");
 
         return varRet;
     }
@@ -971,32 +956,24 @@ public class Publisher
             //Grid
             str_Temp = @"
 
-            <div id='article_[--Article_ID--]' class='gallery-item  photo  [--FirstItem-Class--]'>
-                <div class='grid-item-holder hov_zoom'>
+            <a id='article_[--Article_ID--]' [--Link_URL--] [--Link_Target--] class='gn-article-card ajax'>
+                <span class='gn-article-thumb'>
                         <!--Image*
-                    <img  src='[--ListImage__--]'>
+                    <img src='[--ListImage__--]' alt='' loading='lazy' />
                         *Image-->
-                    <div class='grid-det'>
-                            <!--Image*
-					    <a href='[--Image__--]' class='grid-media-zoom  image-popup'><i class='far fa-search'></i></a>
-                            *Image-->
-                            <!--Description*
-		                <div class='grid-det_category'><a [--Link_URL--] [--Link_Target--] class='ajax'>[--Description--]</a></div>
-                            *Description-->
-                            <!--Title*
-                        <div class='grid-det-item'>
-                            <a [--Link_URL--] [--Link_Target--] class='ajax grid-det_link'>
-                                [--Title--]
-                                <i class='fal fa-long-arrow-right'></i>
-                                <div class='__userArticleStatus -_Type" + _Type.ToString() + @"'>
-                                    <div class='lds-ripple'><div></div><div></div></div>
-                                </div>
-                            </a>
-                        </div>
-                            *Title-->
-                    </div>
-                </div>
-            </div>
+                    <span class='__userArticleStatus -_Type" + _Type.ToString() + @"'>
+                        <div class='lds-ripple'><div></div><div></div></div>
+                    </span>
+                </span>
+                <span class='gn-article-ttl'>
+                        <!--Title*
+                    [--Title--]
+                        *Title-->
+                </span>
+                <!--Description*
+                <span class='gn-article-desc'>[--Description--]</span>
+                *Description-->
+            </a>
 
                     ";
             //<!--<div class='-_Status -_" + _Type.ToString()+@"'>"+"<svg aria-hidden=\"true\" focusable=\"false\" data-prefix=\"fas\" data-icon=\"check\" class=\"svg-inline--fa fa-check fa-w-16\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z\"></path></svg>"+ @"</div>-->
@@ -1004,87 +981,58 @@ public class Publisher
         else if (_Type == 2)
         {
             //Details
-            str_Temp += @"            
+            str_Temp += @"
 
-            <div id='article_[--Article_ID--]' class='gallery-item product type-product post-319 status-publish last instock product_cat-desserts product_cat-starter product_tag-main-dishes product_tag-starter has-post-thumbnail shipping-taxable purchasable product-type-simple'>
-            <div class='grid-item-holder hov_zoom'>
-                    <!--Image*
-                <div class='grid-post-media fl-wrap'>
-	                <a href='[--Image__--]' class='box-media-zoom   image-popup'><i class='fal fa-search'></i></a>
-		            <a [--Link_URL--] [--Link_Target--]  class='ajax'>
-	                <img width='800' height='560' src='[--ListImage__--]' class='attachment-woocommerce_thumbnail size-woocommerce_thumbnail' alt='' loading='lazy' srcset='[--Image__--] 800w, [--Image__--] 300w, [--Image__--] 768w' sizes='(max-width: 800px) 100vw, 800px' />	</a>
-	            </div>
-                    *Image-->
-	            <div class='post-det fl-wrap'>
+            <a id='article_[--Article_ID--]' [--Link_URL--] [--Link_Target--] class='gn-day ajax'>
+                <span class='gn-day-num'>[--RowNo--]</span>
+                <span class='gn-day-title'>
                         <!--Title*
-	                <h3><a [--Link_URL--] [--Link_Target--] class='ajax'>[--Title--]</a></h3>
-                    <div class='__userArticleStatus -_Type" + _Type.ToString() + @"'>
-                        <div class='lds-ripple'><div></div><div></div></div>
-                    </div>
+                    [--Title--]
                         *Title-->
-                        <!--Description*
-		            <p>[--Description--]</p>
+                    <!--Description*
+                    <span class='gn-day-sub'>[--Description--]</span>
                         *Description-->
-		            <div class='grid-item_price'>	
-	                    <span class='price'>
-                        <span class='woocommerce-Price-amount amount'>
-                        <bdi>
-                        <span class='woocommerce-Price-currencySymbol'>
-                                <!--From_OnAt*
-                            <table border=0 cellpadding=0 cellspacing=0>
-                            <tr>
-                            <td><i class='fa fa-calendar'></i></td>
-                            <td>&nbsp;</td>
-                            <td>[--From_On--]</td>
-                            </tr>
-                            </table>
-                                *From_OnAt-->
-                        </span>
-                        </bdi>
-                        </span>
-                        </span>	
-                            <!--//Link*
-	                    <a [--Link_URL--] [--Link_Target--]  data-quantity='1' class='button product_type_simple add_to_cart_button ajax_add_to_cart add_cart ajax' data-product_id='319' data-product_sku='' aria-label='[--Link_Txt--]' rel='nofollow'>[--Link_Txt--]</a>
-                            *//Link-->
-	                </div>	
-                </div>
-            </div>
-            </div>
+                </span>
+                <span class='__userArticleStatus -_Type" + _Type.ToString() + @"'>
+                    <div class='lds-ripple'><div></div><div></div></div>
+                </span>
+                <span class='gn-chevron' aria-hidden='true'>
+                    <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M15 18l-6-6 6-6'></path></svg>
+                </span>
+            </a>
 
                         ";
             //<!--<div class='-_Status -_" + _Type.ToString() + @"'>" + "<svg aria-hidden=\"true\" focusable=\"false\" data-prefix=\"fas\" data-icon=\"check\" class=\"svg-inline--fa fa-check fa-w-16\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z\"></path></svg>" + @"</div>-->
         }
         else if (_Type == 3)
         {
-            //Carousel
+            //Carousel / episodes
             str_Temp = @"
 
-
-            <div id='article_[--Article_ID--]' class='swiper-slide hov_zoom'>
-                    <!--Image*
-                <img  src='[--Image__--]'   alt=''>
-				<a href='[--Image__--]' class='box-media-zoom   popup-image'><i class='fal fa-search'></i></a>
-                    *Image-->
-				<span class='slide-numb'><a [--Link_URL--] [--Link_Target--] class='ajax'><i class='fa fa-arrow-circle-left'></i></a></span>
-				<div class='show-info'>
-                        <!--
-                    <span>Info</span>
-                        -->
-                    <div class='tooltip-info'>
+            <a id='article_[--Article_ID--]' [--Link_URL--] [--Link_Target--] class='gn-episode ajax'>
+                <span class='gn-episode-media'>
+                        <!--Image*
+                    <img src='[--Image__--]' alt='' loading='lazy' />
+                        *Image-->
+                    <span class='gn-episode-play' aria-hidden='true'>
+                        <svg viewBox='0 0 24 24' fill='currentColor'><path d='M8 5v14l11-7z'></path></svg>
+                    </span>
+                    <span class='__userArticleStatus -_Type" + _Type.ToString() + @"'>
+                        <div class='lds-ripple'><div></div><div></div></div>
+                    </span>
+                </span>
+                <span class='gn-episode-foot'>
+                    <span class='gn-episode-title'>
                             <!--Title*
-                        <h5>[--Title--]</h5>
-                        <div class='__userArticleStatus -_Type" + _Type.ToString() + @"'>
-                            <div class='lds-ripple'><div></div><div></div></div>
-                        </div>
+                        [--Title--]
                             *Title-->
-                            <!--Description*
-                        <p>[--Description--]</p>
-                            *Description-->
-                    </div>
-                </div>										        
-            </div>
+                    </span>
+                    <span class='gn-chevron' aria-hidden='true'>
+                        <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M15 18l-6-6 6-6'></path></svg>
+                    </span>
+                </span>
+            </a>
 
-            
                     ";
             //<!--<div class='-_Status -_" + _Type.ToString() + @"'>" + "<svg aria-hidden=\"true\" focusable=\"false\" data-prefix=\"fas\" data-icon=\"check\" class=\"svg-inline--fa fa-check fa-w-16\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path fill=\"currentColor\" d=\"M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z\"></path></svg>" + @"</div>-->
         }
@@ -1106,6 +1054,7 @@ public class Publisher
                 );
 
         varRET += Basic_Common.HTMLvals(str_Temp, _DR, _LangSymb, _LTR);
+        varRET = varRET.Replace("[--RowNo--]", _DR["RowNo"].ToString());
         varRET = varRET.Replace("[--FirstItem-Class--]", Convert.ToInt32(_DR["RowNo"]) == 1 ? "Xgallery-item-second" : "");
 
         
