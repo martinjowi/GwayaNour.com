@@ -94,7 +94,7 @@
                 <input id="gnName" class="gn-input" placeholder="اسمك" name="userForm_Name" type="text" <%= !Basic.isNULL(DR_UserInfo) && !Basic.isNULL(DR_UserInfo["Name"]) ? "value='"+DR_UserInfo["Name"].ToString()+"'" : "" %> />
             </div>
 
-            <div class="gn-field input-group date" style="display:none;">
+            <div class="gn-field input-group date">
                 <label class="gn-label" for="gnBirth">تاريخ ميلادك</label>
                 <input id="gnBirth" class="gn-input" placeholder="تاريخ ميلادك" name="userForm_Birthdate" type="text" data-date-format="DD/MM/YYYY" <%= !Basic.isNULL(DR_UserInfo) && !Basic.isNULL(DR_UserInfo["Birthdate"]) ? "value='"+Basic.f_Date_format_forEntry(DR_UserInfo["Birthdate"])+"'" : "" %> />
             </div>
@@ -107,7 +107,7 @@
                 </select>
             </div>
 
-            <div class="gn-field" style="display:none;">
+            <div class="gn-field">
                 <label class="gn-label" for="gnAddress">العنوان</label>
                 <input id="gnAddress" class="gn-input" placeholder="العنوان" name="userForm_Address" type="text" <%= !Basic.isNULL(DR_UserInfo) && !Basic.isNULL(DR_UserInfo["Address"]) ? "value='"+DR_UserInfo["Address"].ToString()+"'" : "" %> />
             </div>
