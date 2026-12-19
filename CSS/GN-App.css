@@ -657,6 +657,95 @@ body.gn-app-mode {
     color: var(--gn-navy);
 }
 
+
+.gn-result-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #fff;
+    animation: gn-result-in .35s ease both;
+    /* transition: opacity .1s linear, transform .1s linear !important; */
+}
+
+.gn-result-overlay.is-correct {
+    background: #1E7A46;
+}
+
+.gn-result-overlay.is-wrong {
+    background: #B93A32;
+}
+
+.gn-result-content {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.gn-result-icon {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: var(--gn-yellow);
+    color: var(--gn-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gn-result-icon svg {
+    width: 58px;
+    height: 58px;
+}
+
+.gn-result-content h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 900;
+    margin: 0 0 14px;
+}
+
+.gn-result-content p {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0;
+    opacity: .9;
+}
+
+
+.gn-result-overlay.is-hidden {
+    opacity: 0 !important;
+    transform: scale(.98) !important;
+    pointer-events: none !important;
+}
+
+@keyframes gn-result-in {
+    from {
+        opacity: 0;
+        transform: scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .gn-result-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .gn-result-icon svg {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+
 /* ---------- profile (account) ---------- */
 .gn-profile-hero {
     position: relative;

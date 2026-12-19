@@ -64,15 +64,26 @@
     }
 
     function initToasts() {
-        var toasts = document.querySelectorAll(".gn-toast[data-gn-autohide]:not([data-gn-timer])");
-        Array.prototype.forEach.call(toasts, function (t) {
-            t.setAttribute("data-gn-timer", "1");
-            var delay = parseInt(t.getAttribute("data-gn-autohide"), 10) || 4500;
-            setTimeout(function () {
-                t.classList.add("is-hidden");
-            }, delay);
-        });
-    }
+    var elements = document.querySelectorAll(
+        "[data-gn-autohide]:not([data-gn-timer])"
+    );
+
+    elements.forEach(function (element) {
+        element.setAttribute("data-gn-timer", "1");
+
+        var delay = Number(element.getAttribute("data-gn-autohide"));
+
+        if (!Number.isFinite(delay) || delay < 0) {
+            delay = 2000;
+        }
+
+        console.log("Auto-hide delay:", delay, "ms");
+
+        window.setTimeout(function () {
+            element.classList.add("is-hidden");
+        }, delay);
+    });
+}
 
     var loaderFallbackScheduled = false;
     function hideLoaderModern() {

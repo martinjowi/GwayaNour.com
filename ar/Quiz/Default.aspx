@@ -147,16 +147,32 @@
     {
         bool bool_AnswerCorrect = Basic.bool_isTrue(var_AnswerIsCorrect);
 %>
-<div class="gn-toast -_Dismiss <%= bool_AnswerCorrect ? "is-correct" : "is-wrong" %>" data-gn-autohide="4800">
-    <span class="gn-toast-dot" aria-hidden="true">
-        <% if (bool_AnswerCorrect) { %>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        <% } else { %>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        <% } %>
-    </span>
-    <%= bool_AnswerCorrect ? "إجابة صح!" : "إجابة غلط" %>
+
+<div class="gn-result-overlay -_Dismiss <%= bool_AnswerCorrect ? "is-correct" : "is-wrong" %>"
+     data-gn-autohide="1000">
+
+    <div class="gn-result-content">
+
+        <span class="gn-result-icon" aria-hidden="true">
+            <% if (bool_AnswerCorrect) { %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            <% } else { %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+            <% } %>
+        </span>
+
+        <h1>
+            <%= bool_AnswerCorrect ? "إجابة صحيحة!" : "إجابة خاطئة" %>
+        </h1>
+    </div>
 </div>
+
 <%
     }
 %>
