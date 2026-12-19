@@ -47,8 +47,10 @@ public class __List : BASE_Page
         #region List - GetSet Published HTML
         //Always regenerate so new app templates render (bypass stale cache).
         ival_List = ref_Publisher.formHTML_ListArticles(config_Style, config_Lang_ID, config_Lang_Symb, config_LTR, config_MembershipType_ID, config_CategoryID);
-        #endregion
-
+        #endregion
+
+
+
         formProgress();
 
 
@@ -122,6 +124,7 @@ public class __List : BASE_Page
         }
     }
 
+    
     public void formProgress()
     {
         ival_ShowProgress = (config_Style == 2 && !Basic.isNULL(config_User_ID) && !Basic.isNULL(config_CategoryID));
@@ -135,26 +138,96 @@ public class __List : BASE_Page
             DECLARE @UserID bigint
             SET @UserID=" + Basic.secureInt(config_User_ID) + @"
 
-            SELECT  COUNT(*) as [Total],
-                    SUM(CASE WHEN [x].[isDone]=1 THEN 1 ELSE 0 END) as [Done]
-            FROM    (
-                        SELECT  a.[ID],
-                                CASE WHEN EXISTS(
-                                    SELECT TOP 1 1
-                                    FROM [dbo].[Users-Articles] ua
-                                    WHERE ua.[User_ID]=@UserID and ua.[Article_ID]=a.[ID]
-                                ) THEN 1 ELSE 0 END as [isDone]
-                        FROM    [dbo].[Articles] a
-                        WHERE   a.[Category_ID]=@CatID
-                                and a.[isActive]=1
-                    ) x
-                                                ");
+            DECLARE @User_MembershipType_ID bigint
+            SET @User_MembershipType_ID=" + Basic.secureInt(config_MembershipType_ID) + @"
+
+            DECLARE @User_OnAt smalldatetime
+            SET @User_OnAt=dbo.[OnAt-Now]()
+
+            SELECT
+                COUNT(*) AS [Total],
+                SUM(CASE WHEN x.[isDone] = 1 THEN 1 ELSE 0 END) AS [Done]
+            FROM
+            (
+                SELECT
+                    a.[ID],
+                    CASE
+                        -- Article must have at least one visible quiz
+                        WHEN EXISTS
+                        (
+                            SELECT 1
+                            FROM dbo.ArticlesStructure ast
+                            INNER JOIN dbo.Quizzes q
+                                ON ast.[ID] = q.[ArticleStructure_ID]
+                            WHERE ast.[Article_ID] = a.[ID]
+                            AND dbo.[f_ArticlesStructure__isShow](
+                                    ast.[ID],
+                                    ast.[Article_ID],
+                                    ast.[From_OnAt],
+                                    ast.[To_OnAt],
+                                    ast.[isActive],
+                                    1,
+                                    @UserID,
+                                    @User_MembershipType_ID,
+                                    @User_OnAt,
+                                    999
+                            ) = 1
+                        )
+                        AND NOT EXISTS
+                        (
+                            SELECT 1
+                            FROM
+                            (
+                                SELECT DISTINCT q.[ID] AS [Quiz_ID]
+                                FROM dbo.ArticlesStructure ast
+                                INNER JOIN dbo.Quizzes q
+                                    ON ast.[ID] = q.[ArticleStructure_ID]
+                                WHERE ast.[Article_ID] = a.[ID]
+                                AND dbo.[f_ArticlesStructure__isShow](
+                                        ast.[ID],
+                                        ast.[Article_ID],
+                                        ast.[From_OnAt],
+                                        ast.[To_OnAt],
+                                        ast.[isActive],
+                                        1,
+                                        @UserID,
+                                        @User_MembershipType_ID,
+                                        @User_OnAt,
+                                        999
+                                ) = 1
+                            ) quizzes
+                            WHERE NOT EXISTS
+                            (
+                                SELECT 1
+                                FROM dbo.[Users-Quizzes] uq
+                                WHERE uq.[User_ID] = @UserID
+                                AND uq.[Quiz_ID] = quizzes.[Quiz_ID]
+                                AND uq.[isPassed] = 1
+                            )
+                        )
+                        THEN 1
+                        ELSE 0
+                    END AS [isDone]
+                FROM dbo.[Articles] a
+                WHERE a.[Category_ID] = @CatID
+                AND a.[isActive] = 1
+            ) x
+        ");
 
         if (!Basic.f_DS_isEmpty(DS, 0))
         {
-            ival_ProgressTotal = DS.Tables[0].Rows[0]["Total"] == Convert.DBNull ? 0 : Convert.ToInt32(DS.Tables[0].Rows[0]["Total"]);
-            ival_ProgressDone = DS.Tables[0].Rows[0]["Done"] == Convert.DBNull ? 0 : Convert.ToInt32(DS.Tables[0].Rows[0]["Done"]);
-            ival_ProgressPct = ival_ProgressTotal > 0 ? (int)Math.Round((ival_ProgressDone * 100.0) / ival_ProgressTotal) : 0;
+            ival_ProgressTotal = DS.Tables[0].Rows[0]["Total"] == Convert.DBNull
+                ? 0
+                : Convert.ToInt32(DS.Tables[0].Rows[0]["Total"]);
+
+            ival_ProgressDone = DS.Tables[0].Rows[0]["Done"] == Convert.DBNull
+                ? 0
+                : Convert.ToInt32(DS.Tables[0].Rows[0]["Done"]);
+
+            ival_ProgressPct = ival_ProgressTotal > 0
+                ? (int)Math.Round((ival_ProgressDone * 100.0) / ival_ProgressTotal)
+                : 0;
         }
     }
+
 }
