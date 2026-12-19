@@ -87,6 +87,8 @@
 %>
 <div class="gn-result" data-pagetitle="نتيجة الاختبار">
 
+
+    <% if (bool_Passed) { %>
     <div class="gn-confetti" aria-hidden="true">
         <i style="top:26px;left:34px;background:#E53935;transform:rotate(20deg)"></i>
         <i style="top:64px;left:300px;background:#FACC15;transform:rotate(-30deg)"></i>
@@ -96,14 +98,38 @@
         <i style="top:110px;left:250px;background:#1F5A8C;transform:rotate(-20deg)"></i>
     </div>
 
-    <% if (bool_Passed) { %>
+    <div class="gn-result-smiley" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" fill="#FACC15"/>
+            <circle cx="35" cy="39" r="4" fill="#17324D"/>
+            <circle cx="65" cy="39" r="4" fill="#17324D"/>
+            <path d="M30 55 Q50 80 70 55"
+                stroke="#17324D"
+                stroke-width="5"
+                stroke-linecap="round"
+                fill="none"/>
+        </svg>
+    </div>
+    <div class="big">مبروك، نجحت في الأسئلة!</div>
+
     <div class="gn-result-stars" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
     </div>
-    <div class="big">مبروك، نجحت في الأسئلة!</div>
     <% } else { %>
+    <div class="gn-result-smiley gn-result-smiley-sad" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" fill="#C5D3E3"/>
+            <circle cx="35" cy="39" r="4" fill="#17324D"/>
+            <circle cx="65" cy="39" r="4" fill="#17324D"/>
+            <path d="M30 70 Q50 45 70 70"
+                stroke="#17324D"
+                stroke-width="5"
+                stroke-linecap="round"
+                fill="none"/>
+        </svg>
+    </div>
     <div class="gn-result-stars" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor" style="color:#C5D3E3"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
         <svg viewBox="0 0 24 24" fill="currentColor" style="color:#C5D3E3"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.8 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
