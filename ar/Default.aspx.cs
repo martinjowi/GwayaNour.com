@@ -40,7 +40,7 @@ public partial class en_Default : System.Web.UI.Page
         }
         else
         {
-            Response.Redirect("Categories/");
+            Response.Redirect("Home/");
         }
     }
 }

@@ -13,7 +13,7 @@
 <div class="gn-wrap">
     <div class="gn-sec-head">
         <h2 class="gn-sec-title">الأقسام</h2>
-        <a class="gn-more" href="../Categories/">كل الأقسام</a>
+        <!-- <a class="gn-more" href="../Categories/">كل الأقسام</a> -->
     </div>
 
     <div class="gn-rail">

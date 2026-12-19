@@ -180,7 +180,11 @@ img.emoji {
 
 
     
-        <div class="loader">
+        <div class="loader" role="status" aria-label="جاري التحميل">
+            <div class="gn-loader-brand" aria-hidden="true">
+                <span class="gn-loader-orbit"></span>
+                <span class="gn-loader-logo"><img src="../../CONFIG/ar/Logo-Loading/_.png" alt="Gwaya Nour" /></span>
+            </div>
             <div class="loading-text-container "><span class="loading-text"><strong>تحميل</strong></span> <span class="loader_count">0</span></div>
             <div class="loader-anim">
             <img class="-Logo" src="../../CONFIG/ar/Logo-Loading/_.png" />

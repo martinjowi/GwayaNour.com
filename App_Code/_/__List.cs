@@ -21,6 +21,11 @@ public class __List : BASE_Page
 
     public object config_CategoryID = null;
 
+    public int ival_ProgressTotal = 0;
+    public int ival_ProgressDone = 0;
+    public int ival_ProgressPct = 0;
+    public bool ival_ShowProgress = false;
+
     protected void Page_Load(object sender, EventArgs e)
     {
         config_CategoryID = Request.Params["CategoryID"];
@@ -42,7 +47,9 @@ public class __List : BASE_Page
         #region List - GetSet Published HTML
         //Always regenerate so new app templates render (bypass stale cache).
         ival_List = ref_Publisher.formHTML_ListArticles(config_Style, config_Lang_ID, config_Lang_Symb, config_LTR, config_MembershipType_ID, config_CategoryID);
-        #endregion
+        #endregion
+
+        formProgress();
 
 
 
@@ -112,6 +119,42 @@ public class __List : BASE_Page
             DR_Fallback["Title"] = "المحتوى";
             DT_Fallback.Rows.Add(DR_Fallback);
             DR_Category = DT_Fallback.Rows[0];
+        }
+    }
+
+    public void formProgress()
+    {
+        ival_ShowProgress = (config_Style == 2 && !Basic.isNULL(config_User_ID) && !Basic.isNULL(config_CategoryID));
+        if (!ival_ShowProgress) { return; }
+
+        DataSet DS = ref_Basic.DBAcc.DataSetSel(@"
+
+            DECLARE @CatID bigint
+            SET @CatID=" + Basic.secureInt(config_CategoryID) + @"
+
+            DECLARE @UserID bigint
+            SET @UserID=" + Basic.secureInt(config_User_ID) + @"
+
+            SELECT  COUNT(*) as [Total],
+                    SUM(CASE WHEN [x].[isDone]=1 THEN 1 ELSE 0 END) as [Done]
+            FROM    (
+                        SELECT  a.[ID],
+                                CASE WHEN EXISTS(
+                                    SELECT TOP 1 1
+                                    FROM [dbo].[Users-Articles] ua
+                                    WHERE ua.[User_ID]=@UserID and ua.[Article_ID]=a.[ID]
+                                ) THEN 1 ELSE 0 END as [isDone]
+                        FROM    [dbo].[Articles] a
+                        WHERE   a.[Category_ID]=@CatID
+                                and a.[isActive]=1
+                    ) x
+                                                ");
+
+        if (!Basic.f_DS_isEmpty(DS, 0))
+        {
+            ival_ProgressTotal = DS.Tables[0].Rows[0]["Total"] == Convert.DBNull ? 0 : Convert.ToInt32(DS.Tables[0].Rows[0]["Total"]);
+            ival_ProgressDone = DS.Tables[0].Rows[0]["Done"] == Convert.DBNull ? 0 : Convert.ToInt32(DS.Tables[0].Rows[0]["Done"]);
+            ival_ProgressPct = ival_ProgressTotal > 0 ? (int)Math.Round((ival_ProgressDone * 100.0) / ival_ProgressTotal) : 0;
         }
     }
 }

@@ -20,6 +20,17 @@
 
     <div class="gn-cat-chips"><%= ival_Categories %></div>
 
+    <% if (ival_ShowProgress && ival_ProgressTotal > 0) { %>
+    <div class="gn-card gn-progress-card" style="margin-top:14px">
+        <div class="gn-progress-head">
+            <div class="gn-progress-title">تقدّمك</div>
+            <div class="gn-progress-count"><%= ival_ProgressDone %> / <%= ival_ProgressTotal %></div>
+        </div>
+        <div class="gn-progress" aria-label="نسبة التقدّم"><i data-value="<%= ival_ProgressPct %>"></i></div>
+        <div class="gn-muted" style="margin-top:8px;font-size:13px">كمّل الأيام علشان تجمع نقط أكتر.</div>
+    </div>
+    <% } %>
+
     <div class="gn-list">
         <%= ival_List %>
     </div>

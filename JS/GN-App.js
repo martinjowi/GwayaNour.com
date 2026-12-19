@@ -18,6 +18,51 @@
         });
     }
 
+    /* One dot per rendered cover; the active dot follows the rail's scroll position. */
+    function initCoverDots() {
+        var rails = document.querySelectorAll(".gn-app .gn-rail");
+        Array.prototype.forEach.call(rails, function (rail) {
+            var next = rail.nextElementSibling;
+            var dots = null;
+            if (next && next.classList && next.classList.contains("gn-cover-dots")) {
+                dots = next;
+            } else if (rail.parentNode && rail.parentNode.querySelector) {
+                dots = rail.parentNode.querySelector(".gn-cover-dots");
+            }
+            if (!dots) { return; }
+
+            var count = rail.querySelectorAll(".gn-cover").length;
+            if (dots.childElementCount !== count) {
+                dots.innerHTML = "";
+                for (var i = 0; i < count; i++) {
+                    dots.appendChild(document.createElement("i"));
+                }
+            }
+
+            function updateActiveDot() {
+                var items = dots.children;
+                if (!items.length) { return; }
+                // RTL browsers use negative scrollLeft; abs() works for both directions.
+                var max = Math.max(1, rail.scrollWidth - rail.clientWidth);
+                var pos = Math.min(max, Math.max(0, Math.abs(rail.scrollLeft)));
+                var active = Math.round((pos / max) * (items.length - 1));
+                for (var j = 0; j < items.length; j++) {
+                    if (j === active) {
+                        items[j].classList.add("is-active");
+                    } else {
+                        items[j].classList.remove("is-active");
+                    }
+                }
+            }
+
+            updateActiveDot();
+            if (!rail.getAttribute("data-gn-dots-scroll")) {
+                rail.setAttribute("data-gn-dots-scroll", "1");
+                rail.addEventListener("scroll", updateActiveDot, { passive: true });
+            }
+        });
+    }
+
     function initToasts() {
         var toasts = document.querySelectorAll(".gn-toast[data-gn-autohide]:not([data-gn-timer])");
         Array.prototype.forEach.call(toasts, function (t) {
@@ -29,12 +74,40 @@
         });
     }
 
+    var loaderFallbackScheduled = false;
+    function hideLoaderModern() {
+        var loader = document.querySelector(".loader");
+        if (!loader) { return; }
+        var s = window.getComputedStyle(loader);
+        if (s.display === "none" || s.visibility === "hidden" || parseFloat(s.opacity) <= 0.05) { return; }
+        loader.style.transition = "opacity .35s ease, transform .35s ease";
+        loader.style.opacity = "0";
+        loader.style.transform = "scale(1.01)";
+        loader.style.pointerEvents = "none";
+        setTimeout(function () { loader.style.setProperty("display", "none", "important"); }, 360);
+    }
+    function scheduleLoaderFallback() {
+        if (loaderFallbackScheduled) { return; }
+        loaderFallbackScheduled = true;
+        // Modern GN feel: brief branded loader, then smooth fade (don't wait for old slide animation).
+        if (document.readyState === "complete") {
+            setTimeout(hideLoaderModern, 1600);
+        } else {
+            window.addEventListener("load", function () { setTimeout(hideLoaderModern, 1600); });
+        }
+        // Safety nets.
+        setTimeout(hideLoaderModern, 4000);
+        document.addEventListener("DOMContentLoaded", function () { setTimeout(hideLoaderModern, 1700); });
+    }
+
     /* Runs on first load and again after the legacy ajax page swap. */
     function init() {
         if (!document.querySelector(".gn-app")) { return; }
         document.body.classList.add("gn-app-mode");
         initProgress();
+        initCoverDots();
         initToasts();
+        scheduleLoaderFallback();
     }
 
     function openDrawer() {
