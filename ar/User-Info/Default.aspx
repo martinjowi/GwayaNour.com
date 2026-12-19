@@ -2,9 +2,11 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head_PRE2" Runat="Server">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<link href="../../CSS/mobiscroll.custom-2.6.2.min.css" type="text/css" rel="stylesheet" media="all"/>
-<script src="../../JS/mobiscroll.custom-2.6.2.min.js"></script>
-</asp:Content>
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script></asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="head_POST2" Runat="Server">
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="Header2" Runat="Server">
@@ -76,7 +78,11 @@
         }
     %>
 
-    <form action="../../Control/User/Info/Default.aspx" method="post" id="commentform" class="add-comment custom-form" style="margin-top:14px;">
+    <%
+    if (Basic.isNULL(DR_UserInfo))
+    {
+    %>
+    <form action="../../Control/User/Info/Default.aspx" method="post" id="commentform" class="gn-profile-form" >
 
         <input type="hidden" name="retLogin" value='<%= Basic.f_URL_removeParam(Request.RawUrl,"retURL") %>'/>
         <input type="hidden" name="retURL" value='<%= !string.IsNullOrEmpty(Request.Params["retURL"]) ? Request.Params["retURL"] : Request.RawUrl %>'/>
@@ -84,7 +90,7 @@
         <input type="hidden" name="DeviceID" value='<%= Request.Params["DeviceID"] %>'/>
         <input type="hidden" name="MembershipTypeID" value='<%= DR_MembershipType!=null ? DR_MembershipType["ID"].ToString() : "" %>'/>
 
-        <div class="gn-card">
+        <div class="gn-card  gn-profile-form-card">
             <h2 class="gn-sec-title" style="margin-bottom:16px;">
                 <% if (Basic.isNULL(DR_UserInfo)) { %>انضم لينا<% } else { %>بياناتك<% } %>
             </h2>
@@ -183,7 +189,9 @@
         </script>
 
     </form>
-
+    <%
+        }
+    %>
     <%
         if (!Basic.isNULL(DR_UserInfo))
         {
@@ -206,30 +214,15 @@
         $(".dwcc table").css("direction", "rtl");
     }
 
-    $(function () {
-
-        $('.input-group.date input').mobiscroll().date();
-
-        $(".input-group.time input").on("blur", function () {
-            f_adjustDatePopUp();
+    document.addEventListener('DOMContentLoaded', function () {
+        flatpickr("#gnBirth", {
+            locale: "ar",
+            dateFormat: "Y-m-d",
+            allowInput: true,
+            disableMobile: true,
+            maxDate: "today"
         });
-        $(".input-group.time input").on("click", function () {
-            f_adjustDatePopUp();
-        });
-        $(".input-group.time input").on("focus", function () {
-            f_adjustDatePopUp();
-        });
-        $(".input-group.time input").on("keyup", function () {
-            f_adjustDatePopUp();
-        });
-        $(".input-group.time input").on("mousedown", function () {
-            f_adjustDatePopUp();
-        });
-        $(".input-group.time input").on("select", function () {
-            f_adjustDatePopUp();
-        });
-
-    })
+    });
 
 </script>
 

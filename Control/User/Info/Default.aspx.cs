@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+using System.Globalization;
 using System.Data;
 using System.Collections.Generic;
 using System.Web;
@@ -17,7 +19,28 @@ public partial class Control_User_Info_Default : BASE_Ajax
 
         string str_MembershipTypeID = !string.IsNullOrEmpty(Request.Form["MembershipTypeID"]) ? Basic.secureInt(Request.Form["MembershipTypeID"]) : "NULL";
         string str_Name = !string.IsNullOrEmpty(Request.Form["userForm_Name"]) ? "N'" + Basic.secureStr(Request.Form["userForm_Name"]) + "'" : "NULL";
-        string str_Birthdate = !string.IsNullOrEmpty(Request.Form["userForm_Birthdate"]) ? "'"+Basic.secureDate(Request.Form["userForm_Birthdate"])+"'" : "NULL";
+        string str_Birthdate = "NULL";
+        string birthdateInput = Request.Form["userForm_Birthdate"];
+
+        if (!string.IsNullOrWhiteSpace(birthdateInput))
+        {
+            DateTime birthdate;
+
+            if (!DateTime.TryParseExact(
+                birthdateInput.Trim(),
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out birthdate))
+            {
+                Exit_Info_Fail(-1);
+                return;
+            }
+
+            str_Birthdate = "CONVERT(datetime, '" +
+                            birthdate.ToString("yyyyMMdd") +
+                            "', 112)";
+        }
         string str_Gender = !string.IsNullOrEmpty(Request.Form["userForm_Gender"]) ? Basic.secureInt(Request.Form["userForm_Gender"]) : "NULL";
         string str_Address = !string.IsNullOrEmpty(Request.Form["userForm_Address"]) ? "N'" + Basic.secureStr(Request.Form["userForm_Address"]) + "'" : "NULL";
         string str_Mobile = !string.IsNullOrEmpty(Request.Form["userForm_Mobile"]) ? Basic.secureInt(Basic.f_Mobile__ForDBuse(Basic.string_numARtoEN(Request.Form["userForm_Mobile"]))) : "NULL";
@@ -66,42 +89,29 @@ public partial class Control_User_Info_Default : BASE_Ajax
         {
             str_SQL += @"
 
-            SET @ID=dbo.[int_NtoMin](   3
-                                        ,(  SELECT  MAX([ID])
-                                            FROM    [dbo].[Users]   )   )+1
+                SET @ID = dbo.[int_NtoMin](
+                    3,
+                    (SELECT MAX([ID]) FROM [dbo].[Users])
+                ) + 1
 
-            
-            INSERT INTO [dbo].[Users]
-                ([ID]
-                ,[Register_On]
-                ,[Username]
-                ,[isActive])
-            VALUES
-                (@ID
-                ,GETDATE()
-                ," + str_Username + @"
-                ,1)
+                INSERT INTO [dbo].[Users]
+                    ([ID], [Register_On], [Username], [Mobile], [isActive])
+                VALUES
+                    (@ID, GETDATE(), " + str_Username + @", " + str_Mobile + @", 1)
 
+                INSERT INTO [dbo].[Memberships]
+                    ([ID], [User_ID], [Type_ID], [From_On], [To_On], [isActive])
+                VALUES
+                    (
+                        dbo.[int_NtoMin](3, (SELECT MAX([ID]) FROM [dbo].[Memberships])) + 1,
+                        @ID,
+                        " + str_MembershipTypeID + @",
+                        dbo.[Date_NtoMin](NULL),
+                        dbo.[Date_NtoMax](NULL),
+                        1
+                    )
 
-            INSERT INTO [dbo].[Memberships]
-                ([ID]
-                ,[User_ID]
-                ,[Type_ID]
-                ,[From_On]
-                ,[To_On]
-                ,[isActive])
-            VALUES
-                (dbo.[int_NtoMin](  3,
-                                    (   SELECT  MAX([ID])
-                                        FROM    [dbo].[Memberships]     )   )+1
-                ,@ID
-                ," + str_MembershipTypeID + @"
-                ,dbo.[Date_NtoMin](NULL)
-                ,dbo.[Date_NtoMax](NULL)
-                ,1)
-
-
-                        ";
+            ";
         }
 
         str_SQL+= @"
@@ -127,13 +137,24 @@ public partial class Control_User_Info_Default : BASE_Ajax
 
         string str_ID=null;
 
-        try
+       try
         {
             str_ID = ref_Basic.DBAcc.DataSetSel(str_SQL).Tables[0].Rows[0][0].ToString();
         }
-        catch
+        catch (Exception ex)
         {
+            string logPath = Server.MapPath("~/App_Data/UserInfo-debug.log");
+
+            File.AppendAllText(
+                logPath,
+                "\r\n========== " + DateTime.Now + " ==========\r\n" +
+                "Exception:\r\n" + ex.ToString() +
+                "\r\nGenerated SQL:\r\n" + str_SQL +
+                "\r\n==========================================\r\n"
+            );
+
             Exit_Info_Fail(null);
+            return;
         }
 
         str_SQL = "";

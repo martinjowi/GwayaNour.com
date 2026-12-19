@@ -747,6 +747,122 @@ body.gn-app-mode {
 
 
 /* ---------- profile (account) ---------- */
+
+/* Profile registration form */
+.gn-profile-form {
+    margin-top: 14px;
+    direction: rtl;
+    text-align: right;
+}
+
+.gn-profile-form-card {
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(25, 45, 75, 0.05);
+}
+
+.gn-profile-form-card .gn-sec-title {
+    margin: 0 0 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 20px;
+    font-weight: 700;
+    color: #24364b;
+}
+
+.gn-profile-form .gn-field {
+    margin-bottom: 18px;
+}
+
+.gn-profile-form .gn-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #526174;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gn-profile-form .gn-input,
+.gn-profile-form .gn-select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border: 1px solid #e1e7ef;
+    border-radius: 11px;
+    background: #f9fafc;
+    color: #26374a;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.gn-profile-form .gn-input:focus,
+.gn-profile-form .gn-select:focus {
+    border-color: #4385d1;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(67, 133, 209, .12);
+}
+
+.gn-profile-form .gn-input::placeholder {
+    color: #a3adba;
+}
+
+.gn-profile-form .gn-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gn-profile-form .gn-btn-outline {
+    background: #fff;
+    border: 1px solid #e1e7ef;
+    color: #526174;
+}
+
+.gn-profile-form .gn-alert {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.flatpickr-calendar {
+    direction: rtl;
+    font-family: inherit;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+}
+
+.flatpickr-day.selected {
+    background: #21618c;
+    border-color: #21618c;
+}
+
+.flatpickr-day.today {
+    border-color: #21618c;
+}
+
+@media (max-width: 480px) {
+    .gn-profile-form-card {
+        padding: 17px;
+        border-radius: 14px;
+    }
+}
+
 .gn-profile-hero {
     position: relative;
     background: linear-gradient(var(--gn-blue), var(--gn-blue2));
