@@ -3237,7 +3237,7 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
 
 .gn-dp-sec .gn-quiz-card,
 .gn-article .gn-quiz-card {
-    background: linear-gradient(160deg, var(--gn-navy), #16406A);
+    background: linear-gradient(160deg, var(--gn-blue), var(--gn-blue2));
     border: 0;
     border-radius: 28px;
     padding: 18px;
@@ -3252,7 +3252,7 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
         display: flex;
         align-items: center;
         gap: 8px;
-        margin: 0 0 14px;
+        margin: 0 0 6px;
         font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
         font-weight: 800;
         font-size: 21px;
@@ -3291,8 +3291,9 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
             border: 0;
             background: none;
             color: #fff;
+            font-family: Tajawal, sans-serif;
             font-size: 16px;
-            font-weight: 800;
+            font-weight: 700;
             line-height: 1.4;
         }
 
@@ -3380,4 +3381,36 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
     .gn-dp-content .gn-quiz-card i.-_isMust {
         display: inline-flex;
         color: var(--gn-yellow);
+    }
+
+/* ---- Content-Video: white exam card, matching content-video-reference.html ---- */
+
+.gn-wrap.gn-dpv .gn-quiz-card {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    color: var(--gn-navy);
+}
+
+    .gn-wrap.gn-dpv .gn-quiz-card-title {
+        color: var(--gn-blue);
+        margin-bottom: 12px;
+    }
+
+    .gn-wrap.gn-dpv .gn-article .gn-quiz-card table.-item td {
+        color: var(--gn-navy);
+        font-weight: 800;
+    }
+
+        .gn-wrap.gn-dpv .gn-article .gn-quiz-card table.-item td:first-child {
+            background: var(--gn-blue);
+            color: #fff;
+        }
+
+    .gn-wrap.gn-dpv .gn-article .gn-quiz-card .X-MainTXT {
+        background: var(--gn-soft);
+        color: var(--gn-navy);
+    }
+
+    .gn-wrap.gn-dpv .gn-article .gn-quiz-card i.-_isMust {
+        color: var(--gn-red);
     }
