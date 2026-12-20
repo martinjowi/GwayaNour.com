@@ -3441,3 +3441,208 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
         font-weight: 800 !important;
         letter-spacing: 0 !important;
     }
+
+/* ============================================================
+   Server-rendered article sections from __Content.Structure_outerHTML
+   (types 1, 2, 3, 11, 21, 31, 300000). They carry data-gn-done, so
+   the page fallback scripts leave them alone; style them here.
+   ============================================================ */
+
+/* Server sections are already cards: do not wrap them in the old single sheet. */
+.gn-dp-content:has(> .gn-dp-sec) {
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+/* Hide the legacy title only when a new in-card heading immediately follows. */
+.gn-article .container.-Title:has(+ .gn-dp-sec),
+.gn-dp-content > .container.-Title:has(+ .gn-dp-sec),
+.gn-dpv .container.-Title:has(+ .gn-dp-sec) {
+    display: none !important;
+}
+
+.gn-dp-sec > .-Structure-Description {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--gn-muted);
+}
+
+.gn-dp-sec.is-witness > .-Structure-Description,
+.gn-dp-sec.is-witness .gn-dp-text > p:first-child {
+    display: inline-block;
+    margin: 0 0 10px;
+    padding: 4px 14px;
+    border-radius: 14px;
+    background: #FFF3BF;
+    color: var(--gn-navy);
+    font-family: Tajawal, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.gn-dp-sec.is-witness .gn-dp-text > p:not(:first-child) { margin-top: 0; }
+
+.gn-dp-text {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.gn-dp-text > :first-child { margin-top: 0; }
+.gn-dp-text > :last-child { margin-bottom: 0; }
+
+/* Single photo / video still */
+.gn-dp-media {
+    position: relative;
+    margin-top: 8px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #F7E3A1, #5BB3E6);
+}
+
+.gn-dp-media img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 260px;
+    margin: 0;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.gn-dp-media-link,
+.gn-dp-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--gn-yellow);
+    color: var(--gn-navy);
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(14, 42, 71, .3);
+}
+
+.gn-dp-media-link { width: 56px; height: 56px; }
+.gn-dp-media-link svg { width: 26px; height: 26px; }
+.gn-dp-play svg { width: 38px; height: 38px; }
+
+.gn-dp-caption {
+    margin: 8px 0 0 !important;
+    font-size: 13px !important;
+    font-weight: 700;
+    line-height: 1.6 !important;
+    color: var(--gn-muted);
+}
+
+.gn-dp-media.-embed iframe { min-height: 240px; }
+
+/* Carousel (structure 11) */
+.gn-dp-items-11 {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.gn-dp-carousel-slide {
+    position: relative;
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.gn-dp-carousel-slide img {
+    width: 100%;
+    height: 180px;
+    margin: 0;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.gn-dp-carousel-link { position: absolute; inset: 0; }
+
+.gn-dp-carousel-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 18px 12px 10px;
+    background: linear-gradient(transparent, rgba(14, 42, 71, .78));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: right;
+}
+
+/* Photo / detail grids (structures 21 and 31) */
+.gn-dp-items-21,
+.gn-dp-items-31 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gn-dp-items-21 .gn-dp-grid,
+.gn-dp-items-31 .gn-dp-grid {
+    position: relative;
+    border: 2px solid var(--gn-line);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.gn-dp-grid img {
+    width: 100%;
+    height: 120px;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.gn-dp-grid-body { padding: 12px; }
+
+.gn-dp-grid-title {
+    display: block;
+    margin: 0 0 4px;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--gn-blue);
+}
+
+.gn-dp-grid-desc {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--gn-muted);
+}
+
+.gn-dp-grid-link { position: absolute; inset: 0; }
+
+.gn-dp-date,
+.gn-dp-linktxt {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gn-muted);
+}
+
+.gn-dp-date { direction: ltr; }
+
+@media (max-width: 360px) {
+    .gn-dp-items-21,
+    .gn-dp-items-31 { grid-template-columns: 1fr; }
+}

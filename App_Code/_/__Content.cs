@@ -59,20 +59,23 @@ public class __Content : BASE_Page
         ival_Content = ref_Publisher_Article.ival_Content;
         #endregion
         
-        int int_indexS = -1, int_indexE = 0;
-        string var_ArticleStructureID;
-        while (true)
+        foreach (string var_Marker in new string[] { "<!--QuizStructureID-", "<!--GNStructureID-" })
         {
-            int_indexS = ival_Content.IndexOf("<!--QuizStructureID-", int_indexE);
-            if (int_indexS >= 0)
+            int int_indexS = -1, int_indexE = 0;
+            string var_ArticleStructureID;
+            while (true)
             {
-                int_indexS += 20;
+                int_indexS = ival_Content.IndexOf(var_Marker, int_indexE);
+                if (int_indexS < 0)
+                    break;
+                int_indexS += var_Marker.Length;
                 int_indexE = ival_Content.IndexOf("-->", int_indexS);
+                if (int_indexE < 0)
+                    break;
                 var_ArticleStructureID = ival_Content.Substring(int_indexS, int_indexE - int_indexS);
-                ival_Content = ival_Content.Replace("<!--QuizStructureID-" + var_ArticleStructureID + "-->", ArticleStructure_HTML(var_ArticleStructureID));
+                ival_Content = ival_Content.Replace(var_Marker + var_ArticleStructureID + "-->", ArticleStructure_HTML(var_ArticleStructureID));
+                int_indexE = int_indexS;
             }
-            else
-                break;
         }
     }
 
@@ -375,6 +378,7 @@ public class __Content : BASE_Page
                     arr_ItemHTML = QuizItems_HTML(DR);
                     break;
                 default:
+                    arr_ItemHTML = ArticleStructureItems_HTML(DR["Article_ID"], DR["ID"], DR["Type_ID"], null);
                     break;
             }
             str_retVal = str_retVal.Replace("[!--Style--]", str_Style)
@@ -393,6 +397,32 @@ public class __Content : BASE_Page
         #region Form Outer
         switch (Convert.ToInt32(_StructureType))
         {
+            case 1:     //Free area
+            case 2:     //Photo
+            case 3:     //Video
+            case 11:    //Multi-carousel
+            case 21:    //Multi-list-Photos
+            case 31:    //Multi-list-Details
+            case 300000://Youtube embed
+            {
+                bool var_IsWitness = false;
+                if (!Basic.isNULL(_ArticleStructure_DR["Title"]))
+                {
+                    string var_Title = _ArticleStructure_DR["Title"].ToString();
+                    var_IsWitness = var_Title.Contains("الشاهد")
+                                 || var_Title.Contains("الكتابي")
+                                 || var_Title.Contains("الكتابى");
+                }
+
+                str_retVal += @"
+                                        <section class='gn-dp-sec" + (var_IsWitness ? " is-witness" : "") + @"' style='[!--Style--]' data-gn-done='1' data-gn-structure='" + Convert.ToInt32(_StructureType) + @"'>
+                                            [--Title--]
+                                            [--Description--]
+                                            <div class='gn-dp-items gn-dp-items-" + Convert.ToInt32(_StructureType) + @"'><!--+Items--></div>
+                                        </section>
+                                     ";
+                break;
+            }
             case 255:   //Quiz
                 bool var_HideQuiz = true;
                 #region xxxxx
@@ -513,17 +543,17 @@ public class __Content : BASE_Page
         #endregion
 
         #region Vals
+        // Keep [--Title--]/[--Description--] intact here: ArticleStructure_HTML()
+        // wraps them as section headings after Structure_outerHTML() returns.
         if (!Basic.isNULL(_ArticleStructure_DR["Title"]))
         {
             str_retVal = str_retVal.Replace("<!--SectionHeader*", "")
-                                    .Replace("*SectionHeader-->", "")
-                                    .Replace("[--Title--]", _ArticleStructure_DR["Title"].ToString());
+                                    .Replace("*SectionHeader-->", "");
         }
         if (!Basic.isNULL(_ArticleStructure_DR["Description"]))
         {
             str_retVal = str_retVal .Replace("<!--SectionHeader*", "")
-                                    .Replace("*SectionHeader-->", "")
-                                    .Replace("[--Description--]", _ArticleStructure_DR["Description"].ToString());
+                                    .Replace("*SectionHeader-->", "");
         }
         #endregion
 
@@ -581,9 +611,11 @@ public class __Content : BASE_Page
                 #region xxxxxxxx
                 str_retVal += @"
 
-                            <!--Content*
-                        [--Content--]
-                            *Content-->
+                            <div class='gn-dp-text'>
+                                <!--Content*
+                                [--Content--]
+                                *Content-->
+                            </div>
 
                         ";
                 #endregion
@@ -592,15 +624,19 @@ public class __Content : BASE_Page
                 #region xxxxxxxx
                 str_retVal += @"
 
-                            <!--Image*
-                        <div class='gallery-item -float  gallery-item-one -full'>
-                            <div class='grid-item-holder hov_zoom'>
-                                <img  src='[--Image__--]' alt=''>
-                                <a href='[--Image__--]' class='box-media-zoom popup-image'><i class='fal fa-search'></i></a>
+                            <div class='gn-dp-media'>
+                                <!--Image*
+                                <img src='[--Image__--]' alt='' loading='lazy'>
+                                *Image-->
+                                <!--Link*
+                                <a href='[--Image__--]' class='gn-dp-media-link'>
+                                    <svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'></circle><path d='M20 20l-4-4'></path></svg>
+                                </a>
+                                *Link-->
+                                <!--Title*
+                                <p class='gn-dp-caption'>[--Title--]</p>
+                                *Title-->
                             </div>
-                            <div class='pr-bg'></div>
-                        </div>
-                            *Image-->
     
                                 ";
                 #endregion
@@ -609,16 +645,18 @@ public class __Content : BASE_Page
                 #region xxxxxxxx
                 str_retVal += @"
 
-                        <div class='gallery-item -float  gallery-item-one -full -video'>
-                            <div class='grid-item-holder hov_zoom'>
-                                    <!--Image*
-                                <img src='[--Image__--]' alt=''>
-                                    *Image-->
-                                    <!--Link*
-                                <a href='[--Link_URL_raw--]' class='box-media-zoom   popup-image'><i class='fal fa-play'></i></a>
-                                    *Link-->
-                            </div>
-                            <div class='pr-bg'></div>
+                        <div class='gn-dp-media -video'>
+                            <!--Image*
+                            <img src='[--Image__--]' alt='' loading='lazy'>
+                            *Image-->
+                            <!--Link*
+                            <a href='[--Link_URL_raw--]' class='gn-dp-play'>
+                                <svg aria-hidden='true' viewBox='0 0 24 24' fill='currentColor'><path d='M8 5v14l11-7z'></path></svg>
+                            </a>
+                            *Link-->
+                            <!--Title*
+                            <p class='gn-dp-caption'>[--Title--]</p>
+                            *Title-->
                         </div>
 
                                 ";
@@ -628,23 +666,9 @@ public class __Content : BASE_Page
                 #region xxxxxxxx
                 str_retVal += @"
 
-                        <div class='videoWrapper'>
-                            <iframe width='560' height='349' src='[--Link_URL_raw--]' frameborder='0' allowfullscreen></iframe>
+                        <div class='gn-dp-media -embed'>
+                            <iframe src='[--Link_URL_raw--]' frameborder='0' allowfullscreen loading='lazy'></iframe>
                         </div>
-
-
-
-                            <!--Link*
-                        <div class='gallery-item -float gallery-item-one -full'>
-                            <div class='grid-item-holder hov_zoom'>
-                                    <!--Image*
-                                <img  src='[--Image__--]' alt=''>
-                                    *Image-->
-                                <a href='[--Link_URL_raw--]' class='box-media-zoom popup-image'><i class='fal fa-play'></i></a>
-                            </div>
-                            <div class='pr-bg'></div>
-                        </div>
-                            *Link-->
 
                                 ";
                 #endregion
@@ -653,11 +677,16 @@ public class __Content : BASE_Page
                 #region xxxxxxxx
                 str_retVal += @"
 
-                        <div class='swiper-slide hov_zoom'>
-                                <!--Image*
-                            <img width='800' height='560' src='[--Image__--]' class='attachment-shop_single size-shop_single wp-post-image' alt='' loading='lazy' srcset='[--Image__--] 800w, [--Image__--] 300w, [--Image__--] 768w' sizes='(max-width: 800px) 100vw, 800px' />
-                                *Image-->
-                            <a class='box-media-zoom image-popup' [--Link_URL--] [--Link_Target--]><i class='fal fa-search'></i></a>
+                        <div class='gn-dp-carousel-slide'>
+                            <!--Image*
+                            <img src='[--Image__--]' alt='' loading='lazy'>
+                            *Image-->
+                            <!--Link*
+                            <a class='gn-dp-carousel-link' [--Link_URL--] [--Link_Target--]></a>
+                            *Link-->
+                            <!--Title*
+                            <span class='gn-dp-carousel-caption'>[--Title--]</span>
+                            *Title-->
                         </div> 
     
                                 ";
@@ -667,31 +696,21 @@ public class __Content : BASE_Page
                 #region xxxxxxxx
                 str_retVal += @"
 
-                        <div class='gallery-item  Xgallery-item-one -float'>
-                            <div class='grid-item-holder hov_zoom'>
-                                    <!--Image*
-                                <img src='[--Image__--]' alt=''>
-                                    *Image-->
-                                <div class='grid-det'>
-                                        <!--Image*
-                                    <a href='[--Image__--]' class='grid-media-zoom image-popup'><i class='far fa-search'></i></a>
-                                        *Image-->
-                                        <!--Description*
-									<div class='grid-det_category'>
-                                        <a [--Link_URL--] [--Link_Target--]>[--Description--]</a>
-                                    </div>
-                                        *Description-->
-                                        <!--Title*
-                                    <div class='grid-det-item'>
-                                        <a class='grid-det_link'>
-                                        <a [--Link_URL--] [--Link_Target--]>
-                                            [--Title--]<i class='fal fa-long-arrow-right'></i>
-                                        </a>
-                                        </a>
-                                    </div>
-                                        *Title-->
-                                </div>
+                        <div class='gn-dp-grid -photos'>
+                            <!--Image*
+                            <img src='[--Image__--]' alt='' loading='lazy'>
+                            *Image-->
+                            <div class='gn-dp-grid-body'>
+                                <!--Title*
+                                <span class='gn-dp-grid-title'>[--Title--]</span>
+                                *Title-->
+                                <!--Description*
+                                <span class='gn-dp-grid-desc'>[--Description--]</span>
+                                *Description-->
                             </div>
+                            <!--Link*
+                            <a class='gn-dp-grid-link' [--Link_URL--] [--Link_Target--]></a>
+                            *Link-->
                         </div>
     
                                 ";
@@ -701,46 +720,27 @@ public class __Content : BASE_Page
                 #region xxxxxxxx
                 str_retVal += @"
 
-                        <div class='gallery-item -float product type-product post-319 status-publish last instock product_cat-desserts product_cat-starter product_tag-main-dishes product_tag-starter has-post-thumbnail shipping-taxable purchasable product-type-simple'>
-                        <div class='grid-item-holder hov_zoom'>
-                                <!--Image*
-                            <div class='grid-post-media fl-wrap'>
-	                            <a href='[--Image__--]' class='box-media-zoom   image-popup'><i class='fal fa-search'></i></a>
-		                        <a [--Link_URL--] [--Link_Target--] >
-	                            <img width='800' height='560' src='[--Image__--]' class='attachment-woocommerce_thumbnail size-woocommerce_thumbnail' alt='' loading='lazy' srcset='[--Image__--] 800w, [--Image__--] 300w, [--Image__--] 768w' sizes='(max-width: 800px) 100vw, 800px' />	</a>
-	                        </div>
-                                *Image-->
-	                        <div class='post-det fl-wrap'>
-                                    <!--Title*
-	                            <h3><a [--Link_URL--] [--Link_Target--]>[--Title--]</a></h3>
-                                    *Title-->
-                                    <!--Description*
-		                        <p>[--Description--]</p>
-                                    *Description-->
-		                        <div class='grid-item_price'>	
-	                                <span class='price'>
-                                    <span class='woocommerce-Price-amount amount'>
-                                    <bdi>
-                                    <span class='woocommerce-Price-currencySymbol'>
-                                            <!--From_OnAt*
-                                        <table border=0 cellpadding=0 cellspacing=0>
-                                        <tr>
-                                        <td><i class='fa fa-calendar'></i></td>
-                                        <td>&nbsp;</td>
-                                        <td>[--From_On--]</td>
-                                        </tr>
-                                        </table>
-                                            *From_OnAt-->
-                                    </span>
-                                    </bdi>
-                                    </span>
-                                    </span>	
-                                        <!--//Link*
-	                                <a [--Link_URL--] [--Link_Target--]  data-quantity='1' class='button product_type_simple add_to_cart_button ajax_add_to_cart add_cart' data-product_id='319' data-product_sku='' aria-label='[--Link_Txt--]' rel='nofollow'>[--Link_Txt--]</a>
-                                        *//Link-->
-	                            </div>	
+                        <div class='gn-dp-grid -details'>
+                            <!--Image*
+                            <img src='[--Image__--]' alt='' loading='lazy'>
+                            *Image-->
+                            <div class='gn-dp-grid-body'>
+                                <!--Title*
+                                <h3 class='gn-dp-grid-title'>[--Title--]</h3>
+                                *Title-->
+                                <!--Description*
+                                <p class='gn-dp-grid-desc'>[--Description--]</p>
+                                *Description-->
+                                <!--From_OnAt*
+                                <span class='gn-dp-date'>[--From_On--]</span>
+                                *From_OnAt-->
+                                <!--LinkTxt*
+                                <span class='gn-dp-linktxt'>[--Link_Txt--]</span>
+                                *LinkTxt-->
                             </div>
-                        </div>
+                            <!--Link*
+                            <a class='gn-dp-grid-link' [--Link_URL--] [--Link_Target--]></a>
+                            *Link-->
                         </div>
     
                                 ";

@@ -1006,117 +1006,38 @@ public class Publisher_Article
             case 1:    //Free area
                 #region xxxxx
                 str_retVal += @"
-
-                    <div class='container'>
-                    <div class='row'>
-                    <div class='wpb_column vc_column_container vc_col-sm-12'>
-                    <div class='vc_column-inner'>
-                    <div class='wpb_wrapper'>
-                    <div class='clearfix'></div>
-	                <div class='wpb_text_column wpb_content_element ' >
-		            <div class='wpb_wrapper'>
-			                    
-                        <!--+Items-->
-
-		            </div>
-	                </div>
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-
-                                ";
+                                    <!--GNStructureID-" + _ArticleStructure_DR["ArticleStructure_ID"].ToString() + @"-->
+                               ";
                 #endregion
                 break;
             case 2:    //Photo
             case 3:    //Video
+            case 300000://Youtube embed
                 #region xxxxx
                 str_retVal += @"
-
-                    <div class='container'>
-                    <div class='row'>
-                    <div class='wpb_column vc_column_container vc_col-sm-12'>
-                    <div class='vc_column-inner'>
-                    <div class='wpb_wrapper'>
-                    <div class='gallery-items  min-pad lightgallery   fl-wrap '>
-
-                        <!--+Items-->
-
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-
-                            ";
+                                    <!--GNStructureID-" + _ArticleStructure_DR["ArticleStructure_ID"].ToString() + @"-->
+                               ";
                 #endregion
                 break;
             case 11:    //Multi-carousel
                 #region xxxxx
                 str_retVal += @"
-
-                    <div class='container'>
-                    <div class='blog-media fl-wrap fl-wrap with-images images'>
-                    <div class='single-slider-wrap'>
-                    <div class='single-slider fl-wrap'>
-                    <div class='swiper-container'>
-                    <div class='swiper-wrapper lightgallery'>
-
-                        <!--+Items-->
-
-                    </div>
-                    <div class='ss-slider-pagination_wrap'>
-                        <div class='ss-slider-pagination'></div>
-                    </div>
-                    <div class='ss-slider-cont ss-slider-cont-prev'><i class='fal fa-angle-left'></i></div>
-                    <div class='ss-slider-cont ss-slider-cont-next'><i class='fal fa-angle-right'></i></div>
-                    </div>
-                    </div>
-                    </div>
-                    </div>   
-                    </div>
-
-                            ";
+                                    <!--GNStructureID-" + _ArticleStructure_DR["ArticleStructure_ID"].ToString() + @"-->
+                               ";
                 #endregion
                 break;
             case 21:    //Multi-list-Photos
                 #region xxxxx
                 str_retVal += @"
-
-                    <div class='container'>
-                    <div class='row'>
-                    <div class='wpb_column vc_column_container vc_col-sm-12'>
-                    <div class='vc_column-inner'>
-                    <div class='wpb_wrapper'>
-                    <div class='gallery-items big-pad  two-column white-anim fl-wrap'>
-								
-                        <!--+Items-->									
-                                      									                                 
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-                    </div>
-
-                            ";
+                                    <!--GNStructureID-" + _ArticleStructure_DR["ArticleStructure_ID"].ToString() + @"-->
+                               ";
                 #endregion
                 break;
             case 31:    //Multi-list-Details
                 #region xxxxx
                 str_retVal += @"
-
-                    <div class='container'>
-					<div class='gallery-items big-pad fl-wrap products columns-2'>
-                                
-                        <!--+Items-->
-                                
-                    </div>	                                                                                                 
-                    </div>
-
-                            ";
+                                    <!--GNStructureID-" + _ArticleStructure_DR["ArticleStructure_ID"].ToString() + @"-->
+                               ";
                 #endregion
                 break;
             case 255:   //Quiz
@@ -1137,17 +1058,22 @@ public class Publisher_Article
         #endregion
         
         #region Vals
-        if (!Basic.isNULL(_ArticleStructure_DR["Title"]))
+        // Uncomment the legacy header only when it has content; otherwise leave the
+        // whole block commented so the marker after it is never swallowed by a
+        // half-open HTML comment.
+        if (!Basic.isNULL(_ArticleStructure_DR["Title"])
+            || !Basic.isNULL(_ArticleStructure_DR["Description"]))
         {
             str_retVal = str_retVal.Replace("<!--SectionHeader*", "")
-                                    .Replace("*SectionHeader-->", "")
-                                    .Replace("[--Title--]", _ArticleStructure_DR["Title"].ToString());
-        }
-        if (!Basic.isNULL(_ArticleStructure_DR["Description"]))
-        {
-            str_retVal = str_retVal .Replace("<!--SectionHeader*", "")
-                                    .Replace("*SectionHeader-->", "")
-                                    .Replace("[--Description--]", _ArticleStructure_DR["Description"].ToString());
+                                    .Replace("*SectionHeader-->", "");
+            if (!Basic.isNULL(_ArticleStructure_DR["Title"]))
+            {
+                str_retVal = str_retVal.Replace("[--Title--]", _ArticleStructure_DR["Title"].ToString());
+            }
+            if (!Basic.isNULL(_ArticleStructure_DR["Description"]))
+            {
+                str_retVal = str_retVal.Replace("[--Description--]", _ArticleStructure_DR["Description"].ToString());
+            }
         }
         #endregion
 
