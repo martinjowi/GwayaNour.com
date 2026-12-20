@@ -3248,6 +3248,13 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
 
 .gn-dp-sec:has(> .gn-quiz-card[style*="display:none"]) { display: none; }
 
+/* Hide the legacy section title emitted by Publisher_Article for quiz structures;
+   the reference-style title is rendered inside .gn-quiz-card instead. */
+.gn-article .container.-Title:has(+ .gn-quiz-card),
+.gn-dp-content > .container.-Title:has(+ .gn-quiz-card) {
+    display: none !important;
+}
+
     .gn-quiz-card-title {
         display: flex;
         align-items: center;
