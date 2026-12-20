@@ -3414,3 +3414,23 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
     .gn-wrap.gn-dpv .gn-article .gn-quiz-card i.-_isMust {
         color: var(--gn-red);
     }
+
+/* ---- Override legacy XTRA-Pre.css quiz alignment + button font ---- */
+
+.gn-article .gn-quiz-card .-_Info,
+.gn-article .gn-quiz-card .-_Info .-item {
+    text-align: right !important;
+}
+
+    .gn-article .gn-quiz-card table.-item td,
+    .gn-article .gn-quiz-card .X-MainTXT {
+        text-align: right;
+    }
+
+    .gn-article .gn-quiz-card a.btn,
+    .gn-article .gn-quiz-card a.btn span {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif !important;
+        font-size: 18px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0 !important;
+    }
