@@ -2564,3 +2564,820 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
     .gn-profile-hero { border-radius: 0 0 36px 36px; }
 }
 
+
+/* ============================================================
+   Day details page  (Content-Full/Default.aspx)
+   Append at the end of GN-App.css
+   ============================================================ */
+
+.gn-wrap.gn-dp { padding: 0 0 8px; }
+
+/* ---- hero: navy, rounded top, back button, star, title ---- */
+.gn-dp-hero {
+    position: relative;
+    margin: 14px 14px 0;
+    min-height: 176px;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 36px 36px 0 0;
+    background: linear-gradient(var(--gn-navy), #16406A);
+    color: #fff;
+    overflow: hidden;
+}
+
+    .gn-dp-hero > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .30;
+    }
+
+    .gn-dp-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(14, 42, 71, .05), rgba(14, 42, 71, .82));
+        pointer-events: none;
+    }
+
+    .gn-dp-hero .gn-dp-back {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        z-index: 3;
+        background: rgba(255, 255, 255, .18);
+    }
+
+        .gn-dp-hero .gn-dp-back:hover { background: rgba(255, 255, 255, .3); }
+
+.gn-dp-star {
+    position: absolute;
+    top: 24px;
+    left: 26px;
+    width: 54px;
+    height: 54px;
+    color: var(--gn-yellow);
+    z-index: 2;
+}
+
+.gn-dp-hero .gn-dp-cap {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 84px 26px 24px;
+}
+
+    .gn-dp-hero .gn-dp-cap .k {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--gn-yellow);
+        margin-bottom: 2px;
+    }
+
+    .gn-dp-hero .gn-dp-cap h1 {
+        margin: 0;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: clamp(28px, 9vw, 40px);
+        line-height: 1.15;
+        color: #fff;
+    }
+
+/* ---- body sheet that overlaps the hero ---- */
+.gn-dp-body {
+    position: relative;
+    z-index: 4;
+    margin: -18px 14px 0;
+    padding: 22px 6px 0;
+    border-radius: 32px 32px 0 0;
+    background: var(--gn-bg);
+}
+
+/* content is one card until the script has grouped it into sections */
+.gn-dp-content:not(.is-grouped) {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 28px;
+    padding: 18px;
+}
+
+.gn-dp-sec {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 28px;
+    padding: 18px;
+    overflow: hidden;
+}
+
+    .gn-dp-sec + .gn-dp-sec { margin-top: 14px; }
+
+    .gn-dp-sec > h1,
+    .gn-dp-sec > h2,
+    .gn-dp-sec > h3,
+    .gn-dp-sec > h4 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 12px;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 21px;
+        line-height: 1.3;
+        color: var(--gn-blue);
+    }
+
+        .gn-dp-sec > h1::before,
+        .gn-dp-sec > h2::before,
+        .gn-dp-sec > h3::before,
+        .gn-dp-sec > h4::before {
+            content: "";
+            flex: none;
+            width: 6px;
+            height: 22px;
+            border-radius: 3px;
+            background: var(--gn-yellow);
+        }
+
+    .gn-dp-sec p { margin: 0 0 12px; font-size: 18px; line-height: 1.9; }
+    .gn-dp-sec p:last-child { margin-bottom: 0; }
+
+    .gn-dp-sec img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 8px auto;
+        border-radius: 20px;
+    }
+
+    .gn-dp-sec iframe,
+    .gn-dp-sec video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+        border: 0;
+        border-radius: 20px;
+        background: var(--gn-navy);
+    }
+
+    /* biblical witness: reference chip + red verse numbers */
+    .gn-dp-sec.is-witness b,
+    .gn-dp-sec.is-witness strong {
+        color: var(--gn-red);
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    }
+
+    .gn-dp-sec .gn-witness-tag { display: inline-block; margin-bottom: 10px; }
+
+    /* quiz call-to-action */
+    .gn-dp-sec.gn-quiz-cta {
+        border-color: transparent;
+        color: #fff;
+        padding: 18px;
+    }
+
+        .gn-dp-sec.gn-quiz-cta > h1,
+        .gn-dp-sec.gn-quiz-cta > h2,
+        .gn-dp-sec.gn-quiz-cta > h3,
+        .gn-dp-sec.gn-quiz-cta > h4 { color: var(--gn-yellow); }
+
+        .gn-dp-sec.gn-quiz-cta p,
+        .gn-dp-sec.gn-quiz-cta li,
+        .gn-dp-sec.gn-quiz-cta span,
+        .gn-dp-sec.gn-quiz-cta div { color: #fff; font-weight: 700; font-size: 16px; line-height: 1.7; }
+
+        .gn-dp-sec.gn-quiz-cta .gn-btn {
+            margin-top: 14px;
+            color: var(--gn-navy);
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+/* ---- previous / next ---- */
+.gn-article-nav.gn-dp-nav { margin-top: 16px; padding-bottom: 8px; }
+
+    .gn-article-nav.gn-dp-nav ul { gap: 10px; }
+
+    .gn-article-nav.gn-dp-nav li {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+        .gn-article-nav.gn-dp-nav li a.gn-btn {
+            justify-content: center;
+            min-height: 54px;
+            padding: 0 22px;
+            border-radius: 27px;
+            font-size: 18px;
+            color: var(--gn-navy);
+            background: var(--gn-yellow);
+        }
+
+        .gn-article-nav.gn-dp-nav li a.gn-btn.gn-btn-outline {
+            background: #fff;
+            border: 2px solid var(--gn-blue);
+            color: var(--gn-blue);
+        }
+
+
+/* ---- exam block (markup from __Content: .-Quiz > .-_Info > table.-item / a.btn) ---- */
+.gn-dp-content .-Quiz,
+.gn-dp-content .-Quiz .-_Info {
+    float: none;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+    .gn-dp-content .-Quiz .-_Info + .-_Info { margin-top: 16px; }
+
+    .gn-dp-content .-Quiz .-item { margin: 0; float: none; }
+
+    .gn-dp-content .-Quiz .gn-dp-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .gn-dp-content .-Quiz .gn-dp-actions a.gn-btn {
+            flex: 1;
+            margin-top: 0;
+            min-height: 54px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .gn-dp-content .-Quiz .gn-dp-actions a.gn-btn.-_Done {
+            background: var(--gn-green);
+            color: #1E7A46;
+        }
+
+        .gn-dp-content .-Quiz .gn-dp-actions a.gn-btn svg { width: 20px; height: 20px; display: block; }
+
+    .gn-dp-content .-Quiz i.-_isMust {
+        display: inline-flex;
+        flex: none;
+        color: var(--gn-red);
+    }
+
+        .gn-dp-content .-Quiz i.-_isMust svg { width: 12px; height: 12px; }
+
+.gn-dp-sec .gn-dp-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+    .gn-dp-sec .gn-dp-row:first-child { margin-top: 0; }
+
+    .gn-dp-sec .gn-dp-row .ico {
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--gn-blue);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .gn-dp-sec .gn-dp-row .ico svg { width: 22px; height: 22px; display: block; }
+
+    .gn-dp-sec .gn-dp-row .lbl {
+        flex: 1;
+        font-weight: 800;
+        font-size: 16px;
+        color: var(--gn-navy);
+    }
+
+    .gn-dp-sec .gn-dp-row .val {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        line-height: 1.5;
+        background: var(--gn-soft);
+        border-radius: 14px;
+        padding: 2px 16px;
+        direction: ltr;
+        color: var(--gn-navy);
+    }
+
+.gn-dp-sec .gn-dp-info + .gn-dp-actions,
+.gn-dp-sec .gn-dp-info + .-_Info { margin-top: 18px; }
+
+/* on the blue quiz card (day page) */
+.gn-dp-sec.gn-quiz-cta .gn-dp-row .ico { background: var(--gn-yellow); color: var(--gn-navy); }
+.gn-dp-sec.gn-quiz-cta .gn-dp-row .lbl { color: #fff; }
+
+
+/* ============================================================
+   HOTFIX: exam block (.-Quiz from __Content)
+   Works with the original markup, with or without the page script.
+   Append at the very end of GN-App.css.
+   ============================================================ */
+
+.gn-article .-Quiz,
+.gn-article .-Quiz .-_Info {
+    float: none;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+    .gn-article .-Quiz .-_Info + .-_Info { margin-top: 16px; }
+
+/* one row per table: icon circle | label | value */
+.gn-article .-Quiz table.-item {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+    border: 0;
+    border-collapse: collapse;
+}
+
+    .gn-article .-Quiz table.-item tbody { display: block; }
+
+    .gn-article .-Quiz table.-item tr {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .gn-article .-Quiz table.-item td {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.4;
+        color: var(--gn-navy);
+    }
+
+        .gn-article .-Quiz table.-item td:first-child {
+            width: 42px;
+            height: 42px;
+            flex: none;
+            border-radius: 50%;
+            background: var(--gn-blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .gn-article .-Quiz table.-item td:first-child i {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .gn-article .-Quiz table.-item td:first-child svg {
+                width: 22px;
+                height: 22px;
+                max-width: 22px;
+                max-height: 22px;
+                display: block;
+            }
+
+        .gn-article .-Quiz table.-item td:nth-child(2) { flex: 1; }
+        .gn-article .-Quiz table.-item td:nth-child(3) { flex: none; }
+
+.gn-article .-Quiz .X-MainTXT {
+    display: inline-block;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1.5;
+    background: var(--gn-soft);
+    border-radius: 14px;
+    padding: 2px 16px;
+    direction: ltr;
+    color: var(--gn-navy);
+}
+
+/* start button / login button / done state */
+.gn-article .-Quiz a.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    float: none;
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 27px;
+    background: var(--gn-yellow);
+    color: var(--gn-navy);
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.2;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+    .gn-article .-Quiz a.btn span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .gn-article .-Quiz a.btn svg {
+        width: 20px;
+        height: 20px;
+        max-width: 20px;
+        max-height: 20px;
+        flex: none;
+    }
+
+    .gn-article .-Quiz a.btn.-_Done {
+        background: var(--gn-green);
+        color: #1E7A46;
+    }
+
+.gn-article .-Quiz i.-_isMust { display: inline-flex; color: var(--gn-red); }
+.gn-article .-Quiz i.-_isMust svg { width: 12px; height: 12px; }
+
+@media (min-width: 900px) {
+    .gn-dp-hero,
+    .gn-dp-body { max-width: 760px; margin-left: auto; margin-right: auto; }
+}
+
+/* ============================================================
+   Episode / video page  (Content-Video/Default.aspx)
+   Append at the end of GN-App.css, AFTER the day-details block
+   (it reuses .gn-dp-sec, .gn-dp-content and .gn-dp-nav from there)
+   ============================================================ */
+
+.gn-wrap.gn-dpv { padding: 14px 20px 8px; }
+
+/* ---- player: rounded, shadow, yellow play button ---- */
+.gn-dpv .gn-video-wrap { margin-top: 0; }
+
+    .gn-dpv .gn-video-wrap .hero_promo-wrap { gap: 14px; }
+
+    .gn-dpv .gn-video-wrap .hero_promo-button {
+        height: 210px;
+        border-radius: 28px;
+        box-shadow: 0 10px 24px rgba(14, 42, 71, .30);
+    }
+
+        .gn-dpv .gn-video-wrap .hero_promo-button .overlay { background: rgba(14, 42, 71, .20); }
+
+        .gn-dpv .gn-video-wrap .hero_promo-button a {
+            font-size: 0;
+            line-height: 0;
+        }
+
+            .gn-dpv .gn-video-wrap .hero_promo-button a > * { display: none !important; }
+
+            .gn-dpv .gn-video-wrap .hero_promo-button a::after {
+                content: "";
+                width: 76px;
+                height: 76px;
+                border-radius: 50%;
+                background: var(--gn-yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230E2A47'/%3E%3C/svg%3E") center / 38px no-repeat;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, .30);
+                transition: transform .15s ease;
+            }
+
+            .gn-dpv .gn-video-wrap .hero_promo-button a:hover::after { transform: scale(1.06); }
+
+    /* video title sits under the player */
+    .gn-dpv .gn-video-wrap .hero_promo-title { order: 2; }
+
+        .gn-dpv .gn-video-wrap .hero_promo-title h4 {
+            font-size: 22px;
+            color: var(--gn-blue);
+        }
+
+.gn-dpv-still {
+    height: 210px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(14, 42, 71, .30);
+    background: linear-gradient(160deg, var(--gn-blue2), var(--gn-navy));
+}
+
+    .gn-dpv-still img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.gn-dpv-desc {
+    margin: 12px 2px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gn-muted);
+}
+
+.gn-dpv .gn-dp-content,
+.gn-dpv .gn-dp-nav { margin-top: 16px; }
+
+/* ---- exam card: icon rows + yellow start button ---- */
+.gn-dp-sec.is-exam .gn-dp-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .gn-dp-sec.is-exam .gn-dp-row .ico {
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--gn-blue);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .gn-dp-sec.is-exam .gn-dp-row .ico svg { width: 22px; height: 22px; }
+
+    .gn-dp-sec.is-exam .gn-dp-row .lbl {
+        flex: 1;
+        font-weight: 800;
+        font-size: 16px;
+        color: var(--gn-navy);
+    }
+
+    .gn-dp-sec.is-exam .gn-dp-row .val {
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        line-height: 1.5;
+        background: var(--gn-soft);
+        border-radius: 14px;
+        padding: 2px 16px;
+        direction: ltr;
+        color: var(--gn-navy);
+    }
+
+.gn-dp-sec.is-exam .gn-btn {
+    margin-top: 18px;
+    width: 100%;
+    min-height: 54px;
+    text-decoration: none;
+}
+
+/* ---- next episode card / previous button ---- */
+.gn-article-nav.gn-dp-nav li a.gn-dp-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 24px;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--gn-navy);
+}
+
+    .gn-article-nav.gn-dp-nav li a.gn-dp-next:hover { border-color: var(--gn-yellow); }
+
+    .gn-article-nav.gn-dp-nav li a.gn-dp-next::after {
+        content: "";
+        flex: none;
+        width: 20px;
+        height: 20px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5A8C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+/* episode thumbnail from the navigation control, when it provides one */
+.gn-dpv .gn-article-nav .content-nav-media {
+    display: block;
+    flex: none;
+    width: 112px;
+    height: 63px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+    .gn-dpv .gn-article-nav .content-nav-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* the legacy markup marks the player with "bot-element2" (scroll-reveal): keep it visible */
+.gn-dpv .bot-element2 { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+
+/* ---- gallery: one button that opens the legacy lightbox ---- */
+.gn-dpv-gallery { margin-top: 16px; }
+
+    .gn-dpv-gallery .dynamic-gal {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: auto;
+        height: auto;
+        float: none;
+        margin: 0;
+        padding: 12px 16px;
+        background: #fff;
+        border: 2px solid var(--gn-line);
+        border-radius: 24px;
+        cursor: pointer;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--gn-navy);
+        transition: border-color .15s ease;
+    }
+
+        .gn-dpv-gallery .dynamic-gal:hover { border-color: var(--gn-yellow); }
+
+        .gn-dpv-gallery .dynamic-gal i { display: none; }
+
+        .gn-dpv-gallery .dynamic-gal::before {
+            content: "";
+            flex: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gn-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='M21 16l-5-5-8 8'/%3E%3C/svg%3E") center / 22px no-repeat;
+        }
+
+        .gn-dpv-gallery .dynamic-gal span { flex: 1; }
+
+        .gn-dpv-gallery .dynamic-gal::after {
+            content: "";
+            flex: none;
+            width: 20px;
+            height: 20px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F5A8C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+@media (min-width: 900px) {
+    .gn-wrap.gn-dpv { padding: 14px 0 8px; max-width: 760px; margin-left: auto; margin-right: auto; }
+}
+
+/* ============================================================
+   Reference-style quiz teaser rendered by __Content.Structure_outerHTML
+   (.-Quiz.gn-quiz-card). Direct styling: no page JS needed.
+   ============================================================ */
+
+.gn-dp-sec .gn-quiz-card,
+.gn-article .gn-quiz-card {
+    background: linear-gradient(160deg, var(--gn-navy), #16406A);
+    border: 0;
+    border-radius: 28px;
+    padding: 18px;
+    margin: 0;
+    color: #fff;
+    overflow: hidden;
+}
+
+.gn-dp-sec:has(> .gn-quiz-card[style*="display:none"]) { display: none; }
+
+    .gn-quiz-card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 14px;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 21px;
+        line-height: 1.3;
+        color: var(--gn-yellow);
+    }
+
+        .gn-quiz-card-bar {
+            flex: none;
+            width: 6px;
+            height: 22px;
+            border-radius: 3px;
+            background: var(--gn-yellow);
+        }
+
+    .gn-quiz-card-info { display: block; }
+
+    .gn-article .gn-quiz-card table.-item,
+    .gn-dp-content .gn-quiz-card table.-item {
+        display: block;
+        width: 100%;
+        margin: 0 0 12px;
+        border: 0;
+        border-collapse: collapse;
+    }
+
+        .gn-article .gn-quiz-card table.-item tr {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gn-article .gn-quiz-card table.-item td {
+            display: block;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+            .gn-article .gn-quiz-card table.-item td:first-child {
+                width: 42px;
+                height: 42px;
+                flex: none;
+                border-radius: 50%;
+                background: var(--gn-yellow);
+                color: var(--gn-navy);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .gn-article .gn-quiz-card table.-item td:first-child svg {
+                    width: 22px;
+                    height: 22px;
+                    display: block;
+                }
+
+            .gn-article .gn-quiz-card table.-item td:nth-child(2) { flex: 1; }
+            .gn-article .gn-quiz-card table.-item td:nth-child(3) { flex: none; }
+
+    .gn-article .gn-quiz-card .X-MainTXT {
+        display: inline-block;
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        line-height: 1.5;
+        background: rgba(255, 255, 255, .16);
+        border-radius: 14px;
+        padding: 2px 16px;
+        direction: ltr;
+        color: #fff;
+    }
+
+    .gn-quiz-card-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .gn-article .gn-quiz-card a.btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        float: none;
+        width: 100%;
+        min-height: 54px;
+        margin: 0;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 27px;
+        background: var(--gn-yellow);
+        color: var(--gn-navy);
+        font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        line-height: 1.2;
+        text-decoration: none;
+        box-shadow: none;
+    }
+
+        .gn-article .gn-quiz-card a.btn span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gn-article .gn-quiz-card a.btn svg {
+            width: 20px;
+            height: 20px;
+            flex: none;
+        }
+
+        .gn-article .gn-quiz-card a.btn.-_Done {
+            background: var(--gn-green);
+            color: #1E7A46;
+        }
+
+    .gn-article .gn-quiz-card i.-_isMust,
+    .gn-dp-content .gn-quiz-card i.-_isMust {
+        display: inline-flex;
+        color: var(--gn-yellow);
+    }
