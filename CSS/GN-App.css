@@ -3390,37 +3390,65 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
         color: var(--gn-yellow);
     }
 
-/* ---- Content-Video: white exam card, matching content-video-reference.html ---- */
+/* ---- Content-Full & Content-Video: white exam card, matching content-video-reference.html ---- */
 
+.gn-wrap.gn-dp .gn-quiz-card,
 .gn-wrap.gn-dpv .gn-quiz-card {
     background: #fff;
     border: 2px solid var(--gn-line);
     color: var(--gn-navy);
 }
 
+    .gn-wrap.gn-dp .gn-quiz-card-title,
     .gn-wrap.gn-dpv .gn-quiz-card-title {
         color: var(--gn-blue);
         margin-bottom: 12px;
     }
 
+    .gn-wrap.gn-dp .gn-article .gn-quiz-card table.-item td,
     .gn-wrap.gn-dpv .gn-article .gn-quiz-card table.-item td {
         color: var(--gn-navy);
         font-weight: 800;
     }
 
+        .gn-wrap.gn-dp .gn-article .gn-quiz-card table.-item td:first-child,
         .gn-wrap.gn-dpv .gn-article .gn-quiz-card table.-item td:first-child {
             background: var(--gn-blue);
             color: #fff;
         }
 
+    .gn-wrap.gn-dp .gn-article .gn-quiz-card .X-MainTXT,
     .gn-wrap.gn-dpv .gn-article .gn-quiz-card .X-MainTXT {
         background: var(--gn-soft);
         color: var(--gn-navy);
     }
 
+    .gn-wrap.gn-dp .gn-article .gn-quiz-card i.-_isMust,
     .gn-wrap.gn-dpv .gn-article .gn-quiz-card i.-_isMust {
         color: var(--gn-red);
     }
+
+/* ---- Content-Full fallback exam section: same white card ---- */
+
+.gn-dp-sec.gn-quiz-cta {
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    color: var(--gn-navy);
+}
+
+    .gn-dp-sec.gn-quiz-cta > h1,
+    .gn-dp-sec.gn-quiz-cta > h2,
+    .gn-dp-sec.gn-quiz-cta > h3,
+    .gn-dp-sec.gn-quiz-cta > h4 { color: var(--gn-blue); }
+
+    .gn-dp-sec.gn-quiz-cta p,
+    .gn-dp-sec.gn-quiz-cta li,
+    .gn-dp-sec.gn-quiz-cta span,
+    .gn-dp-sec.gn-quiz-cta div { color: var(--gn-navy); }
+
+    .gn-dp-sec.gn-quiz-cta .gn-dp-row .ico { background: var(--gn-blue); color: #fff; }
+    .gn-dp-sec.gn-quiz-cta .gn-dp-row .lbl { color: var(--gn-navy); }
+    .gn-dp-sec.gn-quiz-cta .gn-dp-row .val { background: var(--gn-soft); color: var(--gn-navy); }
 
 /* ---- Override legacy XTRA-Pre.css quiz alignment + button font ---- */
 
