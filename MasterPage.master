@@ -185,7 +185,7 @@ img.emoji {
                 <div class="gn-loader-brand" aria-hidden="true">
                     <span class="gn-loader-orbit"></span>
                     <span class="gn-loader-orbit gn-loader-orbit--2"></span>
-                    <span class="gn-loader-logo"><img src="../../CONFIG/ar/Logo-Loading/_.png" alt="Gwaya Nour" /></span>
+                    <span class="gn-loader-logo"><img src='<%= ResolveUrl("~/CONFIG/ar/Logo-Header/_.png") %>' alt="جوايا نور" /></span>
                 </div>
                 <div class="loading-text-container">
                     <span class="loading-text"><strong>جاري التحميل</strong></span>
