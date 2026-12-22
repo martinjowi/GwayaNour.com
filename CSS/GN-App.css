@@ -3674,3 +3674,17 @@ body.gn-app-mode .loader_count:after { content: "%"; margin-right: 2px; }
     .gn-dp-items-21,
     .gn-dp-items-31 { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   Card spacing in Content-Full & Content-Video.
+   Hidden legacy .container.-Title divs between cards are ignored
+   for margin collapsing, so a bottom margin on each card gives a
+   consistent gap between adjacent sections and quiz cards.
+   ============================================================ */
+
+.gn-wrap.gn-dp .gn-dp-content > .gn-dp-sec,
+.gn-wrap.gn-dp .gn-dp-content > .gn-quiz-card,
+.gn-wrap.gn-dpv .gn-dp-content > .gn-dp-sec,
+.gn-wrap.gn-dpv .gn-dp-content > .gn-quiz-card {
+    margin: 0 0 16px;
+}
