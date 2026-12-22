@@ -18,47 +18,123 @@
         });
     }
 
-    /* One dot per rendered cover; the active dot follows the rail's scroll position. */
+    /* Cover rails: center card emphasis, active dot, and title below (AI reference feel). */
     function initCoverDots() {
         var rails = document.querySelectorAll(".gn-app .gn-rail");
         Array.prototype.forEach.call(rails, function (rail) {
-            var next = rail.nextElementSibling;
+            var covers = rail.querySelectorAll(".gn-cover");
+            if (!covers.length) { return; }
+
+            var parent = rail.parentNode;
+            var titleEl = null;
             var dots = null;
-            if (next && next.classList && next.classList.contains("gn-cover-dots")) {
-                dots = next;
-            } else if (rail.parentNode && rail.parentNode.querySelector) {
-                dots = rail.parentNode.querySelector(".gn-cover-dots");
+            // Find the title/dots that belong to this rail (they follow the rail).
+            var sib = rail.nextElementSibling;
+            while (sib) {
+                if (sib.classList && sib.classList.contains("gn-rail-title")) { titleEl = sib; }
+                if (sib.classList && sib.classList.contains("gn-cover-dots")) { dots = sib; break; }
+                // Stop if we hit another rail/section head.
+                if (sib.classList && (sib.classList.contains("gn-rail") || sib.classList.contains("gn-sec-head"))) { break; }
+                sib = sib.nextElementSibling;
             }
-            if (!dots) { return; }
+            if (!dots && parent && parent.querySelector) { dots = parent.querySelector(".gn-cover-dots"); }
+            if (!titleEl && parent && parent.querySelector) { titleEl = parent.querySelector(".gn-rail-title"); }
 
-            var count = rail.querySelectorAll(".gn-cover").length;
-            if (dots.childElementCount !== count) {
-                dots.innerHTML = "";
-                for (var i = 0; i < count; i++) {
-                    dots.appendChild(document.createElement("i"));
-                }
-            }
-
-            function updateActiveDot() {
-                var items = dots.children;
-                if (!items.length) { return; }
-                // RTL browsers use negative scrollLeft; abs() works for both directions.
-                var max = Math.max(1, rail.scrollWidth - rail.clientWidth);
-                var pos = Math.min(max, Math.max(0, Math.abs(rail.scrollLeft)));
-                var active = Math.round((pos / max) * (items.length - 1));
-                for (var j = 0; j < items.length; j++) {
-                    if (j === active) {
-                        items[j].classList.add("is-active");
-                    } else {
-                        items[j].classList.remove("is-active");
+            if (dots && !dots.getAttribute("data-gn-dots-ready")) {
+                if (dots.childElementCount !== covers.length) {
+                    dots.innerHTML = "";
+                    for (var i = 0; i < covers.length; i++) {
+                        dots.appendChild(document.createElement("i"));
                     }
                 }
+                dots.setAttribute("data-gn-dots-ready", "1");
+                Array.prototype.forEach.call(dots.children, function (dot, idx) {
+                    dot.addEventListener("click", function () {
+                        centerOnIndex(idx, true);
+                    });
+                });
             }
 
-            updateActiveDot();
-            if (!rail.getAttribute("data-gn-dots-scroll")) {
-                rail.setAttribute("data-gn-dots-scroll", "1");
-                rail.addEventListener("scroll", updateActiveDot, { passive: true });
+            function getActiveIndex() {
+                var railRect = rail.getBoundingClientRect();
+                var railCenter = railRect.left + (railRect.width / 2);
+                var best = 0;
+                var bestDist = Infinity;
+                for (var i = 0; i < covers.length; i++) {
+                    var r = covers[i].getBoundingClientRect();
+                    var c = r.left + (r.width / 2);
+                    var dist = Math.abs(c - railCenter);
+                    if (dist < bestDist) { bestDist = dist; best = i; }
+                }
+                return best;
+            }
+
+            function update() {
+                var active = getActiveIndex();
+                for (var i = 0; i < covers.length; i++) {
+                    if (i === active) { covers[i].classList.add("is-center"); }
+                    else { covers[i].classList.remove("is-center"); }
+                }
+                if (dots) {
+                    var items = dots.children;
+                    for (var j = 0; j < items.length; j++) {
+                        if (j === active) { items[j].classList.add("is-active"); }
+                        else { items[j].classList.remove("is-active"); }
+                    }
+                }
+                if (titleEl) {
+                    var t = covers[active].getAttribute("data-title") || "";
+                    if (titleEl.textContent !== t) { titleEl.textContent = t; }
+                }
+            }
+
+            function centerOnIndex(idx, smooth) {
+                if (idx < 0 || idx >= covers.length) { return; }
+                var railRect = rail.getBoundingClientRect();
+                var itemRect = covers[idx].getBoundingClientRect();
+                // Item center in scroll-coordinate space (identical formula for LTR and RTL).
+                var pos = (itemRect.left - railRect.left) + rail.scrollLeft + (itemRect.width / 2);
+                var target = pos - (rail.clientWidth / 2);
+                var maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+                var isRtl = (window.getComputedStyle(rail).direction === "rtl");
+                var min = isRtl ? -maxScroll : 0;
+                var max = isRtl ? 0 : maxScroll;
+                target = Math.max(min, Math.min(max, target));
+                try {
+                    rail.scrollTo({ left: target, behavior: smooth ? "smooth" : "auto" });
+                } catch (e) {
+                    rail.scrollLeft = target;
+                }
+                update();
+            }
+
+            // Initial: center a card with neighbours on both sides, like the reference.
+            if (!rail.getAttribute("data-gn-rail-ready")) {
+                rail.setAttribute("data-gn-rail-ready", "1");
+                Array.prototype.forEach.call(covers, function (cover, idx) {
+                    cover.addEventListener("click", function (e) {
+                        if (!cover.classList.contains("is-center")) {
+                            e.preventDefault();
+                            centerOnIndex(idx, true);
+                        }
+                    });
+                });
+                setTimeout(function () {
+                    var start = covers.length > 2 ? Math.floor((covers.length - 1) / 2) : 0;
+                    centerOnIndex(start, false);
+                    update();
+                }, 0);
+
+                rail.addEventListener("scroll", function () {
+                    window.requestAnimationFrame(update);
+                }, { passive: true });
+
+                window.addEventListener("resize", function () {
+                    var active = getActiveIndex();
+                    centerOnIndex(active, false);
+                });
+            } else {
+                update();
             }
         });
     }

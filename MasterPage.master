@@ -132,7 +132,7 @@ img.emoji {
     </asp:ContentPlaceHolder>
 
     <link href="../../css/XTRA-Post.css" rel="stylesheet">
-    <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=1.0" rel="stylesheet" type="text/css" media="all" />
+    <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=1.1" rel="stylesheet" type="text/css" media="all" />
         
     <asp:ContentPlaceHolder id="head_POST" runat="server">
     </asp:ContentPlaceHolder>
@@ -373,7 +373,7 @@ img.emoji {
 <script type='text/javascript' src='../../JS/11-plugins.js?ver=1.0' id='zonar-plugins-js'></script>
 <script type='text/javascript' src='../../JS/12-scripts.js?ver=1.0' id='zonar-scripts-js'></script>
 <script type='text/javascript' src='../../JS/13-title-replace.js?ver=1.0' id='zonar-title-replace-js'></script>
-<script type="text/javascript" src="<%= ResolveUrl("~/JS/GN-App.js") %>?ver=1.0"></script>
+<script type="text/javascript" src="<%= ResolveUrl("~/JS/GN-App.js") %>?ver=1.1"></script>
 <!--<script type='text/javascript' src='../../JS/14-comment-reply.min.js?ver=5.5.3' id='comment-reply-js'></script>-->
 <!--<script type='text/javascript' src='../../JS/15-wp-embed.min.js?ver=5.5.3' id='wp-embed-js'></script>-->
 

@@ -16,7 +16,7 @@
         <!-- <a class="gn-more" href="../Categories/">كل الأقسام</a> -->
     </div>
 
-    <div class="gn-rail">
+    <div class="gn-rail" data-gn-rail="sections">
         <%
             if (DT_Sections != null)
             {
@@ -29,7 +29,12 @@
                     else if (int_Cover % 3 == 2) { str_CoverClass = "gn-cover--blue"; }
                     else { str_CoverClass = "gn-cover--red"; }
         %>
-        <a class="gn-cover <%= str_CoverClass %>" href='<%= Basic_Common.CategoryLink(DR["ID"], DR["List_StructureType_ID"]) %>'>
+        <a class="gn-cover <%= str_CoverClass %>" href='<%= Basic_Common.CategoryLink(DR["ID"], DR["List_StructureType_ID"]) %>' data-title='<%: DR["Name"] %>'>
+            <span class="gn-cover-decor" aria-hidden="true">
+                <span class="sun"></span>
+                <span class="hill"></span>
+                <span class="hill2"></span>
+            </span>
             <%
                 if (!Basic.isNULL(DR["bannerV_ext"]))
                 {
@@ -47,7 +52,8 @@
         %>
     </div>
 
-    <div class="gn-cover-dots"><i></i><i></i><i></i></div>
+    <div class="gn-rail-title" data-gn-rail-title="sections"></div>
+    <div class="gn-cover-dots"></div>
 </div>
 
 <div class="gn-wrap">
@@ -55,14 +61,25 @@
         <h2 class="gn-sec-title">أُضيف حديثًا</h2>
     </div>
 
-    <div class="gn-rail">
+    <div class="gn-rail" data-gn-rail="recent">
         <%
             if (DT_Recent != null)
             {
+                int int_Cover2 = 0;
                 foreach (System.Data.DataRow DR in DT_Recent.Rows)
                 {
+                    int_Cover2++;
+                    string str_CoverClass2 = "gn-cover--blue";
+                    if (int_Cover2 % 3 == 1) { str_CoverClass2 = "gn-cover--red"; }
+                    else if (int_Cover2 % 3 == 2) { str_CoverClass2 = "gn-cover--blue"; }
+                    else { str_CoverClass2 = "gn-cover--yellow"; }
         %>
-        <a class="gn-cover gn-cover--blue" href='<%= Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"]) %>'>
+        <a class="gn-cover <%= str_CoverClass2 %>" href='<%= Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"]) %>' data-title='<%: DR["Title"] %>'>
+            <span class="gn-cover-decor" aria-hidden="true">
+                <span class="sun"></span>
+                <span class="hill"></span>
+                <span class="hill2"></span>
+            </span>
             <%
                 if (!Basic.isNULL(DR["Image_ext"]))
                 {
@@ -80,7 +97,8 @@
         %>
     </div>
 
-    <div class="gn-cover-dots"><i></i><i></i><i></i></div>
+    <div class="gn-rail-title" data-gn-rail-title="recent"></div>
+    <div class="gn-cover-dots"></div>
 </div>
 
 </asp:Content>
