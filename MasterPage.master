@@ -52,7 +52,7 @@ img.emoji {
 <!----><link rel='stylesheet' id='js_composer_front-css'  href='../../CSS/15-js_composer-#.min.css?ver=6.4.2' type='text/css' media='all' />
 <link rel='stylesheet' id='zonar_fonts-css'  href='//fonts.googleapis.com/css?family=Mukta+Vaani%3A200%2C300%2C400%2C500%2C600%2C700%2C800%7CPlayfair+Display%3A400%2C500%2C700%7COswald%3A500%2C700%7CRoboto%3A500&#038;display=swap&#038;ver=1.0.0' type='text/css' media='all' />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&#038;family=Tajawal:wght@400;500;700;800&#038;display=swap" type="text/css" media="all" />
-<link rel="stylesheet" type="text/css" href="'../../CSS/loading.css"/>
+<link rel="stylesheet" type="text/css" href="../../CSS/loading.min.css"/>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
 <script src="http://code.jquery.com/mobile/1.1.0/jquery.mobile-1.1.0.min.js"></script>
 <!--<script type='text/javascript' src='../../JS/0-jquery.js?ver=1.12.4-wp' id='jquery-core-js'></script>-->
@@ -181,14 +181,20 @@ img.emoji {
 
     
         <div class="loader" role="status" aria-label="جاري التحميل">
-            <div class="gn-loader-brand" aria-hidden="true">
-                <span class="gn-loader-orbit"></span>
-                <span class="gn-loader-logo"><img src="../../CONFIG/ar/Logo-Loading/_.png" alt="Gwaya Nour" /></span>
+            <div class="loader-inner">
+                <div class="gn-loader-brand" aria-hidden="true">
+                    <span class="gn-loader-orbit"></span>
+                    <span class="gn-loader-orbit gn-loader-orbit--2"></span>
+                    <span class="gn-loader-logo"><img src="../../CONFIG/ar/Logo-Loading/_.png" alt="Gwaya Nour" /></span>
+                </div>
+                <div class="loading-text-container">
+                    <span class="loading-text"><strong>جاري التحميل</strong></span>
+                    <div class="gn-loader-track" aria-hidden="true"><span class="gn-loader-bar"></span></div>
+                    <span class="loader_count">0</span>
+                </div>
             </div>
-            <div class="loading-text-container "><span class="loading-text"><strong>تحميل</strong></span> <span class="loader_count">0</span></div>
-            <div class="loader-anim">
-            <img class="-Logo" src="../../CONFIG/ar/Logo-Loading/_.png" />
-            </div>
+            <!-- legacy hooks kept for existing scripts -->
+            <div class="loader-anim"></div>
             <div class="loader-anim2 color-bg"></div>
         </div>
         <div id="main">

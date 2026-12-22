@@ -10,38 +10,44 @@ function initZonar() {
     function firstLoad() {
         var counter = 0;
         var count = 0;
+        var loader = jQuery(".loader");
+        var bar = loader.find(".gn-loader-bar");
         var i = setInterval(function () {
             jQuery(".loader_count").html(count);
+            if (bar.length) { bar.css("width", Math.min(count, 100) + "%"); }
             counter++;
             count++;
             if (counter == 100) {
                 clearInterval(i);
             }
-        }, 13);
-        TweenMax.to(jQuery(".loading-text-container"), 1.0, {
-            force3D: true,
-            y: "-150px",
-            opacity: 0,
-            ease: Expo.easeInOut,
-            delay: 1.2,
-            onComplete: function () {
-                TweenMax.to(jQuery(".loader-anim"), 0.8, {
-                    force3D: true,
-                    bottom: "100%",
-                    ease: Expo.easeInOut,
-
-                });
-                TweenMax.to(jQuery(".loader-anim2"), 0.8, {
-                    force3D: true,
-                    bottom: "100%",
-                    delay: 0.2,
-                    ease: Expo.easeInOut,
+        }, 16);
+        function reveal() {
+            if (!loader.length || loader.data("gnDone")) { return; }
+            loader.data("gnDone", true);
+            window.gnLoaderRevealing = true;
+            clearInterval(i);
+            jQuery(".loader_count").html("100");
+            if (bar.length) { bar.css("width", "100%"); }
+            if (window.TweenMax) {
+                TweenMax.to(loader.find(".loader-inner"), 0.35, {
+                    y: -12, opacity: 0, ease: Expo.easeInOut,
                     onComplete: function () {
-                        jQuery(".loader").fadeOut(1);
+                        TweenMax.to(loader, 0.45, {
+                            autoAlpha: 0, ease: Power2.easeOut,
+                            onComplete: function () { loader.css("display", "none"); }
+                        });
                     }
                 });
+            } else {
+                loader.fadeOut(450);
             }
+        }
+        // Modern feel: quick branded reveal, with a safe max wait.
+        setTimeout(reveal, 1400);
+        jQuery(window).on("load.gnLoader", function () {
+            setTimeout(reveal, 450);
         });
+        setTimeout(reveal, 4000);
         var chdpt = jQuery(".content").data("pagetitle");
         jQuery(".page-subtitle span").text(chdpt);
     }
