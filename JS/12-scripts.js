@@ -1239,18 +1239,38 @@ function initZonar() {
 
 
 //   load animation------------------
-jQuery("<div class='page-load'><span class='pl-spinner'></span></div>").appendTo("#main");
+if (!jQuery('.page-load').length) {
+  var _gnLogo = (jQuery('.loader .gn-loader-logo img').attr('src') || jQuery('.gn-brand img').attr('src') || jQuery('.logo-holder img').attr('src') || '/CONFIG/ar/Logo-Header/_.png');
+  jQuery("<div class='page-load' role='status' aria-label='\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644'>"
+    + "<div class='loader-inner'>"
+    +   "<div class='gn-loader-brand' aria-hidden='true'>"
+    +     "<span class='gn-loader-orbit'></span>"
+    +     "<span class='gn-loader-orbit gn-loader-orbit--2'></span>"
+    +     "<span class='gn-loader-logo'><img src='" + _gnLogo + "' alt='\u062c\u0648\u0627\u064a\u0627 \u0646\u0648\u0631' /></span>"
+    +   "</div>"
+    +   "<div class='loading-text-container'>"
+    +     "<span class='loading-text'><strong>\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644</strong></span>"
+    +     "<div class='gn-loader-track' aria-hidden='true'><span class='gn-loader-bar'></span></div>"
+    +     "<span class='loader_count'>0</span>"
+    +   "</div>"
+    + "</div>"
+    + "<div class='loader-anim'></div>"
+    + "<div class='loader-anim2 color-bg'></div>"
+  + "</div>").appendTo("#main");
+}
 jQuery.fn.duplicate = function (a, b) {
     var c = [];
     for (var d = 0; d < a; d++) jQuery.merge(c, this.clone(b).get());
     return this.pushStack(c);
 };
-jQuery("<div class='pl-row'><span class='pl-row-anim'></span><span class='pl-row-anim2'></span></div>").duplicate(4).appendTo(".page-load");
+if (!jQuery('.page-load .pl-row').length) {
+  jQuery("<div class='pl-row'><span class='pl-row-anim'></span><span class='pl-row-anim2'></span></div>").duplicate(4).appendTo(".page-load");
+}
 function contentAnimShow() {
     jQuery(".lg-backdrop , .lg-outer").remove();
     jQuery(".nav-button").removeClass("cmenu");
     jQuery(".showshare").removeClass("uncl-share");
-    jQuery(".page-load").fadeIn(1);
+    jQuery(".page-load").addClass("is-active").fadeIn(1);
     jQuery(".pl-row-anim2").each(function (index, element) {
         var tl = new TimelineLite();
         tl.to(element, 0.6, {
@@ -1323,7 +1343,7 @@ function contentAnimHide() {
             }, index * 0.1)
         });
         setTimeout(function () {
-            jQuery(".page-load").fadeOut(1);
+            jQuery(".page-load").removeClass("is-active").fadeOut(1);
             TweenMax.to(jQuery(".pl-row-anim , .pl-row-anim2"), 0.0, {
                 force3D: true,
                 left: "0",

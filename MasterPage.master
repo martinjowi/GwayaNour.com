@@ -254,6 +254,24 @@ img.emoji {
 
 
             
+            <!-- page transition loader (same brand as preloader) -->
+            <div class="page-load" role="status" aria-label="جاري التحميل">
+                <div class="loader-inner">
+                    <div class="gn-loader-brand" aria-hidden="true">
+                        <span class="gn-loader-orbit"></span>
+                        <span class="gn-loader-orbit gn-loader-orbit--2"></span>
+                        <span class="gn-loader-logo"><img src='<%= ResolveUrl("~/CONFIG/ar/Logo-Header/_.png") %>' alt="جوايا نور" /></span>
+                    </div>
+                    <div class="loading-text-container">
+                        <span class="loading-text"><strong>جاري التحميل</strong></span>
+                        <div class="gn-loader-track" aria-hidden="true"><span class="gn-loader-bar"></span></div>
+                        <span class="loader_count">0</span>
+                    </div>
+                </div>
+                <div class="loader-anim"></div>
+                <div class="loader-anim2 color-bg"></div>
+            </div>
+
             <!-- wrapper  -->
             <div id="wrapper" class="__wrapper__">
 			<!-- content-holder  -->	
