@@ -20,10 +20,9 @@
     --gn-cover-w: 170px;
     --gn-cover-half-w: 85px;
     --gn-cover-h: 200px;
-    --gn-cover-side-sx: .45;
-    --gn-cover-side-sy: .75;
+    --gn-cover-side-scale: .75;
     --gn-cover-side-opacity: .8;
-    --gn-cover-overlap: 17px;
+    --gn-cover-overlap: 5px;
 }
 
 /* ---------- hide legacy theme chrome on app pages ---------- */
@@ -1037,7 +1036,7 @@ body.gn-app-mode {
     background: linear-gradient(160deg, #5BB3E6, #1F5A8C);
     display: block;
     scroll-snap-align: center;
-    transform: scale(var(--gn-cover-side-sx), var(--gn-cover-side-sy));
+    transform: scale(var(--gn-cover-side-scale));
     transform-origin: center center;
     opacity: var(--gn-cover-side-opacity);
     transition: transform .28s ease, opacity .28s ease, box-shadow .28s ease;
@@ -2649,9 +2648,8 @@ body.gn-app-mode {
         --gn-cover-w: 158px;
         --gn-cover-half-w: 79px;
         --gn-cover-h: 190px;
-        --gn-cover-side-sx: .45;
-        --gn-cover-side-sy: .75;
-        --gn-cover-overlap: 16px;
+        --gn-cover-side-scale: .75;
+        --gn-cover-overlap: 5px;
     }
     .gn-appbar { padding: 0 16px; }
     .gn-wrap { padding: 18px 16px 0; }
@@ -2682,9 +2680,8 @@ body.gn-app-mode {
         --gn-cover-w: 192px;
         --gn-cover-half-w: 96px;
         --gn-cover-h: 226px;
-        --gn-cover-side-sx: .47;
-        --gn-cover-side-sy: .75;
-        --gn-cover-overlap: 18px;
+        --gn-cover-side-scale: .75;
+        --gn-cover-overlap: 5px;
     }
     .gn-rail { padding-bottom: 10px; }
     .gn-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
