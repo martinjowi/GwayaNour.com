@@ -2925,8 +2925,20 @@ body.gn-app-mode {
             radial-gradient(700px 360px at 85% 0px, rgba(250, 204, 21, .16), transparent 65%),
             linear-gradient(180deg, #EAF3FB 0%, #F6FAFF 50%, #FFF9EA 100%) !important;
     }
-    .gn-app { max-width: 1180px; padding: 0 24px; }
-    .gn-appbar { max-width: 100%; margin: 16px auto 8px; padding: 10px 20px; min-height: 76px; border-radius: 30px; box-shadow: var(--gn-shadow); }
+    .gn-app { max-width: 1180px; padding: 0 24px; overflow: visible; }
+    /* desktop: top nav stretches edge-to-edge, while its inner items align with the 1180px content */
+    .gn-appbar {
+        width: 100vw;
+        max-width: 100vw;
+        margin: 0 calc(50% - 50vw);
+        padding: 10px max(24px, calc((100vw - 1132px) / 2));
+        min-height: 76px;
+        border-radius: 0 0 28px 28px;
+        border: 0;
+        border-bottom: 1px solid rgba(227, 236, 245, .9);
+        box-shadow: 0 8px 24px rgba(31, 90, 140, .10);
+        background: rgba(255, 255, 255, .92);
+    }
     .gn-brand img { height: 50px; }
     .gn-screen { padding-top: 8px; padding-bottom: 24px; }
     /* desktop: bottom nav sits in normal flow at the end of the content */
