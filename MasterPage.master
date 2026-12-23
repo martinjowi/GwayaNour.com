@@ -132,7 +132,7 @@ img.emoji {
     </asp:ContentPlaceHolder>
 
     <link href="../../css/XTRA-Post.css" rel="stylesheet">
-    <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=1.1" rel="stylesheet" type="text/css" media="all" />
+    <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=1.2" rel="stylesheet" type="text/css" media="all" />
         
     <asp:ContentPlaceHolder id="head_POST" runat="server">
     </asp:ContentPlaceHolder>
