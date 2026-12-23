@@ -2731,12 +2731,12 @@ body.gn-app-mode {
     border-radius: 999px; overflow: hidden; position: relative;
 }
 .gn-loader-bar {
-    display: block; height: 100%; width: 8%;
+    display: block; height: 100%; width: 0%;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--gn-blue), var(--gn-blue2), var(--gn-yellow));
     background-size: 200% 100%;
     box-shadow: 0 4px 10px rgba(31,90,140,.25);
-    transition: width .2s ease;
+    transition: width .18s linear;
     animation: gnBarShimmer 1.2s linear infinite;
 }
 .loader_count {
@@ -2794,6 +2794,17 @@ body.gn-app-mode {
 .page-load.is-active .loader-inner {
     opacity: 1; transform: translateY(0) scale(1);
 }
+/* page transition loader: indeterminate bar (no real % measured) */
+.page-load .loader_count { display: none !important; }
+.page-load .gn-loader-bar {
+    width: 45% !important;
+    animation: gnBarShimmer 1.2s linear infinite, gnPageLoadIndet 1.1s ease-in-out infinite !important;
+}
+@keyframes gnPageLoadIndet {
+    0% { transform: translateX(120%); }
+    100% { transform: translateX(-220%); }
+}
+
 /* hide legacy spinner/rows; branded inner is the visible loader */
 .page-load .pl-spinner { display: none !important; }
 .page-load .pl-row { display: none !important; }

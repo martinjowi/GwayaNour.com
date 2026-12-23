@@ -8,26 +8,28 @@ function initZonar() {
         firstLoad();
     });  
     function firstLoad() {
-        var counter = 0;
-        var count = 0;
         var loader = jQuery(".loader");
+        if (!loader.length || loader.data("gnInit")) { return; }
+        loader.data("gnInit", true);
+        window.gnLoaderManaged = true;
         var bar = loader.find(".gn-loader-bar");
-        var i = setInterval(function () {
-            jQuery(".loader_count").html(count);
-            if (bar.length) { bar.css("width", Math.min(count, 100) + "%"); }
-            counter++;
-            count++;
-            if (counter == 100) {
-                clearInterval(i);
-            }
-        }, 16);
+        var countEl = loader.find(".loader_count");
+        var progress = 0;
+        var loaded = false;
+        var done = false;
+
+        function render(val) {
+            progress = Math.max(0, Math.min(100, val));
+            countEl.html(Math.floor(progress));
+            if (bar.length) { bar.css("width", progress + "%"); }
+        }
+
         function reveal() {
-            if (!loader.length || loader.data("gnDone")) { return; }
-            loader.data("gnDone", true);
+            if (done) { return; }
+            done = true;
             window.gnLoaderRevealing = true;
             clearInterval(i);
-            jQuery(".loader_count").html("100");
-            if (bar.length) { bar.css("width", "100%"); }
+            render(100);
             if (window.TweenMax) {
                 TweenMax.to(loader.find(".loader-inner"), 0.35, {
                     y: -12, opacity: 0, ease: Expo.easeInOut,
@@ -42,12 +44,42 @@ function initZonar() {
                 loader.fadeOut(450);
             }
         }
-        // Modern feel: quick branded reveal, with a safe max wait.
-        setTimeout(reveal, 1400);
-        jQuery(window).on("load.gnLoader", function () {
-            setTimeout(reveal, 450);
-        });
-        setTimeout(reveal, 4000);
+
+        // Smooth progress: advance to 90 while waiting, then finish on load.
+        render(0);
+        var i = setInterval(function () {
+            if (done) { clearInterval(i); return; }
+            if (!loaded) {
+                // Ease toward 90 so it feels active but doesn't "finish" early.
+                var remaining = 90 - progress;
+                var step = Math.max(0.4, remaining * 0.06);
+                render(Math.min(90, progress + step));
+            } else {
+                // Page loaded: quickly complete to 100.
+                var step2 = Math.max(2, (100 - progress) * 0.25);
+                render(progress + step2);
+                if (progress >= 100) {
+                    clearInterval(i);
+                    setTimeout(reveal, 120);
+                }
+            }
+        }, 40);
+
+        function onLoaded() {
+            if (loaded) { return; }
+            loaded = true;
+        }
+
+        if (document.readyState === "complete") {
+            onLoaded();
+        } else {
+            jQuery(window).on("load.gnLoader", onLoaded);
+        }
+        // Safety: don't hang forever if load is slow.
+        setTimeout(onLoaded, 2200);
+        // Hard max: always reveal.
+        setTimeout(function () { loaded = true; render(Math.max(progress, 100)); reveal(); }, 4500);
+
         var chdpt = jQuery(".content").data("pagetitle");
         jQuery(".page-subtitle span").text(chdpt);
     }

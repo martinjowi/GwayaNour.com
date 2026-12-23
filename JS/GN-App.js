@@ -163,7 +163,7 @@
 
     var loaderFallbackScheduled = false;
     function hideLoaderModern() {
-        if (window.gnLoaderRevealing) { return; }
+        if (window.gnLoaderRevealing || window.gnLoaderManaged) { return; }
         var loader = document.querySelector(".loader");
         if (!loader) { return; }
         var s = window.getComputedStyle(loader);
