@@ -1270,7 +1270,8 @@ function contentAnimShow() {
     jQuery(".lg-backdrop , .lg-outer").remove();
     jQuery(".nav-button").removeClass("cmenu");
     jQuery(".showshare").removeClass("uncl-share");
-    jQuery(".page-load").addClass("is-active").fadeIn(1);
+    var $pl = jQuery(".page-load");
+    $pl.stop(true, true).addClass("is-active").css({display:"flex", opacity:0}).animate({opacity:1}, 120);
     jQuery(".pl-row-anim2").each(function (index, element) {
         var tl = new TimelineLite();
         tl.to(element, 0.6, {
@@ -1343,7 +1344,7 @@ function contentAnimHide() {
             }, index * 0.1)
         });
         setTimeout(function () {
-            jQuery(".page-load").removeClass("is-active").fadeOut(1);
+            jQuery(".page-load").removeClass("is-active").animate({opacity:0}, 200, function(){ jQuery(this).css("display","none"); });
             TweenMax.to(jQuery(".pl-row-anim , .pl-row-anim2"), 0.0, {
                 force3D: true,
                 left: "0",
