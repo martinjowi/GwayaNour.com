@@ -1142,6 +1142,8 @@ body.gn-app-mode {
 
     .gn-cover-dots i {
         position: relative;
+        display: block;
+        flex: 0 0 auto;
         width: 6px;
         height: 6px;
         border-radius: 3px;
@@ -1956,7 +1958,7 @@ body.gn-app-mode {
 
 /* Categories page: 1 item at a time on mobile, 3 on tablet, 4 on desktop */
 .gn-cats-page {
-    min-height: calc(100dvh - 150px);
+    min-height: calc(100dvh - 180px);
     display: flex;
     flex-direction: column;
 }
@@ -1965,6 +1967,9 @@ body.gn-app-mode {
 }
 .gn-cats-shell {
     position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
 }
 .gn-cat-nav {
     position: absolute;
@@ -1990,8 +1995,15 @@ body.gn-app-mode {
 .gn-cat-nav.prev { right: 10px; }
 .gn-cat-nav.next { left: 10px; }
 #gnCatsDots {
+    display: flex;
     margin-top: 10px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    min-height: 14px;
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    pointer-events: auto;
 }
 @media (max-width: 599px) {
     .gn-cat-nav { width: 40px; height: 40px; }
@@ -2000,6 +2012,7 @@ body.gn-app-mode {
 }
 .gn-grid.gn-cats-grid {
     display: flex;
+    flex: 1 1 auto;
     overflow-x: auto;
     overflow-y: hidden;
     gap: 12px;
@@ -2009,13 +2022,13 @@ body.gn-app-mode {
     padding-bottom: 6px;
     scrollbar-width: thin;
     align-items: stretch;
-    min-height: calc(100dvh - 210px); /* fill available screen */
+    min-height: calc(100dvh - 330px); /* fill available screen, leave room for dots */
 }
     .gn-grid.gn-cats-grid > .gn-hub-card {
         flex: 0 0 100%;
         min-width: 0;
         scroll-snap-align: start;
-        min-height: calc(100dvh - 210px); /* mobile: 1 item fills page */
+        min-height: calc(100dvh - 330px); /* mobile: 1 item fills page */
         height: auto;
         border-radius: 30px;
     }
@@ -2027,11 +2040,11 @@ body.gn-app-mode {
 
 @media (min-width: 600px) and (max-width: 899px) {
     .gn-grid.gn-cats-grid {
-        min-height: calc(100dvh - 220px);
+        min-height: calc(100dvh - 265px);
     }
     .gn-grid.gn-cats-grid > .gn-hub-card {
         flex-basis: calc((100% - 24px) / 3); /* 3 at a time */
-        min-height: calc(100dvh - 220px);
+        min-height: calc(100dvh - 265px);
     }
     .gn-grid.gn-cats-grid > .gn-hub-card .ttl {
         font-size: 22px;
@@ -2041,11 +2054,11 @@ body.gn-app-mode {
 @media (min-width: 900px) {
     .gn-grid.gn-cats-grid {
         gap: 18px;
-        min-height: calc(100dvh - 260px);
+        min-height: calc(100dvh - 300px);
     }
     .gn-grid.gn-cats-grid > .gn-hub-card {
         flex-basis: calc((100% - 54px) / 4); /* 4 at a time */
-        min-height: calc(100dvh - 260px);
+        min-height: calc(100dvh - 300px);
     }
     .gn-grid.gn-cats-grid > .gn-hub-card .ttl {
         font-size: 24px;

@@ -98,10 +98,26 @@
             });
         });
 
-        buildDots();
-        updateDots();
+        function init(){
+            buildDots();
+            updateDots();
+        }
+        function initWhenReady(tries){
+            var list = cards();
+            if(list.length > 0 || tries <= 0){
+                init();
+                return;
+            }
+            setTimeout(function(){ initWhenReady(tries - 1); }, 150);
+        }
+        if(document.readyState === 'loading'){
+            document.addEventListener('DOMContentLoaded', function(){ initWhenReady(20); });
+        } else {
+            initWhenReady(20);
+        }
+        window.addEventListener('load', init);
         grid.addEventListener('scroll', function(){ window.requestAnimationFrame(updateDots); }, { passive: true });
-        window.addEventListener('resize', function(){ updateDots(); });
+        window.addEventListener('resize', function(){ init(); });
     })();
     </script>
 
