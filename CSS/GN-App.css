@@ -1201,6 +1201,44 @@ body.gn-app-mode {
     white-space: nowrap;
 }
 
+.gn-info-code-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .gn-info-code-row .gn-info-value {
+        flex: 1;
+        min-width: 0;
+    }
+
+.gn-share-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--gn-soft);
+    color: #8A6A00;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+}
+
+    .gn-share-btn:hover,
+    .gn-share-btn:active {
+        background: var(--gn-yellow);
+        transform: scale(1.06);
+    }
+
+    .gn-share-btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
 /* ---------- category covers ---------- */
 .gn-rail {
     display: flex;

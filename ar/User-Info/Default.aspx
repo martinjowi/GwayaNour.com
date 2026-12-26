@@ -56,7 +56,12 @@
         </span>
         <div class="gn-info-body">
             <div class="gn-info-label">كود المستخدم</div>
-            <div class="gn-info-value" id="gnUserCode"><%= Basic.f_ID__ForUI(config_User_ID) %></div>
+            <div class="gn-info-code-row">
+                <div class="gn-info-value" id="gnUserCode"><%= Basic.f_ID__ForUI(config_User_ID) %></div>
+                <button type="button" class="gn-share-btn" id="gnShareUserCode" aria-label="مشاركة كود المستخدم" title="مشاركة كود المستخدم">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M8.6 10.5l6.8-4"></path></svg>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -226,6 +231,61 @@
             allowInput: true,
             disableMobile: true,
             maxDate: "today"
+        });
+
+        var shareBtn = document.getElementById('gnShareUserCode');
+        var codeEl = document.getElementById('gnUserCode');
+        if (!shareBtn || !codeEl) return;
+
+        function showShareToast(msg) {
+            var toast = document.getElementById('gnShareToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'gnShareToast';
+                toast.className = 'gn-toast is-hidden';
+                toast.innerHTML = '<span class="gn-toast-dot">✓</span><span></span>';
+                document.body.appendChild(toast);
+            }
+            toast.querySelector('span:last-child').textContent = msg;
+            toast.classList.remove('is-hidden');
+            if (toast._timer) clearTimeout(toast._timer);
+            toast._timer = setTimeout(function () { toast.classList.add('is-hidden'); }, 2500);
+        }
+
+        function copyUserCode(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise(function (resolve, reject) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                var ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) resolve(); else reject();
+            });
+        }
+
+        shareBtn.addEventListener('click', function () {
+            var code = codeEl.textContent.trim();
+            if (!code) return;
+
+            if (navigator.share) {
+                navigator.share({ title: 'Gwaya Nour', text: code })
+                    .catch(function (err) {
+                        if (err && err.name === 'AbortError') return;
+                        copyUserCode(code)
+                            .then(function () { showShareToast('تم نسخ كود المستخدم'); })
+                            .catch(function () {});
+                    });
+            } else {
+                copyUserCode(code)
+                    .then(function () { showShareToast('تم نسخ كود المستخدم'); })
+                    .catch(function () { showShareToast('تعذّر النسخ، انسخ الكود يدوياً'); });
+            }
         });
     });
 
