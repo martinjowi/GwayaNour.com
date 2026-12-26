@@ -9,6 +9,12 @@ public partial class UserInfo_Default : __Content
 {
     public DataRow DR_MembershipType = null;
     public DataRow DR_UserInfo = null;
+
+    public int ui_RankPosition = 0;
+    public string ui_RankTotal = "";
+    public int ui_RankProgress = 0;
+    public string ui_RankNextText = "";
+
     protected void Page_Load(object sender, EventArgs e)
     {
 
@@ -92,6 +98,81 @@ public partial class UserInfo_Default : __Content
         #endregion
 
         #endregion
+
+        if (DR_UserInfo != null)
+            LoadUserRank(DR_UserInfo["Points"], DR_UserInfo["ID"]);
+    }
+
+    // Leaderboard rank: 1 + number of active users with more points (ties broken by older ID).
+    // Uses aggregate seeks instead of sorting/ranking the whole Users table.
+    private void LoadUserRank(object pointsValue, object userID)
+    {
+        long points = 0;
+        if (pointsValue != null && pointsValue != Convert.DBNull)
+        {
+            long.TryParse(pointsValue.ToString(), out points);
+            if (points < 0) points = 0;
+        }
+
+        bool isArabic = (int)config_Lang_ID == 2;
+        int rank = 0;
+        int totalUsers = 0;
+        long topPoints = 0;
+
+        try
+        {
+            DataSet dsRank = ref_Basic.DBAcc.DataSetSel(@"
+
+                DECLARE @Points bigint
+                SET @Points = " + Basic.secureInt(points) + @"
+
+                DECLARE @User_ID bigint
+                SET @User_ID = " + Basic.secureInt(userID) + @"
+
+                SELECT  (   SELECT  COUNT(*)
+                            FROM    [dbo].[Users]
+                            WHERE   [isActive] = 1
+                                    AND (   [Points] > @Points
+                                            OR ( [Points] = @Points AND [ID] < @User_ID ) )
+                        ) + 1                                                       AS [Rank]
+                        , ( SELECT COUNT(*) FROM [dbo].[Users] WHERE [isActive] = 1 ) AS [TotalUsers]
+                        , ISNULL( ( SELECT MAX([Points])
+                                    FROM   [dbo].[Users]
+                                    WHERE  [isActive] = 1 ), 0 )                    AS [TopPoints]
+
+                                                ");
+
+            if (!Basic.f_DS_isEmpty(dsRank, 0))
+            {
+                DataRow dr = dsRank.Tables[0].Rows[0];
+                if (!Basic.isNULL(dr["Rank"])) int.TryParse(dr["Rank"].ToString(), out rank);
+                if (!Basic.isNULL(dr["TotalUsers"])) int.TryParse(dr["TotalUsers"].ToString(), out totalUsers);
+                if (!Basic.isNULL(dr["TopPoints"])) long.TryParse(dr["TopPoints"].ToString(), out topPoints);
+            }
+        }
+        catch
+        {
+            // Keep default values if the rank query fails.
+        }
+
+        if (rank < 1) rank = 1;
+        ui_RankPosition = rank;
+        ui_RankTotal = isArabic ? ("من " + totalUsers + " مستخدم") : ("of " + totalUsers + " users");
+
+        double pct = topPoints > 0 ? 100.0 * points / topPoints : 100.0;
+        ui_RankProgress = (int)Math.Round(Math.Max(0, Math.Min(100, pct)));
+
+        long gap = topPoints - points;
+        if (rank == 1)
+            ui_RankNextText = isArabic ? "أنت الأول! استمر 🎉" : "You're #1! Keep it up 🎉";
+        else if (gap > 0)
+            ui_RankNextText = isArabic
+                ? "باقي " + gap + " نقطة للوصول للمركز الأول"
+                : gap + " points to reach #1";
+        else
+            ui_RankNextText = isArabic
+                ? "نفس نقاط المركز الأول — استمر للتقدم"
+                : "Same points as #1 — keep climbing";
     }
 
     protected void Exit_Success()

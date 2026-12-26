@@ -29,19 +29,26 @@
         {
     %>
     <div class="gn-stat-row">
-        <div class="gn-stat">
-            <span class="gn-stat-icon" style="background:#FFF6CC;color:#8A6A00;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"></circle><path d="M14.5 14.5 21 21"></path><path d="M6.5 9h5M9 6.5v5"></path></svg>
-            </span>
+        <div class="gn-stat gn-stat-coins">
+            <div class="gn-stat-coins-value">
+                <span class="gn-coin-face" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="6"></circle><path d="M9.5 10.5h.01M14.5 10.5h.01"></path><path d="M9.5 13.6c.7 1 1.6 1.5 2.5 1.5s1.8-.5 2.5-1.5"></path></svg>
+                </span>
+                <span class="gn-stat-value is-blue"><%: DR_UserInfo["Coins"] %></span>
+            </div>
             <div class="gn-stat-label">العملات</div>
-            <div class="gn-stat-value is-blue"><%: DR_UserInfo["Coins"] %></div>
         </div>
-        <div class="gn-stat">
-            <span class="gn-stat-icon" style="background:#FFF0EF;color:#B93A32;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 16.5 6.8 19.2l1-5.8L3.5 9.2l5.9-.9z"></path></svg>
-            </span>
-            <div class="gn-stat-label">النقاط</div>
-            <div class="gn-stat-value is-red"><%: DR_UserInfo["Points"] %></div>
+    </div>
+
+    <div class="gn-rank-card">
+        <span class="gn-rank-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 6H4v2a3 3 0 0 0 3 3"></path><path d="M17 6h3v2a3 3 0 0 1-3 3"></path></svg>
+        </span>
+        <div class="gn-rank-body">
+            <div class="gn-rank-label">ترتيبك</div>
+            <div class="gn-rank-name"><span dir="ltr">#<%= ui_RankPosition %></span> <span class="gn-rank-total"><%: ui_RankTotal %></span></div>
+            <div class="gn-rank-track"><div class="gn-rank-fill" style="width:<%= ui_RankProgress %>%;"></div></div>
+            <div class="gn-rank-next"><%: ui_RankNextText %></div>
         </div>
     </div>
 
