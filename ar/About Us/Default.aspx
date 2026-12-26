@@ -16,17 +16,19 @@
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="Body2" Runat="Server">
 
-<div class="gn-wrap" data-pagetitle="احنا مين">
+<div class="gn-wrap gn-about" data-pagetitle="احنا مين">
 
-    <div class="gn-article-hero" style="min-height:170px">
+    <div class="gn-article-hero">
         <img src="../../CONFIG/_/About-Us/BG.jpg" alt="جوايا نور" />
         <div class="gn-article-hero-body">
+            <span class="gn-about-tag">جوايا نور</span>
             <h1>من نحن</h1>
-            <p>جوايا نور - خدمة مدارس الأحد</p>
+            <p>خدمة مدارس الأحد</p>
         </div>
     </div>
 
-    <div class="gn-card gn-article" style="margin-top:16px">
+    <div class="gn-card gn-about-card">
+        <h2 class="gn-sec-title gn-about-title">رسالتنا</h2>
         <p>في عالم أصبح فيه المحتوى سهل الوصول إليه أصبح في نفس الوقت من الصعب الوصول إلى محتوى هادف. لذا حرصنا في ابلكيشن جوايا نور أن نقدم لأطفالنا محتوى يرشدهم ليسكن نور المسيح بداخلهم لا ظلام العالم المحيط.</p>
         <p>أبلكيشن جوايا نور ساهم في تقديم كل ما يهم ويبني الطفل المسيحي العربي، ويقدم محتوى جديد وجذاب للأطفال.. مسلسلات وبرامج وترانيم وفوازير وخلوات ودراسات وأكثر من هذا بكثير.</p>
         <p>ابلكيشن جوايا نور هو جزء من خدمة الطفل في لجنة مدارس الأحد بجمعيات خلاص النفوس بمصر، ليكون الكل لمجد الله.</p>
