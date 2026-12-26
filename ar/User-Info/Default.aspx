@@ -92,6 +92,40 @@
     if (Basic.isNULL(DR_UserInfo))
     {
     %>
+    <div class="gn-role-picker">
+        <div class="gn-role-picker-title">اختار نوع الحساب</div>
+        <div class="gn-grid gn-role-grid">
+            <button type="button" class="gn-role-card" data-gn-panel="gnTeacherPanel" aria-pressed="false">
+                <span class="gn-role-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                </span>
+                <span class="gn-role-name">معلّم</span>
+                <span class="gn-role-desc">متابعة الأطفال من لوحة الإدارة</span>
+            </button>
+            <button type="button" class="gn-role-card" data-gn-panel="gnKidPanel" aria-pressed="false">
+                <span class="gn-role-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"></circle><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path></svg>
+                </span>
+                <span class="gn-role-name">طفل</span>
+                <span class="gn-role-desc">سجّل بياناتك وانضم لينا</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="gnTeacherPanel" class="gn-role-panel" hidden>
+    <div class="gn-card gn-teacher-note">
+        <span class="gn-teacher-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+        </span>
+        <div class="gn-teacher-note-body">
+            <div class="gn-teacher-note-title">أهلاً بيك مدرس مدارس الأحد 👋</div>
+            <p class="gn-teacher-note-text"> تقدر تتابع تقدّم ونتائج الأطفال من لوحة الإدارة.</p>
+            <a href='<%= ResolveUrl("~/CP/") %>' class="gn-btn">دخول لوحة الإدارة لمتابعة الأطفال</a>
+        </div>
+    </div>
+    </div>
+
+    <div id="gnKidPanel" class="gn-role-panel" hidden>
     <form action="../../Control/User/Info/Default.aspx" method="post" id="commentform" class="gn-profile-form" >
 
         <input type="hidden" name="retLogin" value='<%= Basic.f_URL_removeParam(Request.RawUrl,"retURL") %>'/>
@@ -199,6 +233,41 @@
         </script>
 
     </form>
+    </div>
+
+    <script>
+        (function () {
+            var cards = document.querySelectorAll('.gn-role-card');
+            var panels = document.querySelectorAll('.gn-role-panel');
+
+            function showPanel(panelId) {
+                cards.forEach(function (card) {
+                    var isActive = card.getAttribute('data-gn-panel') === panelId;
+                    card.classList.toggle('is-active', isActive);
+                    card.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+                panels.forEach(function (panel) {
+                    panel.hidden = panel.id !== panelId;
+                });
+            }
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    var panelId = card.getAttribute('data-gn-panel');
+                    showPanel(panelId);
+                    var panel = document.getElementById(panelId);
+                    if (panel) {
+                        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+            });
+
+            // Keep the kid form visible if the sign-up came back with an error/status.
+            if (<%= !string.IsNullOrEmpty(Request.Params["infoStatus"]) ? "true" : "false" %>) {
+                showPanel('gnKidPanel');
+            }
+        })();
+    </script>
     <%
         }
     %>

@@ -1013,6 +1013,142 @@ body.gn-app-mode {
     margin-top: 8px;
 }
 
+/* Friendly teacher note when the child is not logged in */
+.gn-teacher-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--gn-bg-warm);
+    border-color: #F8E3A3;
+    text-align: right;
+}
+
+.gn-teacher-note-icon {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #F8E3A3;
+    color: var(--gn-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .gn-teacher-note-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+.gn-teacher-note-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.gn-teacher-note-title {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--gn-navy);
+    margin-bottom: 4px;
+}
+
+.gn-teacher-note-text {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--gn-muted);
+}
+
+/* Role picker (teacher / kid) for visitors who are not logged in */
+.gn-role-grid {
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.gn-role-picker-title {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--gn-navy);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.gn-role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 152px;
+    padding: 16px 12px;
+    background: #fff;
+    border: 2px solid var(--gn-line);
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(25, 45, 75, 0.05);
+    color: var(--gn-navy);
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease, transform .12s ease, box-shadow .18s ease;
+}
+
+    .gn-role-card:hover {
+        border-color: var(--gn-blue);
+        transform: translateY(-2px);
+    }
+
+    .gn-role-card:active {
+        transform: translateY(0);
+    }
+
+    .gn-role-card.is-active {
+        border-color: var(--gn-blue);
+        background: #EEF5FB;
+        box-shadow: 0 0 0 3px rgba(31, 90, 140, .14);
+    }
+
+.gn-role-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--gn-soft);
+    color: var(--gn-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .gn-role-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+.gn-role-name {
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--gn-navy);
+}
+
+.gn-role-desc {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--gn-muted);
+}
+
+.gn-role-panel {
+    margin-top: 14px;
+}
+
+    .gn-role-panel[hidden] {
+        display: none !important;
+    }
+
 .gn-stat-row {
     display: flex;
     gap: 12px;
@@ -3077,6 +3213,7 @@ body.gn-app-mode {
     body.gn-app-mode {
         background: linear-gradient(180deg, #EAF2FB 0%, #F5F9FF 45%, #FFF9EA 100%) !important;
     }
+    .gn-role-grid { max-width: 440px; gap: 14px; }
 }
 
 @media (min-width: 900px) {
@@ -3122,6 +3259,14 @@ body.gn-app-mode {
     .gn-grid.gn-cats-grid { grid-template-columns: none; gap: 18px; }
     .gn-auth { min-height: calc(100vh - 220px); max-width: 560px; margin: 0 auto; justify-content: center; }
     .gn-profile-hero { border-radius: 0 0 36px 36px; }
+    /* role picker stays two centered, roomy cards on desktop */
+    .gn-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 520px; }
+    .gn-role-picker-title { font-size: 22px; margin-bottom: 16px; }
+    .gn-role-card { min-height: 196px; padding: 24px 18px; border-radius: 26px; }
+    .gn-role-icon { width: 66px; height: 66px; }
+    .gn-role-icon svg { width: 32px; height: 32px; }
+    .gn-role-name { font-size: 22px; }
+    .gn-role-desc { font-size: 15px; }
 }
 
 
