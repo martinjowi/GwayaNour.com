@@ -1057,38 +1057,6 @@ body.gn-app-mode {
     .gn-stat-value.is-red { color: var(--gn-red); }
     .gn-stat-value.is-blue { color: var(--gn-blue); }
 
-.gn-stat-coins {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    text-align: right;
-}
-
-.gn-stat-coins-value {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.gn-coin-face {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--gn-soft);
-    color: #8A6A00;
-    border: 2px solid var(--gn-yellow);
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-    .gn-coin-face svg {
-        width: 26px;
-        height: 26px;
-    }
-
 .gn-rank-card {
     background: #fff;
     border: 2px solid var(--gn-line);
@@ -1144,6 +1112,16 @@ body.gn-app-mode {
     font-size: 13px;
     color: var(--gn-muted);
     margin-right: 6px;
+}
+
+.gn-coins-card {
+    margin-top: 0;
+}
+
+.gn-coins-value {
+    color: var(--gn-blue);
+    direction: ltr;
+    text-align: right;
 }
 
 .gn-rank-track {

@@ -28,15 +28,13 @@
         if (!Basic.isNULL(DR_UserInfo))
         {
     %>
-    <div class="gn-stat-row">
-        <div class="gn-stat gn-stat-coins">
-            <div class="gn-stat-coins-value">
-                <span class="gn-coin-face" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="6"></circle><path d="M9.5 10.5h.01M14.5 10.5h.01"></path><path d="M9.5 13.6c.7 1 1.6 1.5 2.5 1.5s1.8-.5 2.5-1.5"></path></svg>
-                </span>
-                <span class="gn-stat-value is-blue"><%: DR_UserInfo["Coins"] %></span>
-            </div>
-            <div class="gn-stat-label">العملات</div>
+    <div class="gn-rank-card gn-coins-card">
+        <span class="gn-rank-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="6"></circle><path d="M9.5 10.5h.01M14.5 10.5h.01"></path><path d="M9.5 13.6c.7 1 1.6 1.5 2.5 1.5s1.8-.5 2.5-1.5"></path></svg>
+        </span>
+        <div class="gn-rank-body">
+            <div class="gn-rank-label">العملات</div>
+            <div class="gn-rank-name gn-coins-value"><%: DR_UserInfo["Coins"] %></div>
         </div>
     </div>
 
