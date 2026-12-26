@@ -188,12 +188,64 @@
         document.addEventListener("DOMContentLoaded", function () { setTimeout(hideLoaderModern, 1700); });
     }
 
+    /* Full category hierarchy inside the drawer, using the legacy published menu HTML. */
+    function initDrawerCategories() {
+        var root = document.getElementById("gnDrawerCats");
+        if (!root || root.getAttribute("data-gn-cats-ready")) { return; }
+        root.setAttribute("data-gn-cats-ready", "1");
+
+        var items = root.querySelectorAll("li");
+        for (var i = 0; i < items.length; i++) {
+            var li = items[i];
+            var link = null;
+            var sub = null;
+            for (var j = 0; j < li.children.length; j++) {
+                var child = li.children[j];
+                if (child.tagName === "A" && !link) { link = child; }
+                else if (child.tagName === "UL" && child.classList.contains("sub-menu")) { sub = child; }
+            }
+            if (!link) { continue; }
+
+            var row = document.createElement("div");
+            row.className = "gn-cat-row";
+            li.insertBefore(row, link);
+            row.appendChild(link);
+
+            if (sub) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "gn-cat-toggle";
+                btn.setAttribute("aria-label", "عرض أو إخفاء الأقسام الفرعية");
+                btn.setAttribute("aria-expanded", "false");
+                btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>';
+                row.appendChild(btn);
+
+                // Keep the path to the currently viewed category / article expanded.
+                if (li.classList.contains("is-current") || li.querySelector(".is-current")) {
+                    li.classList.add("is-expanded");
+                    btn.setAttribute("aria-expanded", "true");
+                }
+            }
+        }
+    }
+
+    function toggleCategoryItem(li) {
+        if (!li) { return; }
+        var on = li.classList.toggle("is-expanded");
+        var btn = li.querySelector(":scope > .gn-cat-row > .gn-cat-toggle");
+        if (!btn) {
+            btn = li.querySelector(".gn-cat-row > .gn-cat-toggle");
+        }
+        if (btn) { btn.setAttribute("aria-expanded", on ? "true" : "false"); }
+    }
+
     /* Runs on first load and again after the legacy ajax page swap. */
     function init() {
         if (!document.querySelector(".gn-app")) { return; }
         document.body.classList.add("gn-app-mode");
         initProgress();
         initCoverDots();
+        initDrawerCategories();
         initToasts();
         scheduleLoaderFallback();
     }
@@ -221,6 +273,34 @@
         if (closest(e.target, "#gnDrawerClose")) {
             closeDrawer();
             return;
+        }
+
+        var catGroupBtn = closest(e.target, "[data-gn-cat-group]");
+        if (catGroupBtn) {
+            var group = document.getElementById(catGroupBtn.getAttribute("data-gn-cat-group"));
+            if (group) {
+                var expanded = group.classList.toggle("is-expanded");
+                catGroupBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+            }
+            return;
+        }
+
+        var catToggle = closest(e.target, ".gn-cat-toggle");
+        if (catToggle) {
+            toggleCategoryItem(closest(catToggle, ".gn-drawer-cats li"));
+            return;
+        }
+
+        // Non-clickable parent categories expand their children instead of navigating.
+        var catLink = closest(e.target, ".gn-drawer-cats .gn-cat-row > a");
+        if (catLink && !catLink.getAttribute("href")) {
+            e.preventDefault();
+            toggleCategoryItem(closest(catLink, ".gn-drawer-cats li"));
+            return;
+        }
+
+        if (closest(e.target, ".gn-drawer-nav a")) {
+            closeDrawer();
         }
 
         var drawer = document.getElementById("gnDrawer");

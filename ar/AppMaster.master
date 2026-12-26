@@ -48,9 +48,21 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
                         الرئيسية
                     </a>
-                    <a href='<%= ResolveUrl("~/ar/Categories/") %>'>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
-                        الأقسام
+                    <div class="gn-drawer-group" id="gnDrawerCatGroup">
+                        <div class="gn-drawer-group-head">
+                            <a href='<%= ResolveUrl("~/ar/Categories/") %>' class="<%= var_IsCategories ? "is-active" : "" %>">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
+                                الأقسام
+                            </a>
+                            <button type="button" class="gn-drawer-expand" data-gn-cat-group="gnDrawerCatGroup" aria-label="عرض أو إخفاء الأقسام الفرعية" aria-expanded="false">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                            </button>
+                        </div>
+                        <ul class="gn-drawer-cats" id="gnDrawerCats"><%= str_Menu_Upper %></ul>
+                    </div>
+                    <a href='<%= ResolveUrl("~/ar/About Us/") %>' class="<%= var_IsAbout ? "is-active" : "" %>">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                        احنا مين
                     </a>
                     <a href='<%= ResolveUrl("~/ar/User-Info/") %>' class="<%= var_IsAccount ? "is-active" : "" %>">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
