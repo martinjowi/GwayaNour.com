@@ -527,6 +527,7 @@ Don't show this message again </a>
 </main>
 
 <!-- ===== bottom navigation ===== -->
+<!--
 <nav class="gn-bottomnav cp-bottomnav" aria-label="<%= T("Quick navigation", "تنقل سريع") %>">
     <a class="gn-nav-item <%= Request.Path.ToLowerInvariant().Contains("/home/") ? "is-active" : "" %>" href="<%= ResolveUrl("~/CP/en/Home/") %>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon("home") %></svg>
@@ -543,6 +544,7 @@ Don't show this message again </a>
         <span><%= T("Password", "كلمة المرور") %></span>
     </a>
 </nav>
+-->
 
 </div>
 

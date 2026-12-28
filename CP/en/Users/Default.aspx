@@ -167,17 +167,6 @@
                     </div>
                     </div>
 
-                    <div class="caption product-list-0311-cntnt">
-                    <div class="sub">
-                    <table border=0 cellpadding=0 cellspacing=0>
-                    <tr>
-                    <td><i class="material-icons">email</i></td>
-                    <td><asp:Label id="lbl_Email" runat="server" Text='<%# DataBinder.Eval(Container.DataItem,"Email") %>' ></asp:Label></td>
-                    </tr>
-                    </table>
-                    </div>
-                    </div>
-
                     <div class="caption product-list-0311-cntnt" style='<%# DataBinder.Eval(Container.DataItem,"Register_On")!=Convert.DBNull?"":"display:none;" %>'>
                     <div class="sub">
                     <table border=0 cellpadding=0 cellspacing=0>
