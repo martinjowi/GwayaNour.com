@@ -210,13 +210,16 @@
                 }
             %>
 
-            <button class="gn-btn" type="submit">احفظ بياناتي</button>
+            <button class="gn-btn" type="submit">انشاء حساب جديد</button>
 
             <%
                 if (Basic.isNULL(DR_UserInfo))
                 {
             %>
-            <a href='../Login/<%= Request.Url.Query %>' class="gn-btn gn-btn-outline" style="margin-top:10px;">سجل الدخول</a>
+            <div class="gn-auth-alt">
+                <span>لديك حساب؟</span>
+                <a href='../Login/<%= Request.Url.Query %>' class="gn-btn gn-btn-outline gn-btn-sm">سجل الدخول</a>
+            </div>
             <%
                 }
             %>

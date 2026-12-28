@@ -220,6 +220,15 @@ body.gn-app-mode {
         height: 22px;
     }
 
+    a.gn-avatar {
+        transition: background .18s ease, box-shadow .18s ease;
+    }
+
+        a.gn-avatar:hover {
+            background: #FFED99;
+            box-shadow: 0 6px 14px rgba(14, 42, 71, .16);
+        }
+
 .gn-menu-btn {
     position: relative;
     width: 46px;
@@ -945,6 +954,21 @@ body.gn-app-mode {
     border: 1px solid #e1e7ef;
     color: #526174;
 }
+
+/* "لديك حساب؟" link — same small outline pill as the login page's "ليس لديك حساب؟" */
+.gn-profile-form .gn-auth-alt {
+    margin-top: 26px;
+}
+
+    .gn-profile-form .gn-auth-alt .gn-btn {
+        width: auto;
+        min-height: 40px;
+        margin-top: 0;
+        border: 2px solid var(--gn-blue);
+        border-radius: 20px;
+        color: var(--gn-blue);
+        text-decoration: none;
+    }
 
 .gn-profile-form .gn-alert {
     margin: 14px 0;
