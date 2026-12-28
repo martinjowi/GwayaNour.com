@@ -105,15 +105,15 @@ public partial class CP_UsersCoinsUpdates_Default : BASE_AdminPage
         {
             if (c.FindControl("btn_X") != null)
             {
-                ((LinkButton)c.FindControl("btn_X")).Attributes["onclick"] = "javascript:return confirm('Confiem Deletion');";
+                ((LinkButton)c.FindControl("btn_X")).Attributes["onclick"] = "javascript:return confirm('هل تريد حذف هذا العنصر؟');";
             }
             if (c.FindControl("btn_Update_Accept") != null)
             {
-                ((LinkButton)c.FindControl("btn_Update_Accept")).Attributes["onclick"] = "javascript:return confirm('Confiem Approve Updates');";
+                ((LinkButton)c.FindControl("btn_Update_Accept")).Attributes["onclick"] = "javascript:return confirm('هل تريد الموافقة على التحديثات؟');";
             }
             if (c.FindControl("btn_Update_Decline") != null)
             {
-                ((LinkButton)c.FindControl("btn_Update_Decline")).Attributes["onclick"] = "javascript:return confirm('Confiem Decline Updates');";
+                ((LinkButton)c.FindControl("btn_Update_Decline")).Attributes["onclick"] = "javascript:return confirm('هل تريد رفض التحديثات؟');";
             }
         }
         #endregion

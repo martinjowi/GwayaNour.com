@@ -1,7 +1,7 @@
 ﻿<%@ Master Language="C#" MasterPageFile="~/cp/MasterPage.master" AutoEventWireup="true" CodeFile="../Code/MasterPage.master.cs" Inherits="MasterPage" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
-    <title>Administration</title>
+    <title><%= CP_IsArabic ? "إدارة المستخدمين" : "Administration" %></title>
     <link href="../CSS/extra.css" type="text/css" rel="stylesheet" media="screen"/>
 <asp:ContentPlaceHolder id="head" runat="server"></asp:ContentPlaceHolder>
 </asp:Content>
@@ -11,14 +11,15 @@
     foreach (CP_AppMenuNode group in CP_AppMenu.GetGroups(config_AdminsPrivileges))
     {
         string groupId = "cpDrawer_" + group.Key;
+        string groupTitle = CP_AppMenu.LocalTitle(group, CP_IsArabic);
 %>
 <div class="gn-drawer-group cp-drawer-group is-expanded" id="<%= groupId %>">
     <div class="gn-drawer-group-head">
         <span class="cp-drawer-group-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon(group.Icon) %></svg>
-            <%= group.Title %>
+            <%= groupTitle %>
         </span>
-        <button type="button" class="gn-drawer-expand" data-gn-cat-group="<%= groupId %>" aria-label="Show or hide <%= group.Title %> items" aria-expanded="true">
+        <button type="button" class="gn-drawer-expand" data-gn-cat-group="<%= groupId %>" aria-label="<%= T("Show or hide", "إظهار أو إخفاء") %> <%= groupTitle %>" aria-expanded="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
         </button>
     </div>
@@ -29,7 +30,7 @@
         %>
         <a href="<%= ResolveUrl(item.Url) %>" class="<%= CP_AppMenu.IsActive(item.Url, Request.Path) ? "is-active" : "" %>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon(item.Icon) %></svg>
-            <%= item.Title %>
+            <%= CP_AppMenu.LocalTitle(item, CP_IsArabic) %>
         </a>
         <%
             }
@@ -47,13 +48,13 @@
     foreach (CP_AppMenuNode group in CP_AppMenu.GetGroups(config_AdminsPrivileges))
     {
 %>
-<li><a class="children"><%= group.Title %></a>
+<li><a class="children"><%= CP_AppMenu.LocalTitle(group, CP_IsArabic) %></a>
     <ul>
         <%
             foreach (CP_AppMenuNode item in group.Children)
             {
         %>
-    <li><a href="<%= ResolveUrl(item.Url) %>"><%= item.Title %></a></li>
+    <li><a href="<%= ResolveUrl(item.Url) %>"><%= CP_AppMenu.LocalTitle(item, CP_IsArabic) %></a></li>
         <%
             }
         %>
@@ -70,13 +71,13 @@
     foreach (CP_AppMenuNode group in CP_AppMenu.GetGroups(config_AdminsPrivileges))
     {
 %>
-<li><a class="children"><%= group.Title %></a>
+<li><a class="children"><%= CP_AppMenu.LocalTitle(group, CP_IsArabic) %></a>
     <ul>
         <%
             foreach (CP_AppMenuNode item in group.Children)
             {
         %>
-    <li><a href="<%= ResolveUrl(item.Url) %>"><%= item.Title %></a></li>
+    <li><a href="<%= ResolveUrl(item.Url) %>"><%= CP_AppMenu.LocalTitle(item, CP_IsArabic) %></a></li>
         <%
             }
         %>

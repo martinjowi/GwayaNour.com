@@ -11,6 +11,11 @@ body.cp-app-mode {
     color: var(--gn-navy);
 }
 
+    body.cp-app-mode.cp-arabic {
+        direction: rtl !important;
+        text-align: right;
+    }
+
     /* Hide legacy OpenCart-derived chrome; keep its content placeholders alive. */
     body.cp-app-mode #page {
         min-height: 0;
@@ -50,6 +55,11 @@ body.cp-app-mode {
     overflow: visible;
     box-shadow: 0 0 60px rgba(14, 42, 71, .06);
 }
+
+    .gn-app.cp-app.cp-arabic {
+        direction: rtl;
+        text-align: right;
+    }
 
     .gn-app.cp-app .gn-screen {
         overflow: visible;
@@ -928,3 +938,268 @@ body.cp-app-mode {
         flex-basis: 100%;
     }
 }
+
+/* ============================================================
+   User list cards — AI-References/USER-LIST-admin page.html
+   Identity + reward chip on top, 5-stat grid below, contacts
+   and all original per-row action buttons underneath.
+   ============================================================ */
+.gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0 !important;
+    padding: 14px;
+    border: 2px solid #E3ECF5;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(31, 90, 140, .05);
+}
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-identity {
+        min-width: 0;
+    }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-head .name {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            text-align: right;
+            color: var(--gn-navy);
+        }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-head .name a,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-head .name a:hover {
+                color: var(--gn-navy) !important;
+                font-weight: 800;
+            }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-head .name .material-icons {
+                font-size: 20px;
+                line-height: 1;
+                color: var(--gn-blue);
+            }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-id {
+            margin-top: 2px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #3F5B78;
+            direction: ltr;
+            text-align: right;
+        }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-id table,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-id tbody,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-id tr,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-id td {
+                display: inline;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                font-size: inherit;
+            }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-id td + td {
+                padding-left: 4px;
+            }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-reward {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 20px;
+        background: var(--gn-yellow);
+        color: var(--gn-navy) !important;
+        font-family: Tajawal, "Segoe UI", sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        text-decoration: none;
+        flex: none;
+        box-shadow: 0 4px 10px rgba(250, 204, 21, .28);
+        transition: background .15s ease, transform .15s ease;
+    }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-reward:hover {
+            background: #ffd83a;
+            color: var(--gn-navy) !important;
+            transform: translateY(-1px);
+        }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 8px 10px;
+            border-radius: 14px;
+            background: #F5F8FC;
+            text-align: center;
+        }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-label {
+                font-size: 12px;
+                font-weight: 700;
+                color: #3F5B78;
+            }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-value,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-value a,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-value a:hover {
+                font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+                font-weight: 800;
+                font-size: 20px;
+                line-height: 1.2;
+                color: var(--gn-blue) !important;
+                text-decoration: none;
+            }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .list-inLine-Link {
+                display: inline-block;
+                padding: 0;
+                border-radius: 0;
+                background: transparent;
+                color: var(--gn-blue) !important;
+                font-size: inherit;
+                font-weight: inherit;
+            }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption {
+            flex: 1 1 180px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px !important;
+            border: 0 !important;
+            border-radius: 12px;
+            background: #F5F8FC;
+            color: var(--gn-muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption .sub {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                width: 100%;
+            }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption table,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption tbody,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption tr,
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption td {
+                display: inline;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                vertical-align: middle;
+                font-size: inherit;
+            }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption .material-icons {
+                font-size: 18px;
+                line-height: 1;
+            }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .listControls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 10px 0 0 !important;
+        border-top: 1px solid #E3ECF5;
+    }
+
+@media (max-width: 520px) {
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ============================================================
+   Arabic RTL mode (Users menu group: shell + page content)
+   ============================================================ */
+.gn-app.cp-app.cp-arabic .gn-drawer-panel {
+    left: auto;
+    right: 0;
+    box-shadow: -10px 0 30px rgba(14, 42, 71, .25);
+    animation: cpDrawerSlideInRtl .22s ease;
+}
+
+@keyframes cpDrawerSlideInRtl {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+    .gn-app.cp-app.cp-arabic .cp-drawer-sub {
+        margin: 2px 10px 4px 0;
+        padding-left: 0;
+        padding-right: 12px;
+        border-left: 0;
+        border-right: 2px solid var(--gn-line);
+    }
+
+    .gn-app.cp-app.cp-arabic .cp-page-head-kicker {
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .breadcrumb li + li::before {
+        content: "/";
+        margin-left: 8px;
+        margin-right: 0;
+    }
+
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .breadcrumb .material-icons {
+        margin-left: 2px;
+    }
+
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .field-label {
+        text-align: right !important;
+    }
+
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .form-control {
+        text-align: right;
+    }
+
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .input-group.date .form-control {
+        border-radius: 0 18px 18px 0;
+    }
+
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .input-group-btn .btn {
+        border-left: 2px solid var(--gn-blue);
+        border-right: 0;
+        border-radius: 18px 0 0 18px;
+    }
+
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption .sub,
+    .gn-app.cp-app.cp-arabic.cp-users-theme .cp-page-body .product-layout .product-thumb .caption .name {
+        text-align: right;
+    }

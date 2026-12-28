@@ -11,20 +11,34 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
     public string config_Lang_Symb = "en";
     public bool[] config_AdminsPrivileges;
 
+    /// <summary>The four Users-group pages are Arabic-only (RTL shell + Arabic content).</summary>
+    public bool CP_IsArabic
+    {
+        get
+        {
+            string path = (Request.Path ?? "").ToLowerInvariant();
+            return path.Contains("/users/")
+                || path.Contains("/users-articles/")
+                || path.Contains("/users-quizzes/")
+                || path.Contains("/users-coinsupdates/");
+        }
+    }
+
+    public string CP_HtmlDir { get { return CP_IsArabic ? "rtl" : "ltr"; } }
+    public string CP_HtmlLang { get { return CP_IsArabic ? "ar" : "en"; } }
+
+    public string T(string english, string arabic)
+    {
+        return CP_IsArabic ? arabic : english;
+    }
+
     /// <summary>Extra shell class used to scope page-level UI theme rolls out by section.</summary>
     public string CP_AppThemeClass
     {
         get
         {
-            string path = (Request.Path ?? "").ToLowerInvariant();
-            if (path.Contains("/users/")
-                || path.Contains("/users-articles/")
-                || path.Contains("/users-quizzes/")
-                || path.Contains("/users-coinsupdates/"))
-            {
-                return "cp-users-theme";
-            }
-            return "";
+            if (!CP_IsArabic) { return ""; }
+            return "cp-users-theme cp-arabic";
         }
     }
 
@@ -38,16 +52,23 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
         get
         {
             CP_AppMenuNode current = CP_CurrentNode;
-            if (current == null) { return "Administration"; }
-            List<CP_AppMenuNode> groups = CP_AppMenu.GetGroups(config_AdminsPrivileges);
-            for (int i = 0; i < groups.Count; i++)
+            if (current != null)
             {
-                for (int j = 0; j < groups[i].Children.Count; j++)
+                List<CP_AppMenuNode> groups = CP_AppMenu.GetGroups(config_AdminsPrivileges);
+                for (int i = 0; i < groups.Count; i++)
                 {
-                    if (groups[i].Children[j].Key == current.Key) { return groups[i].Title; }
+                    for (int j = 0; j < groups[i].Children.Count; j++)
+                    {
+                        if (groups[i].Children[j].Key == current.Key)
+                        {
+                            return CP_AppMenu.LocalTitle(groups[i], CP_IsArabic);
+                        }
+                    }
                 }
             }
-            return "Administration";
+            return (Request.Path ?? "").ToLowerInvariant().Contains("/home/")
+                ? T("Home", "الرئيسية")
+                : T("Administration", "الإدارة");
         }
     }
 
@@ -58,7 +79,7 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
             List<CP_AppMenuNode> groups = CP_AppMenu.GetGroups(config_AdminsPrivileges);
             for (int i = 0; i < groups.Count; i++)
             {
-                if (groups[i].Key == "Users") { return true; }
+                if (groups[i].Key == "users") { return true; }
             }
             return false;
         }
@@ -78,8 +99,10 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
         get
         {
             CP_AppMenuNode current = CP_CurrentNode;
-            if (current != null) { return current.Title; }
-            return (Request.Path ?? "").ToLowerInvariant().Contains("/home/") ? "Home" : "Administration";
+            if (current != null) { return CP_AppMenu.LocalTitle(current, CP_IsArabic); }
+            return (Request.Path ?? "").ToLowerInvariant().Contains("/home/")
+                ? T("Home", "الرئيسية")
+                : T("Administration", "الإدارة");
         }
     }
 
@@ -88,6 +111,9 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
         Basic ref_Basic=new Basic();
         DataSet DS;
         config_AdminsPrivileges = (bool[])Session["config_AdminsPrivileges"];
+
+        btn_LogOut.Attributes["title"] = T("Log out", "تسجيل الخروج");
+        btn_LogOut.Attributes["aria-label"] = T("Log out", "تسجيل الخروج");
 
         if (!Page.IsPostBack)
         {

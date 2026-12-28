@@ -6,8 +6,8 @@
 
 <ul class="breadcrumb">
 <li style="vertical-align:middle;"><a href="../Home/"><i class="material-icons">home</i></a></li>
-<li><a>Users</a></li>
-<li><a>Articles</a></li>
+<li><a>المستخدمون</a></li>
+<li><a>المقالات التي تمت زيارتها</a></li>
 </ul>
 <div class="row">
 <div class="col-sm-12 ui-Search">
@@ -18,24 +18,24 @@
 <fieldset class="List-Search">
 
 <div class="form-group">
-<label class="col-sm-2 control-label field-label" for="input-firstname">User [ID]:</label>
+<label class="col-sm-2 control-label field-label" for="input-firstname">المستخدم [الكود]:</label>
 <div class="col-sm-10 field-input-div">
-<asp:TextBox ID="txt_srch_User_ID" runat="server" placeholder="User ID"  CssClass="form-control"></asp:TextBox>
+<asp:TextBox ID="txt_srch_User_ID" runat="server" placeholder="كود المستخدم"  CssClass="form-control"></asp:TextBox>
 </div>
 </div>
 
 <div class="form-group">
-<label class="col-sm-2 control-label field-label" for="input-firstname">Article:</label>
+<label class="col-sm-2 control-label field-label" for="input-firstname">المقال:</label>
 <div class="col-sm-10 field-input-div">
-<asp:TextBox ID="txt_srch_Article_ID" runat="server" placeholder="Article ID"  CssClass="form-control"></asp:TextBox>
+<asp:TextBox ID="txt_srch_Article_ID" runat="server" placeholder="كود المقال"  CssClass="form-control"></asp:TextBox>
 </div>
 </div>
 
 <div class="form-group">
-<label class="col-sm-2 control-label field-label" for="input-firstname">From:</label>
+<label class="col-sm-2 control-label field-label" for="input-firstname">من:</label>
 <div class="col-sm-10 field-input-div required">
 <div class="input-group date">
-<asp:TextBox ID="txt_srch_From_On" runat="server" name="date_ordered" value="" placeholder="From On" data-date-format="DD MMM YYYY" class="form-control" style="width:99%; direction:ltr;"></asp:TextBox>
+<asp:TextBox ID="txt_srch_From_On" runat="server" name="date_ordered" value="" placeholder="من تاريخ" data-date-format="DD MMM YYYY" class="form-control" style="width:99%; direction:ltr;"></asp:TextBox>
 <span class="input-group-btn">
 <button type="button" class="btn btn-default product-btn"><i class="material-icons">today</i></button>
 </span>
@@ -44,10 +44,10 @@
 </div>
 
 <div class="form-group">
-<label class="col-sm-2 control-label field-label" for="input-firstname">To:</label>
+<label class="col-sm-2 control-label field-label" for="input-firstname">إلى:</label>
 <div class="col-sm-10 field-input-div required">
 <div class="input-group date">
-<asp:TextBox ID="txt_srch_To_On" runat="server" name="date_ordered" value="" placeholder="To On" data-date-format="DD MMM YYYY" class="form-control" style="width:99%; direction:ltr;"></asp:TextBox>
+<asp:TextBox ID="txt_srch_To_On" runat="server" name="date_ordered" value="" placeholder="إلى تاريخ" data-date-format="DD MMM YYYY" class="form-control" style="width:99%; direction:ltr;"></asp:TextBox>
 <span class="input-group-btn">
 <button type="button" class="btn btn-default product-btn"><i class="material-icons">today</i></button>
 </span>
@@ -61,7 +61,7 @@
 <asp:LinkButton ID="btn_Search" runat="server" CssClass="btn btn-primary" 
         onclick="btn_Search_Click"><i class="material-icons">search</i></asp:LinkButton>
 <a class="btn btn-primary filter-btn-Cancel" 
-        onclick="f_ListSearch_Hide()" data-toggle='tooltip' data-original-title='Close search' title='Close search'><i class="material-icons">close</i></a>
+        onclick="f_ListSearch_Hide()" data-toggle='tooltip' data-original-title='إغلاق البحث' title='إغلاق البحث'><i class="material-icons">close</i></a>
 </div>
 
 </div>
@@ -71,20 +71,20 @@
 
 
 <div id="ui_err_DeleteFailed" runat=server visible=false class="row">
-<div class="col-sm-12 msg-error">Item Can't be Deleted, It is related to other data</div>
+<div class="col-sm-12 msg-error">لا يمكن حذف هذا العنصر لارتباطه ببيانات أخرى</div>
 </div>
 
 
 
 <div class="product-filter clearfix">
     <a id="btn_ShowSearch" class="product-btn-add product-btn-new btn-search" data-toggle="tooltip" 
-        title="Search" style="display:none;" onclick="f_ListSearch_Show();"><i class="material-icons">search</i></a>
+        title="بحث" style="display:none;" onclick="f_ListSearch_Show();"><i class="material-icons">search</i></a>
     <a id="btn_Print" class="product-btn-add product-btn-new btn-search" data-toggle="tooltip" 
-        title="Print" onclick="f_PrintWindow();"><i class="material-icons">local_printshop</i></a>
+        title="طباعة" onclick="f_PrintWindow();"><i class="material-icons">local_printshop</i></a>
 <div class="product-filter_elem">
 <div class="button-view">
-<button type="button" id="list-view" data-toggle="tooltip" title="Horizontal lines" style="vertical-align:middle;"><i class="material-icons">view_list</i></button>
-<button type="button" id="grid-view" data-toggle="tooltip" title="Table Cells" style="vertical-align:middle;"><i class="material-icons">view_module</i></button>
+<button type="button" id="list-view" data-toggle="tooltip" title="عرض قائمة" style="vertical-align:middle;"><i class="material-icons">view_list</i></button>
+<button type="button" id="grid-view" data-toggle="tooltip" title="عرض شبكة" style="vertical-align:middle;"><i class="material-icons">view_module</i></button>
 </div>
 </div> 
 

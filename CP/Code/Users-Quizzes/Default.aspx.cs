@@ -167,7 +167,7 @@ public partial class CP_UsersQuizzes_Default : BASE_AdminPage
             if (c.FindControl("btn_X") != null)
             {
                 LinkButton lnkB = (LinkButton)c.FindControl("btn_X");
-                lnkB.Attributes["onclick"] = "javascript:return confirm('Confiem Deletion');";
+                lnkB.Attributes["onclick"] = "javascript:return confirm('هل تريد حذف هذا العنصر؟');";
             }
         }
         #endregion

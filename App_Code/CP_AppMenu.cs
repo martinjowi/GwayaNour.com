@@ -6,12 +6,15 @@ using System.Web;
 /// Single source of truth for the English control-panel navigation.
 /// Drawer menu, Home dashboard tiles and legacy sidebar are all built from
 /// these nodes so the role (config_AdminsPrivileges) checks never drift apart.
+/// Arabic Users pages reuse the same tree with localized labels.
 /// </summary>
 public class CP_AppMenuNode
 {
     public string Key;
     public string Title;
+    public string TitleAr;
     public string Description;
+    public string DescriptionAr;
     public string Url;
     public string Icon;
     public bool IsGroup;
@@ -26,22 +29,36 @@ public static class CP_AppMenu
         return Basic.bool_isTrue(privileges[index]);
     }
 
-    private static CP_AppMenuNode Node(string key, string title, string description, string url, string icon)
+    private static CP_AppMenuNode Node(string key, string title, string titleAr, string description, string descriptionAr, string url, string icon)
     {
         CP_AppMenuNode n = new CP_AppMenuNode();
         n.Key = key;
         n.Title = title;
+        n.TitleAr = titleAr;
         n.Description = description;
+        n.DescriptionAr = descriptionAr;
         n.Url = url;
         n.Icon = icon;
         return n;
     }
 
-    private static CP_AppMenuNode Group(string key, string title, string icon)
+    private static CP_AppMenuNode Group(string key, string title, string titleAr, string icon)
     {
-        CP_AppMenuNode n = Node(key, title, "", "", icon);
+        CP_AppMenuNode n = Node(key, title, titleAr, "", "", "", icon);
         n.IsGroup = true;
         return n;
+    }
+
+    public static string LocalTitle(CP_AppMenuNode node, bool arabic)
+    {
+        if (node == null) { return ""; }
+        return arabic && !string.IsNullOrEmpty(node.TitleAr) ? node.TitleAr : node.Title;
+    }
+
+    public static string LocalDescription(CP_AppMenuNode node, bool arabic)
+    {
+        if (node == null) { return ""; }
+        return arabic && !string.IsNullOrEmpty(node.DescriptionAr) ? node.DescriptionAr : node.Description;
     }
 
     public static string Icon(string key)
@@ -100,42 +117,42 @@ public static class CP_AppMenu
 
         if (p1 || p2)
         {
-            CP_AppMenuNode g = Group("settings", "Settings", "settings");
+            CP_AppMenuNode g = Group("settings", "Settings", "الإعدادات", "settings");
             if (p1)
             {
-                g.Children.Add(Node("organizations", "Organizations", "Manage church organizations and branches", "~/CP/en/Organizations/?T=1", "organizations"));
-                g.Children.Add(Node("admins", "Admins", "Manage administrator accounts and access", "~/CP/en/Admins/?T=1", "admins"));
+                g.Children.Add(Node("organizations", "Organizations", "المؤسسات", "Manage church organizations and branches", "إدارة المؤسسات والفروع", "~/CP/en/Organizations/?T=1", "organizations"));
+                g.Children.Add(Node("admins", "Admins", "المدراء", "Manage administrator accounts and access", "إدارة حسابات المدراء والصلاحيات", "~/CP/en/Admins/?T=1", "admins"));
             }
-            g.Children.Add(Node("categories", "Categories", "Organize lessons and content categories", "~/CP/en/Categories/?T=1", "categories"));
+            g.Children.Add(Node("categories", "Categories", "التصنيفات", "Organize lessons and content categories", "تنظيم تصنيفات الدروس والمحتوى", "~/CP/en/Categories/?T=1", "categories"));
             if (p1)
             {
-                g.Children.Add(Node("points", "Points Levels", "Configure points and rank levels", "~/CP/en/Points-Levels/?T=1", "points"));
+                g.Children.Add(Node("points", "Points Levels", "مستويات النقاط", "Configure points and rank levels", "ضبط النقاط ومستويات الترتيب", "~/CP/en/Points-Levels/?T=1", "points"));
             }
             groups.Add(g);
         }
 
         if (p2)
         {
-            CP_AppMenuNode g = Group("content", "Content", "content");
-            g.Children.Add(Node("main", "Main", "Manage home slots and featured content", "~/CP/en/CustomSlots-Articles/", "main"));
-            g.Children.Add(Node("articles", "Articles", "Create and edit lessons and articles", "~/CP/en/Articles/", "articles"));
+            CP_AppMenuNode g = Group("content", "Content", "المحتوى", "content");
+            g.Children.Add(Node("main", "Main", "الواجهة الرئيسية", "Manage home slots and featured content", "إدارة واجهات الصفحة الرئيسية والمحتوى المميز", "~/CP/en/CustomSlots-Articles/", "main"));
+            g.Children.Add(Node("articles", "Articles", "المقالات", "Create and edit lessons and articles", "إنشاء وتعديل الدروس والمقالات", "~/CP/en/Articles/", "articles"));
             groups.Add(g);
         }
 
         if (p3 || p6)
         {
-            CP_AppMenuNode g = Group("users", "Users", "users");
-            g.Children.Add(Node("users-list", "List", "Browse users, coins and activity", "~/CP/en/Users/?T=1", "users-list"));
-            g.Children.Add(Node("users-articles", "Articles Visited", "Review articles opened by users", "~/CP/en/Users-Articles/", "users-articles"));
-            g.Children.Add(Node("users-quizzes", "Quizzes Answers", "Check quiz results and answers", "~/CP/en/Users-Quizzes/", "users-quizzes"));
-            g.Children.Add(Node("users-coins", "Coins Used", "Review rewards and coins activity", "~/CP/en/Users-CoinsUpdates/", "users-coins"));
+            CP_AppMenuNode g = Group("users", "Users", "المستخدمون", "users");
+            g.Children.Add(Node("users-list", "List", "القائمة", "Browse users, coins and activity", "تصفح المستخدمين والعملات والنشاط", "~/CP/en/Users/?T=1", "users-list"));
+            g.Children.Add(Node("users-articles", "Articles Visited", "المقالات التي تمت زيارتها", "Review articles opened by users", "مراجعة المقالات التي فتحها المستخدمون", "~/CP/en/Users-Articles/", "users-articles"));
+            g.Children.Add(Node("users-quizzes", "Quizzes Answers", "إجابات الامتحانات", "Check quiz results and answers", "مراجعة نتائج الامتحانات والإجابات", "~/CP/en/Users-Quizzes/", "users-quizzes"));
+            g.Children.Add(Node("users-coins", "Coins Used", "المكافآت", "Review rewards and coins activity", "مراجعة المكافآت وحركة العملات", "~/CP/en/Users-CoinsUpdates/", "users-coins"));
             groups.Add(g);
         }
 
         if (p1)
         {
-            CP_AppMenuNode g = Group("tools", "Tools", "tools");
-            g.Children.Add(Node("notifications", "Notifications", "Send notifications to users", "~/CP/en/ADs/", "notifications"));
+            CP_AppMenuNode g = Group("tools", "Tools", "الأدوات", "tools");
+            g.Children.Add(Node("notifications", "Notifications", "الإشعارات", "Send notifications to users", "إرسال الإشعارات للمستخدمين", "~/CP/en/ADs/", "notifications"));
             groups.Add(g);
         }
 

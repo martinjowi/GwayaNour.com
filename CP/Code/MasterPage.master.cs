@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-public partial class MasterPage : System.Web.UI.MasterPage
+public partial class MasterPage : CP_MasterPage
 {
     public bool[] config_AdminsPrivileges;
     public bool[] config_AdminsCategories;

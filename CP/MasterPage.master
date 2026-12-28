@@ -2,7 +2,7 @@
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" dir="<%= CP_HtmlDir %>" lang="<%= CP_HtmlLang %>">
 <head runat="server">
     <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,7 +39,7 @@
 <!-- Gwaya Nour app theme (shared with the kids pages) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" type="text/css" media="all" />
 <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=1.4" rel="stylesheet" type="text/css" media="all" />
-<link href="<%= ResolveUrl("~/CSS/CP-App.css") %>?ver=1.0" rel="stylesheet" type="text/css" media="all" />
+<link href="<%= ResolveUrl("~/CSS/CP-App.css") %>?ver=1.1" rel="stylesheet" type="text/css" media="all" />
 
 <script src="../../JS/common.js" type="text/javascript"></script>
 <script src="../../JS/owl.carousel.min.js" type="text/javascript"></script>
@@ -73,7 +73,7 @@
     <asp:ContentPlaceHolder id="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body class="gn-app-mode cp-app-mode">
+<body class="gn-app-mode cp-app-mode <%= CP_IsArabic ? "cp-arabic" : "" %>">
     <form id="form1" runat="server">
     
 <asp:label ID="hdn_Admin_ID" runat="server" style="display:none;" text="0"></asp:label>
@@ -88,13 +88,13 @@
     </a>
     <div class="gn-appbar-right">
         <asp:HyperLink ID="lnk_Admin_Name" runat="server" CssClass="gn-admin-name"></asp:HyperLink>
-        <a class="gn-app-icon-btn" href="../Change-Login/" title="Change password" aria-label="Change password">
+        <a class="gn-app-icon-btn" href="../Change-Login/" title="<%= T("Change password", "تغيير كلمة المرور") %>" aria-label="<%= T("Change password", "تغيير كلمة المرور") %>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
         </a>
-        <asp:LinkButton ID="btn_LogOut" runat="server" onclick="btn_LogOut_Click" CausesValidation="false" CssClass="gn-app-icon-btn" title="Log out" aria-label="Log out">
+        <asp:LinkButton ID="btn_LogOut" runat="server" onclick="btn_LogOut_Click" CausesValidation="false" CssClass="gn-app-icon-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
         </asp:LinkButton>
-        <button type="button" class="gn-menu-btn" id="gnMenuBtn" aria-label="Menu">
+        <button type="button" class="gn-menu-btn" id="gnMenuBtn" aria-label="<%= T("Menu", "القائمة") %>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
         </button>
     </div>
@@ -105,21 +105,21 @@
     <div class="gn-drawer-panel">
         <div class="gn-drawer-head">
             <img src="<%= ResolveUrl("~/CONFIG/" + config_Lang_Symb + "/Logo-Admin/_.png") %>" alt="Gwaya Nour" />
-            <button type="button" class="gn-drawer-close" id="gnDrawerClose" aria-label="Close menu">
+            <button type="button" class="gn-drawer-close" id="gnDrawerClose" aria-label="<%= T("Close menu", "إغلاق القائمة") %>">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
             </button>
         </div>
         <nav class="gn-drawer-nav cp-drawer-nav">
             <a href="<%= ResolveUrl("~/CP/en/Home/") %>" class="<%= Request.Path.ToLowerInvariant().Contains("/home/") ? "is-active" : "" %>">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon("home") %></svg>
-                Home
+                <%= T("Home", "الرئيسية") %>
             </a>
             <div class="gn-drawer-sep"></div>
             <asp:ContentPlaceHolder id="CP_Drawer_Nav" runat="server"></asp:ContentPlaceHolder>
             <div class="gn-drawer-sep"></div>
             <a href="../Change-Login/">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon("password") %></svg>
-                Change Password
+                <%= T("Change Password", "تغيير كلمة المرور") %>
             </a>
         </nav>
     </div>
@@ -527,20 +527,20 @@ Don't show this message again </a>
 </main>
 
 <!-- ===== bottom navigation ===== -->
-<nav class="gn-bottomnav cp-bottomnav" aria-label="Quick navigation">
+<nav class="gn-bottomnav cp-bottomnav" aria-label="<%= T("Quick navigation", "تنقل سريع") %>">
     <a class="gn-nav-item <%= Request.Path.ToLowerInvariant().Contains("/home/") ? "is-active" : "" %>" href="<%= ResolveUrl("~/CP/en/Home/") %>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon("home") %></svg>
-        <span>Home</span>
+        <span><%= T("Home", "الرئيسية") %></span>
     </a>
     <% if (CP_CanViewUsers) { %>
-    <a class="gn-nav-item <%= CP_CurrentGroupTitle == "Users" ? "is-active" : "" %>" href="<%= ResolveUrl("~/CP/en/Users/?T=1") %>">
+    <a class="gn-nav-item <%= CP_CurrentGroupTitle == T("Users", "المستخدمون") ? "is-active" : "" %>" href="<%= ResolveUrl("~/CP/en/Users/?T=1") %>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon("users") %></svg>
-        <span>Users</span>
+        <span><%= T("Users", "المستخدمون") %></span>
     </a>
     <% } %>
     <a class="gn-nav-item" href="../Change-Login/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon("password") %></svg>
-        <span>Password</span>
+        <span><%= T("Password", "كلمة المرور") %></span>
     </a>
 </nav>
 
