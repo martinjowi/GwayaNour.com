@@ -1578,3 +1578,107 @@ body.cp-app-mode {
             font-weight: 800;
         }
 }
+
+
+/* ============================================================
+   Users list: mobile fix, round 2 (screens up to 991px)
+   Append AFTER the previous mobile block.
+
+   Root cause of "everything centered" and "cards look small":
+   the generic ".product-thumb" rule sets align-items:center and
+   flex-wrap:wrap. Our card turns it into a column, so every block
+   (head, stats, details, actions) was centered and shrunk to the
+   width of its content instead of filling the card.
+   ============================================================ */
+@media (max-width: 991px) {
+
+    /* wider cards: smaller gutters around the list */
+    .gn-app.cp-app.cp-users-theme .cp-page-body {
+        margin-left: 8px;
+        margin-right: 8px;
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    /* the actual fix: stretch every block to the full card width */
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card {
+        align-items: stretch !important;
+        flex-wrap: nowrap !important;
+        gap: 14px;
+        padding: 16px;
+        border-radius: 26px;
+    }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card > * {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+    /* head: avatar + name on the right, reward on the left */
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-head { width: 100%; }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 23px;
+    }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-head .name {
+        font-size: 21px;
+        line-height: 1.25;
+    }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-id { font-size: 14px; }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-reward {
+        height: 46px;
+        padding: 0 18px;
+        font-size: 16px;
+        border-radius: 23px;
+    }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-reward .material-icons { font-size: 20px; }
+
+    /* bigger stat tiles */
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats { gap: 10px; }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat { padding: 14px 6px; gap: 4px; }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-ico { font-size: 24px; }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-label {
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-value,
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-value a,
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-stats .cp-stat-value a:hover { font-size: 26px; }
+
+    /* contact chips */
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details { gap: 10px; }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption {
+            padding: 12px 14px !important;
+            font-size: 15px;
+            border-radius: 14px;
+        }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .cp-user-card-details .caption .material-icons { font-size: 22px; }
+
+    /* actions */
+    .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .listControls {
+        width: 100% !important;
+        gap: 10px;
+        padding-top: 14px !important;
+    }
+
+        .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .listControls .product-btn {
+            width: 48px;
+            height: 48px;
+        }
+
+            .gn-app.cp-app.cp-users-theme .cp-page-body .cp-user-card .listControls .product-btn .material-icons { font-size: 22px; }
+}
