@@ -112,12 +112,18 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
         DataSet DS;
         config_AdminsPrivileges = (bool[])Session["config_AdminsPrivileges"];
 
-        btn_LogOut.Attributes["title"] = T("Log out", "تسجيل الخروج");
-        btn_LogOut.Attributes["aria-label"] = T("Log out", "تسجيل الخروج");
+        string logOutLabel = T("Log out", "تسجيل الخروج");
+        btn_LogOut.Attributes["title"] = logOutLabel;
+        btn_LogOut.Attributes["aria-label"] = logOutLabel;
+        btn_Drawer_LogOut.Attributes["title"] = logOutLabel;
+        btn_Drawer_LogOut.Attributes["aria-label"] = logOutLabel;
+        ltr_Drawer_LogOut.Text = logOutLabel;
 
         if (!Page.IsPostBack)
         {
-            lnk_Admin_Name.Text = Basic.f_Cookie_Get("Admin_Name","").ToString();
+            string adminName = Basic.f_Cookie_Get("Admin_Name","").ToString();
+            lnk_Admin_Name.Text = adminName;
+            lnk_Drawer_Admin_Name.Text = adminName;
         }
         //lnk_AdminName.Text += Session["Admin_Name"].ToString();        
     }
