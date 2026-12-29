@@ -110,9 +110,12 @@
     </HeaderTemplate>
     <ItemTemplate>
                 <div class="product-layout product-layout-0111 product-list col-xs-12">
-                <div class="product-thumb transition options cp-user-card">
+                <%-- is-inactive: lets the CSS dim a stopped user and show a "موقوف" badge --%>
+                <div class="product-thumb transition options cp-user-card <%# Basic.bool_isTrue(DataBinder.Eval(Container.DataItem,"isActive")) ? "" : "is-inactive" %>">
 
                 <div class="cp-user-card-head">
+                    <%-- initial avatar (shown on mobile by the CSS) --%>
+                    <span class="cp-user-avatar" aria-hidden="true"><%# Server.HtmlEncode((Convert.ToString(DataBinder.Eval(Container.DataItem,"Name")).Trim() + "?").Substring(0,1)) %></span>
                     <div class="cp-user-card-identity">
                         <div class="name">
                         <i class="material-icons" <%# Basic.bool_isTrue(DataBinder.Eval(Container.DataItem,"isActive")) ? "style='display:none;'" : "" %>>stop</i>
@@ -132,22 +135,27 @@
 
                 <div class="cp-user-card-stats">
                     <div class="cp-stat">
+                        <i class="material-icons cp-stat-ico" aria-hidden="true">monetization_on</i>
                         <span class="cp-stat-label">العملات</span>
                         <span class="cp-stat-value"><asp:Label id="lbl_Coins" runat="server" Text='<%# DataBinder.Eval(Container.DataItem,"Coins") %>' ></asp:Label></span>
                     </div>
                     <div class="cp-stat">
+                        <i class="material-icons cp-stat-ico" aria-hidden="true">stars</i>
                         <span class="cp-stat-label">النقاط</span>
                         <span class="cp-stat-value"><asp:Label id="lbl_Points" runat="server" Text='<%# DataBinder.Eval(Container.DataItem,"Points") %>' ></asp:Label></span>
                     </div>
                     <div class="cp-stat">
+                        <i class="material-icons cp-stat-ico" aria-hidden="true">description</i>
                         <span class="cp-stat-label">المقالات</span>
                         <span class="cp-stat-value"><asp:HyperLink id="lnk_ArticlesVisited" CssClass="list-inLine-Link" runat="server" data-toggle="tooltip" data-original-title="المقالات التي تمت زيارتها" title="المقالات التي تمت زيارتها" NavigateUrl='<%# "../Users-Articles/?T=1&UserID="+Basic.f_ID__ForUI(DataBinder.Eval(Container.DataItem,"ID")) %>' Text='<%# DataBinder.Eval(Container.DataItem,"UsersArticles__COUNT") %>'></asp:HyperLink></span>
                     </div>
                     <div class="cp-stat">
+                        <i class="material-icons cp-stat-ico" aria-hidden="true">assignment_turned_in</i>
                         <span class="cp-stat-label">الامتحانات</span>
                         <span class="cp-stat-value"><asp:HyperLink id="lnk_UserQuizes" CssClass="list-inLine-Link" runat="server" data-toggle="tooltip" data-original-title="إجابات الامتحانات" title="إجابات الامتحانات" NavigateUrl='<%# "../Users-Quizzes/?T=1&UserID="+Basic.f_ID__ForUI(DataBinder.Eval(Container.DataItem,"ID")) %>' Text='<%# DataBinder.Eval(Container.DataItem,"UsersQuizzes__COUNT") %>'></asp:HyperLink></span>
                     </div>
                     <div class="cp-stat">
+                        <i class="material-icons cp-stat-ico" aria-hidden="true">card_giftcard</i>
                         <span class="cp-stat-label">المكافآت</span>
                         <span class="cp-stat-value"><asp:HyperLink id="lnk_CoinsUpdates" CssClass="list-inLine-Link" runat="server" data-toggle="tooltip" data-original-title="المكافآت" title="المكافآت" NavigateUrl='<%# "../Users-CoinsUpdates/?T=1&UserID="+Basic.f_ID__ForUI(DataBinder.Eval(Container.DataItem,"ID")) %>' Text='<%# DataBinder.Eval(Container.DataItem,"UsersCoinsUpdates__COUNT") %>'></asp:HyperLink></span>
                     </div>
@@ -159,13 +167,25 @@
                     <table border=0 cellpadding=0 cellspacing=0>
                     <tr>
                     <td><i class="material-icons">phone_iphone</i></td>
-                    <td><asp:Label id="lbl_Mobile" runat="server" Text='<%# Basic.f_Mobile__fromDB(DataBinder.Eval(Container.DataItem,"Mobile")) %>' ></asp:Label></td>
+                    <%-- the number is now tappable (opens the dialer on a phone); the Label control is kept --%>
+                    <td><a class="cp-tel" href='<%# "tel:" + Basic.f_Mobile__fromDB(DataBinder.Eval(Container.DataItem,"Mobile")) %>'><asp:Label id="lbl_Mobile" runat="server" Text='<%# Basic.f_Mobile__fromDB(DataBinder.Eval(Container.DataItem,"Mobile")) %>' ></asp:Label></a></td>
                     </tr>
                     </table>
                     </div>
                     </div>
 
-                    <div class="caption product-list-0311-cntnt" style='<%# DataBinder.Eval(Container.DataItem,"Register_On")!=Convert.DBNull?"":"display:none;" %>'>
+                    <div class="caption product-list-0311-cntnt" style='<%# DataBinder.Eval(Container.DataItem,"Birthdate")!=Convert.DBNull?"":"display:none;" %>'>
+                    <div class="sub">
+                    <table border=0 cellpadding=0 cellspacing=0>
+                    <tr>
+                    <td><i class="material-icons">cake</i></td>
+                    <td><asp:Label id="lbl_Birthdate" runat="server" Text='<%# DataBinder.Eval(Container.DataItem,"Birthdate")!=Convert.DBNull? Basic.f_Date_format_forList(DataBinder.Eval(Container.DataItem,"Birthdate")):"" %>' ></asp:Label></td>
+                    </tr>
+                    </table>
+                    </div>
+                    </div>
+
+                    <!-- <div class="caption product-list-0311-cntnt" style='<%# DataBinder.Eval(Container.DataItem,"Register_On")!=Convert.DBNull?"":"display:none;" %>'>
                     <div class="sub">
                     <table border=0 cellpadding=0 cellspacing=0>
                     <tr>
@@ -174,7 +194,7 @@
                     </tr>
                     </table>
                     </div>
-                    </div>
+                    </div> -->
 
                     <div class="caption product-list-0311-cntnt" <%# !Basic.isNULL(DataBinder.Eval(Container.DataItem,"Admins_SumNames")) ? "" : "style='display:none;'" %>>
                     <div class="sub">
@@ -182,7 +202,7 @@
                     <tr>
                     <td><i class="material-icons">link</i></td>
                     <td><asp:Label id="lbl_Supervisor" runat="server" Text='<%# DataBinder.Eval(Container.DataItem,"Admins_SumNames") %>' ></asp:Label></td>
-                    <td><asp:LinkButton id="btn_Supervisor_X" CssClass="product-btn product-btn-delete" runat="server" data-toggle="tooltip" title="إزالة الارتباط" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="Clear_Relations" ><i class="material-icons">clear</i></asp:LinkButton></td>
+                    <td><asp:LinkButton id="btn_Supervisor_X" CssClass="product-btn product-btn-delete" runat="server" data-toggle="tooltip" title="إزالة الارتباط" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="Clear_Relations" OnClientClick="return confirm('هل تريد إزالة الارتباط؟');" ><i class="material-icons">clear</i></asp:LinkButton></td>
                     </tr>
                     </table>
                     </div>
@@ -192,7 +212,8 @@
                 <div class="aside product-list-1211-cntrl listControls" <%# Basic.bool_isTrue(config_AdminsPrivileges[6]) ? "" : "style='display:none;'"  %>>
 
                 <div class="cart-button">
-                <asp:LinkButton id="btn_X" CssClass="product-btn product-btn-delete" runat="server" data-toggle="tooltip" title="حذف" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="Delete" ><i class="material-icons">delete</i></asp:LinkButton>
+                <%-- confirm added: delete had no confirmation --%>
+                <asp:LinkButton id="btn_X" CssClass="product-btn product-btn-delete" runat="server" data-toggle="tooltip" title="حذف" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="Delete" OnClientClick="return confirm('هل تريد حذف هذا المستخدم؟ لا يمكن التراجع.');" ><i class="material-icons">delete</i></asp:LinkButton>
                 </div>
 
                 <div class="cart-button" <%# Basic.bool_isTrue(DataBinder.Eval(Container.DataItem,"isActive")) ? "style='display:none;'" : "" %>>
@@ -200,11 +221,11 @@
                 </div>
                 
                 <div class="cart-button" <%# Basic.bool_isTrue(DataBinder.Eval(Container.DataItem,"isActive")) ? "" : "style='display:none;'" %>>
-                <asp:LinkButton id="btn_isActive_setOff" CssClass="product-btn product-btn-edit" runat="server" data-toggle="tooltip" title="إيقاف" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="Stop" ><i class="material-icons">stop</i></asp:LinkButton>
+                <asp:LinkButton id="btn_isActive_setOff" CssClass="product-btn product-btn-edit" runat="server" data-toggle="tooltip" title="إيقاف" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="Stop" OnClientClick="return confirm('هل تريد إيقاف هذا المستخدم؟');" ><i class="material-icons">stop</i></asp:LinkButton>
                 </div>
                 
                 <div class="cart-button">
-                <asp:LinkButton id="btn_resetPass" CssClass="product-btn" runat="server" data-toggle="tooltip" title="إعادة تعيين كلمة المرور" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="resetPassword" ><i class="material-icons">sync</i></asp:LinkButton>
+                <asp:LinkButton id="btn_resetPass" CssClass="product-btn" runat="server" data-toggle="tooltip" title="إعادة تعيين كلمة المرور" CausesValidation="False" CommandArgument='<%# DataBinder.Eval(Container.DataItem,"ID") %>' CommandName="resetPassword" OnClientClick="return confirm('إعادة تعيين كلمة المرور لهذا المستخدم؟');" ><i class="material-icons">sync</i></asp:LinkButton>
                 </div>
 
                 </div>
