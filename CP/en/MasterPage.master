@@ -1,7 +1,7 @@
 ﻿<%@ Master Language="C#" MasterPageFile="~/cp/MasterPage.master" AutoEventWireup="true" CodeFile="../Code/MasterPage.master.cs" Inherits="MasterPage" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
-    <title><%= CP_IsArabic ? "إدارة المستخدمين" : "Administration" %></title>
+    <title><%= CP_IsArabic ? (Request.Path.ToLowerInvariant().Contains("/home/") ? "الرئيسية | إدارة جويا نور" : "إدارة المستخدمين") : "Administration" %></title>
     <link href="../CSS/extra.css" type="text/css" rel="stylesheet" media="screen"/>
 <asp:ContentPlaceHolder id="head" runat="server"></asp:ContentPlaceHolder>
 </asp:Content>

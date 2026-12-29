@@ -83,7 +83,7 @@
 
 <!-- ===== top app bar ===== -->
 <header class="gn-appbar cp-appbar">
-    <a class="gn-brand" href="<%= ResolveUrl("~/CP/en/Home/") %>" aria-label="Gwaya Nour Administration">
+    <a class="gn-brand" href="<%= ResolveUrl("~/CP/en/Home/") %>" aria-label="<%= T("Gwaya Nour Administration", "إدارة جويا نور") %>">
         <img src="<%= ResolveUrl("~/CONFIG/" + config_Lang_Symb + "/Logo-Admin/_.png") %>" alt="Gwaya Nour" />
     </a>
     <div class="gn-appbar-right">

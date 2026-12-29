@@ -11,18 +11,8 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
     public string config_Lang_Symb = "en";
     public bool[] config_AdminsPrivileges;
 
-    /// <summary>The four Users-group pages are Arabic-only (RTL shell + Arabic content).</summary>
-    public bool CP_IsArabic
-    {
-        get
-        {
-            string path = (Request.Path ?? "").ToLowerInvariant();
-            return path.Contains("/users/")
-                || path.Contains("/users-articles/")
-                || path.Contains("/users-quizzes/")
-                || path.Contains("/users-coinsupdates/");
-        }
-    }
+    /// <summary>Home and the four Users-group pages are Arabic-only (RTL shell + Arabic content).</summary>
+    public bool CP_IsArabic { get { return CP_AppMenu.IsArabicPath(Request.Path); } }
 
     public string CP_HtmlDir { get { return CP_IsArabic ? "rtl" : "ltr"; } }
     public string CP_HtmlLang { get { return CP_IsArabic ? "ar" : "en"; } }
@@ -38,6 +28,8 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
         get
         {
             if (!CP_IsArabic) { return ""; }
+            string path = (Request.Path ?? "").ToLowerInvariant();
+            if (path.Contains("/home/")) { return "cp-arabic"; }
             return "cp-users-theme cp-arabic";
         }
     }

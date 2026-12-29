@@ -1405,7 +1405,7 @@ body.cp-app-mode {
 }
 
 /* ============================================================
-   Arabic RTL mode (Users menu group: shell + page content)
+   Arabic RTL mode (Home + Users menu group: shell + page content)
    ============================================================ */
 .gn-app.cp-app.cp-arabic .gn-drawer-panel {
     left: auto;
