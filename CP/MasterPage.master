@@ -118,7 +118,7 @@
             <div class="cp-drawer-account-actions">
                 <a class="cp-drawer-account-btn" href="../Change-Login/" title="<%= T("Change password", "تغيير كلمة المرور") %>">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= CP_AppMenu.Icon("password") %></svg>
-                    <span><%= T("Password", "كلمة المرور") %></span>
+                    <span><%= T("Password", "تغيير كلمة المرور") %></span>
                 </a>
                 <asp:LinkButton ID="btn_Drawer_LogOut" runat="server" onclick="btn_LogOut_Click" CausesValidation="false" CssClass="cp-drawer-account-btn cp-drawer-account-logout">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
