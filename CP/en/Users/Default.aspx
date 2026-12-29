@@ -116,9 +116,7 @@
                     <div class="cp-user-card-identity">
                         <div class="name">
                         <i class="material-icons" <%# Basic.bool_isTrue(DataBinder.Eval(Container.DataItem,"isActive")) ? "style='display:none;'" : "" %>>stop</i>
-                        <asp:HyperLink id="lbl_Name" runat="server" Text='<%# DataBinder.Eval(Container.DataItem,"Name") %>' ></asp:HyperLink>                
-                        <asp:Label id="lbl_Gender_0" runat="server" Text='أنثى' Visible='<%# Basic.bool_isTrue(DataBinder.Eval(Container.DataItem,"Gender")) ? false : true %>'><span class="material-icons">female</span></asp:Label>
-                        <asp:Label id="lbl_Gender_1" runat="server" Text='ذكر' Visible='<%# Basic.bool_isTrue(DataBinder.Eval(Container.DataItem,"Gender")) ? true : false %>'><span class="material-icons">male</span></asp:Label>
+                        <asp:HyperLink id="lbl_Name" runat="server" Text='<%# DataBinder.Eval(Container.DataItem,"Name") %>' ></asp:HyperLink>
                         </div>
                         <div class="sub cp-user-card-id">
                         <table border=0 cellpadding=0 cellspacing=0>
@@ -129,7 +127,7 @@
                         </table>
                         </div>
                     </div>
-                    <asp:HyperLink id="lnk_Reward" CssClass="cp-user-card-reward" runat="server" NavigateUrl='<%# "../Users-CoinsUpdates/?T=1&UserID="+Basic.f_ID__ForUI(DataBinder.Eval(Container.DataItem,"ID")) %>' title="مكافأة">مكافأة</asp:HyperLink>
+                    <asp:HyperLink id="lnk_Reward" CssClass="cp-user-card-reward" runat="server" NavigateUrl='<%# "../Users-CoinsUpdates/?T=1&UserID="+Basic.f_ID__ForUI(DataBinder.Eval(Container.DataItem,"ID")) %>' title="مكافأة"><i class="material-icons">card_giftcard</i><span>مكافأة</span></asp:HyperLink>
                 </div>
 
                 <div class="cp-user-card-stats">
