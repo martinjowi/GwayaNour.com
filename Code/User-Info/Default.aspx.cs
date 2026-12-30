@@ -10,6 +10,12 @@ public partial class UserInfo_Default : __Content
     public DataRow DR_MembershipType = null;
     public DataRow DR_UserInfo = null;
 
+    /* Level avatar SVG fetched by ~/MasterPage.master via ~/ar/AppMaster.master */
+    public object var_Avatar
+    {
+        get { return Master is AppMaster ? ((AppMaster)Master).var_Avatar : null; }
+    }
+
     public int ui_RankPosition = 0;
     public string ui_RankTotal = "";
     public int ui_RankProgress = 0;

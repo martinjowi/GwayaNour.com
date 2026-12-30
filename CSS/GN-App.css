@@ -1035,6 +1035,8 @@ body.gn-app-mode {
 }
 
 .gn-profile-avatar {
+    position: relative;
+    box-sizing: border-box;
     width: 84px;
     height: 84px;
     border-radius: 50%;
@@ -1051,6 +1053,28 @@ body.gn-app-mode {
         width: 42px;
         height: 42px;
     }
+
+    .gn-profile-avatar.has-level-avatar {
+        border: 0;
+        background: transparent;
+        padding: 0;
+    }
+
+        /* Keep the yellow ring on the edge so the level badge uses the full diameter */
+        .gn-profile-avatar.has-level-avatar::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 4px solid var(--gn-yellow);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .gn-profile-avatar.has-level-avatar svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
 
 .gn-profile-name {
     font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;

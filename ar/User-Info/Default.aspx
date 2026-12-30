@@ -14,8 +14,12 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="Body2" Runat="Server">
 
 <div class="gn-profile-hero">
-    <span class="gn-profile-avatar" aria-hidden="true">
+    <span class="gn-profile-avatar <%= !string.IsNullOrEmpty(Convert.ToString(var_Avatar)) ? "has-level-avatar" : "" %>" aria-hidden="true">
+        <% if (!string.IsNullOrEmpty(Convert.ToString(var_Avatar))) { %>
+        <%= var_Avatar %>
+        <% } else { %>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <% } %>
     </span>
     <div class="gn-profile-name">
         <% if (!Basic.isNULL(DR_UserInfo) && !Basic.isNULL(DR_UserInfo["Name"])) { %><%: DR_UserInfo["Name"] %><% } else { %>أهلاً بيك<% } %>
