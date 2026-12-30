@@ -37,7 +37,9 @@ public partial class CP_UsersCoinsUpdates_Default : BASE_AdminPage
         {
             try
             {
-                txt_srch_UserID.Text = Server.UrlDecode(Request.Params["UserID"]);
+                string var_UserID = Server.UrlDecode(Request.Params["UserID"]);
+                txt_srch_UserID.Text = var_UserID;
+                txt_save_UserID.Text = var_UserID;
             }
             catch { }
         }
