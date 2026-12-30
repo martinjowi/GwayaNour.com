@@ -98,6 +98,10 @@
 
         <!-- ===== bottom navigation ===== -->
         <nav class="gn-bottomnav" aria-label="التنقل السريع">
+            <a class="gn-nav-item <%= var_IsCategories ? "is-active" : "" %>" href='<%= ResolveUrl("~/ar/Categories/") %>'>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
+                <span>الأقسام</span>
+            </a>
             <a class="gn-nav-item <%= var_IsHome ? "is-active" : "" %>" href='<%= ResolveUrl("~/ar/Home/") %>'>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
                 <span>الرئيسية</span>
