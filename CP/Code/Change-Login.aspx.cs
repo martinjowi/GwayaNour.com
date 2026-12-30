@@ -22,6 +22,8 @@ public partial class ChangeLogin_Default : BASE_AdminPage
 
     protected void btn_Save_Click1(object sender, EventArgs e)
     {
+        if (!Page.IsValid) return;
+
         f_Check_isLoggedIn();
 
         //-------------------------------------------------------------

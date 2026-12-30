@@ -17,6 +17,8 @@ public partial class CP_Login_Default : BASE_AdminPage
     }
     protected void Button1_Click(object sender, EventArgs e)
     {
+        if (!Page.IsValid) return;
+
         txt_OnAt.Value = txt_OnAt.Value.Replace("at", "").Replace(",", "");
         string str_Admin_UserName = "N'" + Basic.secureStr(txt_Admin_UserName.Text) + "'";
         string str_Admin_Password = "N'" + Basic.secureStr(txt_Admin_Password.Text) + "'";

@@ -39,10 +39,20 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
         get { return CP_AppMenu.FindCurrent(config_AdminsPrivileges, Request.Path); }
     }
 
+    public bool CP_IsChangePasswordPage
+    {
+        get
+        {
+            string path = (Request.Path ?? "").ToLowerInvariant();
+            return path.Contains("/change-login/") || path.Contains("/change-password/");
+        }
+    }
+
     public string CP_CurrentGroupTitle
     {
         get
         {
+            if (CP_IsChangePasswordPage) { return T("Account", "إدارة الحساب"); }
             CP_AppMenuNode current = CP_CurrentNode;
             if (current != null)
             {
@@ -81,6 +91,7 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
     {
         get
         {
+            if (CP_IsChangePasswordPage) { return CP_AppMenu.Icon("password"); }
             CP_AppMenuNode current = CP_CurrentNode;
             return current != null ? CP_AppMenu.Icon(current.Icon) : CP_AppMenu.Icon("home");
         }
@@ -90,6 +101,7 @@ public partial class CP_MasterPage : System.Web.UI.MasterPage
     {
         get
         {
+            if (CP_IsChangePasswordPage) { return T("Change password", "تغيير كلمة المرور"); }
             CP_AppMenuNode current = CP_CurrentNode;
             if (current != null) { return CP_AppMenu.LocalTitle(current, CP_IsArabic); }
             return (Request.Path ?? "").ToLowerInvariant().Contains("/home/")

@@ -49,7 +49,7 @@ public static class CP_AppMenu
         return n;
     }
 
-    /// <summary>Arabic/RTL sections of the control panel (Home + Users menu group).</summary>
+    /// <summary>Arabic/RTL sections of the control panel (Home + Users menu group + account password page).</summary>
     public static bool IsArabicPath(string currentPath)
     {
         string path = (currentPath ?? "").ToLowerInvariant();
@@ -57,7 +57,9 @@ public static class CP_AppMenu
             || path.Contains("/users/")
             || path.Contains("/users-articles/")
             || path.Contains("/users-quizzes/")
-            || path.Contains("/users-coinsupdates/");
+            || path.Contains("/users-coinsupdates/")
+            || path.Contains("/change-login/")
+            || path.Contains("/change-password/");
     }
 
     public static string LocalTitle(CP_AppMenuNode node, bool arabic)
