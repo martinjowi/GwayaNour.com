@@ -103,7 +103,7 @@ public partial class CP_Users_Default : BASE_AdminPage
                     SET @Admin__ID = " + Basic.secureInt(config_AdminID) + @"
 
                     DECLARE @Admin__OnAt smalldatetime
-                    SET @Admin__OnAt = " + (!Basic.isNULL(config_AdminOnAt) ? Basic.secureInt(config_AdminOnAt) : "GETDATE()") + @"
+                    SET @Admin__OnAt = " + (!Basic.isNULL(config_AdminOnAt) ? "'" + Basic.secureDateTime(config_AdminOnAt) + "'" : "GETDATE()") + @"
 
 
 
@@ -150,16 +150,15 @@ public partial class CP_Users_Default : BASE_AdminPage
         var_AllIDs = list;
 
         #region for pages numbers
-        if(list.Count>config_PageSize)
+        ddl_pageIndex.Items.Clear();
+        int pageCount = Math.Max(1, (int)Math.Ceiling((double)list.Count / config_PageSize));
+        for (int i = 1; i <= pageCount; i++)
         {
-            ddl_pageIndex.Items.Clear();
-            for(int i=1;i< list.Count/config_PageSize;i++)
-            {
-                ddl_pageIndex.Items.Add(new ListItem(i.ToString(), i.ToString()));
-            }
-            if(config_PageSize*ddl_pageIndex.Items.Count< list.Count)
-                ddl_pageIndex.Items.Add(new ListItem((ddl_pageIndex.Items.Count+1).ToString(), (ddl_pageIndex.Items.Count + 1).ToString()));
+            ddl_pageIndex.Items.Add(new ListItem(i.ToString(), i.ToString()));
         }
+        if (var_PageIndex > pageCount)
+            var_PageIndex = pageCount;
+        ddl_pageIndex.SelectedValue = var_PageIndex.ToString();
         #endregion
     }
 
@@ -172,6 +171,17 @@ public partial class CP_Users_Default : BASE_AdminPage
         {
             rptr_List.DataSource = null;
             rptr_List.DataBind();
+
+            btn_Next.Enabled = false;
+            btn_Next.Attributes["disabled"] = "disabled";
+            btn_Prev.Enabled = var_PageIndex > 1;
+            if (btn_Prev.Enabled)
+                btn_Prev.Attributes.Remove("disabled");
+            else
+                btn_Prev.Attributes["disabled"] = "disabled";
+            if (ddl_pageIndex.Items.FindByValue(var_PageIndex.ToString()) != null)
+                ddl_pageIndex.SelectedValue = var_PageIndex.ToString();
+            return;
         }
         string var_IDs = string.Join(",", ids);
 
@@ -183,7 +193,7 @@ public partial class CP_Users_Default : BASE_AdminPage
                     SET @Admin__ID = " + Basic.secureInt(config_AdminID) + @"
 
                     DECLARE @Admin__OnAt smalldatetime
-                    SET @Admin__OnAt = " + (!Basic.isNULL(config_AdminOnAt) ? Basic.secureInt(config_AdminOnAt) : "GETDATE()") + @"
+                    SET @Admin__OnAt = " + (!Basic.isNULL(config_AdminOnAt) ? "'" + Basic.secureDateTime(config_AdminOnAt) + "'" : "GETDATE()") + @"
 
 
 
