@@ -91,7 +91,7 @@
         </div>
 
         <!-- ===== screen ===== -->
-        <main class="gn-screen">
+        <main class="gn-screen <%= var_IsCategoriesPage ? "gn-screen-cats" : "" %>">
             <asp:ContentPlaceHolder ID="Header2" runat="server" />
             <asp:ContentPlaceHolder ID="Body2" runat="server" />
         </main>

@@ -10,118 +10,97 @@
 
 <div class="gn-wrap gn-cats-page" data-pagetitle="الأقسام">
 
-    <div class="gn-sec-head" style="margin-top:6px">
-        <h2 class="gn-sec-title">الأقسام</h2>
+    <div class="gn-sec-head gn-cats-head">
+        <div>
+            <h2 class="gn-sec-title">الأقسام</h2>
+            <p class="gn-cats-sub">اختار قسمك المفضّل وابدأ المغامرة!</p>
+        </div>
+        <span class="gn-cats-count" id="gnCatsCount" aria-live="polite"></span>
     </div>
 
-    <div class="gn-cats-shell" style="margin-top:16px">
-        <button type="button" class="gn-cat-nav prev" aria-label="??????" data-cat-nav="prev">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-        <div class="gn-grid gn-cats-grid" id="gnCatsGrid">
-            <%= ival_Banner %>
+    <div class="gn-cats-shell">
+        <div class="gn-cats-scroll" id="gnCatsScroll" tabindex="0" aria-label="قائمة الأقسام">
+            <div class="gn-grid gn-cats-grid" id="gnCatsGrid">
+                <%= ival_Banner %>
+            </div>
         </div>
-        <button type="button" class="gn-cat-nav next" aria-label="??????" data-cat-nav="next">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
+
+        <div class="gn-cats-controls" aria-label="التمرير بين الأقسام">
+            <button type="button" class="gn-cat-scroll-btn up" data-cat-scroll="up" aria-label="أعلى الأقسام" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+            <span class="gn-cats-progress" aria-hidden="true"><i id="gnCatsProgress"></i></span>
+            <button type="button" class="gn-cat-scroll-btn down" data-cat-scroll="down" aria-label="أسفل الأقسام">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+        </div>
     </div>
-    <div class="gn-cover-dots" id="gnCatsDots"></div>
 
     <script>
-    (function(){
+    (function () {
+        var scroll = document.getElementById('gnCatsScroll');
         var grid = document.getElementById('gnCatsGrid');
-        var dotsWrap = document.getElementById('gnCatsDots');
-        if(!grid) return;
-        var cards = function(){ return Array.prototype.slice.call(grid.querySelectorAll('.gn-hub-card')); };
+        if (!scroll || !grid) return;
 
-        function getActiveIndex(list){
-            var gridRect = grid.getBoundingClientRect();
-            var isRtl = (getComputedStyle(grid).direction === 'rtl');
-            var best = 0, bestDist = Infinity;
-            for(var i=0;i<list.length;i++){
-                var r = list[i].getBoundingClientRect();
-                var dist = isRtl ? Math.abs(r.right - gridRect.right) : Math.abs(r.left - gridRect.left);
-                if(dist < bestDist){ bestDist = dist; best = i; }
+        var countEl = document.getElementById('gnCatsCount');
+        var progressBar = document.getElementById('gnCatsProgress');
+        var upBtn = document.querySelector('[data-cat-scroll="up"]');
+        var downBtn = document.querySelector('[data-cat-scroll="down"]');
+        var cards = function () { return grid.querySelectorAll('.gn-hub-card'); };
+        var ticking = false;
+
+        function update() {
+            ticking = false;
+            var max = Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+            var ratio = max > 0 ? Math.min(1, Math.max(0, scroll.scrollTop / max)) : 0;
+            if (progressBar) progressBar.style.height = (ratio * 100) + '%';
+            if (upBtn) upBtn.disabled = scroll.scrollTop <= 2;
+            if (downBtn) downBtn.disabled = max <= 2 || scroll.scrollTop >= max - 2;
+        }
+
+        function requestUpdate() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(update);
+        }
+
+        function step(dir) {
+            var amount = Math.max(180, Math.round(scroll.clientHeight * 0.75));
+            try { scroll.scrollBy({ top: dir * amount, behavior: 'smooth' }); }
+            catch (e) { scroll.scrollTop += dir * amount; }
+            setTimeout(update, 400);
+        }
+
+        function init() {
+            var list = cards();
+            if (countEl) {
+                countEl.textContent = list.length > 0 ? list.length + ' قسم' : '';
             }
-            return best;
+            update();
         }
 
-        function buildDots(){
-            if(!dotsWrap) return;
-            var list = cards();
-            dotsWrap.innerHTML = '';
-            for(var i=0;i<list.length;i++){
-                (function(idx){
-                    var dot = document.createElement('i');
-                    dot.addEventListener('click', function(){ goTo(idx, true); });
-                    dotsWrap.appendChild(dot);
-                })(i);
-            }
-        }
-
-        function updateDots(){
-            if(!dotsWrap) return;
-            var list = cards();
-            if(dotsWrap.children.length !== list.length) buildDots();
-            var active = getActiveIndex(list);
-            for(var j=0;j<dotsWrap.children.length;j++){
-                if(j === active) dotsWrap.children[j].classList.add('is-active');
-                else dotsWrap.children[j].classList.remove('is-active');
-            }
-        }
-
-        function goTo(index, smooth){
-            var list = cards();
-            if(index < 0 || index >= list.length) return;
-            var gridRect = grid.getBoundingClientRect();
-            var itemRect = list[index].getBoundingClientRect();
-            var isRtl = (getComputedStyle(grid).direction === 'rtl');
-            var delta = isRtl ? (itemRect.right - gridRect.right) : (itemRect.left - gridRect.left);
-            var target = grid.scrollLeft + delta;
-            try { grid.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' }); }
-            catch(e){ grid.scrollLeft = target; }
-            updateDots();
-        }
-
-        function step(dir){
-            var list = cards();
-            if(!list.length) return;
-            var current = getActiveIndex(list);
-            var target = Math.max(0, Math.min(list.length - 1, current + dir));
-            goTo(target, true);
-        }
-
-        document.querySelectorAll('[data-cat-nav]').forEach(function(btn){
-            btn.addEventListener('click', function(){
-                var dir = btn.getAttribute('data-cat-nav') === 'next' ? 1 : -1;
-                step(dir);
-            });
-        });
-
-        function init(){
-            buildDots();
-            updateDots();
-        }
-        function initWhenReady(tries){
-            var list = cards();
-            if(list.length > 0 || tries <= 0){
+        function initWhenReady(tries) {
+            if (cards().length > 0 || tries <= 0) {
                 init();
                 return;
             }
-            setTimeout(function(){ initWhenReady(tries - 1); }, 150);
+            setTimeout(function () { initWhenReady(tries - 1); }, 150);
         }
-        if(document.readyState === 'loading'){
-            document.addEventListener('DOMContentLoaded', function(){ initWhenReady(20); });
+
+        if (upBtn) upBtn.addEventListener('click', function () { step(-1); });
+        if (downBtn) downBtn.addEventListener('click', function () { step(1); });
+        scroll.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate);
+        window.addEventListener('load', init);
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { initWhenReady(20); });
         } else {
             initWhenReady(20);
         }
-        window.addEventListener('load', init);
-        grid.addEventListener('scroll', function(){ window.requestAnimationFrame(updateDots); }, { passive: true });
-        window.addEventListener('resize', function(){ init(); });
     })();
     </script>
 
 </div>
 
 </asp:Content>
-

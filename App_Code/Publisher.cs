@@ -439,10 +439,12 @@ public class Publisher
 
                     <a class='gn-hub-card' href='[--LinkURL--]'>
                             <!--bannerV*
-                        <img src='/Photos/Categories/[--ID--]/bannerV/_.[--bannerV_ext--]' alt='[--Title--]' />
+                        <img src='/Photos/Categories/[--ID--]/bannerV/_.[--bannerV_ext--]' alt='[--Title--]' loading='lazy' />
                             *bannerV-->
                         <span class='shade'></span>
+                        <span class='gn-hub-card-badge'>[--RowNo--]</span>
                         <span class='ttl'>[--Title--]</span>
+                        <span class='gn-hub-card-go' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='15 18 9 12 15 6'/></svg></span>
                     </a>
 
                                     ";

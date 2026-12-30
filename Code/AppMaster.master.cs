@@ -22,6 +22,7 @@ public partial class AppMaster : BASE_MasterPage
     public bool var_IsAccount = false;
     public bool var_IsCoins = false;
     public bool var_IsCategories = false;
+    public bool var_IsCategoriesPage = false;
     public bool var_IsAbout = false;
 
     protected void Page_Load(object sender, EventArgs e)
@@ -57,7 +58,8 @@ public partial class AppMaster : BASE_MasterPage
         var_IsHome = strUrl.IndexOf("/home/") >= 0;
         var_IsAccount = strUrl.IndexOf("/user-info/") >= 0;
         var_IsCoins = strUrl.IndexOf("/coins/") >= 0;
-        var_IsCategories = strUrl.IndexOf("/categories/") >= 0
+        var_IsCategoriesPage = strUrl.IndexOf("/categories/") >= 0;
+        var_IsCategories = var_IsCategoriesPage
                         || strUrl.IndexOf("/list-carousel/") >= 0
                         || strUrl.IndexOf("/list-grid/") >= 0
                         || strUrl.IndexOf("/list-details/") >= 0;
