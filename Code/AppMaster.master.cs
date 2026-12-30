@@ -10,6 +10,11 @@ public partial class AppMaster : BASE_MasterPage
     public bool var_IsLoggedIn = false;
     public object var_UserName = null;
     public object var_UserCoins = 0;
+    /* Level avatar SVG fetched by the parent ~/MasterPage.master */
+    public object var_Avatar
+    {
+        get { return Master is global::MasterPage ? ((global::MasterPage)Master).var_Avatar : null; }
+    }
     public string var_HomeURL = "~/ar/Home/";
     public string var_AccountURL = "~/ar/User-Info/";
 
