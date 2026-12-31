@@ -203,12 +203,29 @@
 
             var wheelTimer = null;
             rail.addEventListener("wheel", function (e) {
-                var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+                var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+                    ? e.deltaX
+                    : e.deltaY;
+
                 if (!delta) { return; }
+
                 e.preventDefault();
+
                 if (wheelTimer) { return; }
-                rotateBy(delta > 0 ? 1 : -1);
-                wheelTimer = setTimeout(function () { wheelTimer = null; }, 220);
+
+                // Reverse wheel direction for RTL layouts.
+                var direction = delta > 0 ? 1 : -1;
+
+                if (isRtl) {
+                    direction *= -1;
+                }
+
+                rotateBy(direction);
+
+                wheelTimer = setTimeout(function () {
+                    wheelTimer = null;
+                }, 220);
+
             }, { passive: false });
 
             window.addEventListener("resize", function () { measure(); render(); });
