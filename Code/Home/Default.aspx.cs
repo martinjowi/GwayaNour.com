@@ -101,15 +101,17 @@ public partial class Home_Default : BASE_Page
                         ,c.[List_StructureType_ID]
             FROM        [dbo].[Categories] c
             WHERE       c.[isActive]=1 and
-                        c.[isShowInHP]=1
+                        c.[isShowInHP]=1 and
+                        c.[Parent_ID] is NULL
             ORDER BY    c.[Order] asc, c.[ID] asc
 
 
-            SELECT      top 8
+                        SELECT      top 8
                         a.[ID]
                         ,dbo.[f_Articles_Title](a.[ID],@Lang_ID) as [Title]
                         ,a.[Image_ext]
                         ,a.[isShowInMaster]
+                        ,dbo.[f_Categories_Name](dbo.[f_Articles__CategoryID](a.[ID], a.[Category_ID], a.[Parent_ID], 1, 999), @Lang_ID) as [CategoryName]
             FROM        [dbo].[Articles] a
             WHERE       a.[isActive]=1
             ORDER BY    a.[From_OnAt] desc, a.[ID] desc

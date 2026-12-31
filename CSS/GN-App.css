@@ -1561,7 +1561,7 @@ body.gn-app-mode {
 .gn-rail-title {
     margin-top: 10px;
     text-align: center;
-    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
+    font-family: ""Baloo Bhaijaan 2"", Tajawal, sans-serif;
     font-weight: 800;
     font-size: 22px;
     line-height: 1.3;
@@ -1569,6 +1569,19 @@ body.gn-app-mode {
     min-height: 1.3em;
     padding: 0 20px;
     transition: opacity .18s ease;
+}
+
+.gn-rail-title-main {
+    display: block;
+}
+
+.gn-rail-title-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #6B86A3;
 }
 
 .gn-cover-dots {

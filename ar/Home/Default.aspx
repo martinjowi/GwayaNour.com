@@ -1,4 +1,4 @@
-<%@ Page Title="" Language="C#" MasterPageFile="../AppMaster.master" AutoEventWireup="true" CodeFile="../../Code/Home/Default.aspx.cs" Inherits="Home_Default" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="../AppMaster.master" AutoEventWireup="true" CodeFile="../../Code/Home/Default.aspx.cs" Inherits="Home_Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head_PRE2" Runat="Server">
 </asp:Content>
@@ -74,7 +74,7 @@
                     else if (int_Cover2 % 3 == 2) { str_CoverClass2 = "gn-cover--blue"; }
                     else { str_CoverClass2 = "gn-cover--yellow"; }
         %>
-        <a class="gn-cover <%= str_CoverClass2 %>" href='<%= Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"]) %>' data-title='<%: DR["Title"] %>'>
+        <a class="gn-cover <%= str_CoverClass2 %>" href='<%= Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"]) %>' data-title='<%: DR["Title"] %>' data-category='<%: DR["CategoryName"] %>'>
             <span class="gn-cover-decor" aria-hidden="true">
                 <span class="sun"></span>
                 <span class="hill"></span>

@@ -1,0 +1,4 @@
+173.225.100.151
+username:ftp_gwayanour
+password:gwayaNoutPass#^&763
+port:2121

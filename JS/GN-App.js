@@ -82,9 +82,18 @@
                         else { items[j].classList.remove("is-active"); }
                     }
                 }
-                if (titleEl) {
-                    var t = covers[active].getAttribute("data-title") || "";
-                    if (titleEl.textContent !== t) { titleEl.textContent = t; }
+                                                if (titleEl) {
+                    var t = covers[active].getAttribute('data-title') || '';
+                    var cat = covers[active].getAttribute('data-category') || '';
+                    var nextKey = t + '\n' + cat;
+                    if (titleEl.getAttribute('data-gn-title-key') !== nextKey) {
+                        titleEl.setAttribute('data-gn-title-key', nextKey);
+                        if (cat) {
+                            titleEl.innerHTML = '<span class="gn-rail-title-main">' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') + '</span><span class="gn-rail-title-sub">' + cat.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') + '</span>';
+                        } else {
+                            titleEl.textContent = t;
+                        }
+                    }
                 }
             }
 
