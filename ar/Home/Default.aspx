@@ -63,10 +63,10 @@
 
     <div class="gn-rail" data-gn-rail="recent">
         <%
-            if (DT_Recent != null)
+            if (DT_LatestCategories != null)
             {
                 int int_Cover2 = 0;
-                foreach (System.Data.DataRow DR in DT_Recent.Rows)
+                foreach (System.Data.DataRow DR in DT_LatestCategories.Rows)
                 {
                     int_Cover2++;
                     string str_CoverClass2 = "gn-cover--blue";
@@ -74,22 +74,22 @@
                     else if (int_Cover2 % 3 == 2) { str_CoverClass2 = "gn-cover--blue"; }
                     else { str_CoverClass2 = "gn-cover--yellow"; }
         %>
-        <a class="gn-cover <%= str_CoverClass2 %>" href='<%= Basic_Common.ArticleLink(DR["ID"], DR["isShowInMaster"]) %>' data-title='<%: DR["Title"] %>' data-category='<%: DR["CategoryName"] %>'>
+        <a class="gn-cover <%= str_CoverClass2 %>" href='<%= Basic_Common.CategoryLink(DR["ID"], DR["List_StructureType_ID"]) %>' data-title='<%: DR["Name"] %>'>
             <span class="gn-cover-decor" aria-hidden="true">
                 <span class="sun"></span>
                 <span class="hill"></span>
                 <span class="hill2"></span>
             </span>
             <%
-                if (!Basic.isNULL(DR["Image_ext"]))
+                if (!Basic.isNULL(DR["bannerV_ext"]))
                 {
             %>
-            <img class="gn-cover-img" src='<%= ResolveUrl("~/Photos/Articles/" + DR["ID"] + "/image/M." + DR["Image_ext"]) %>' alt='<%: DR["Title"] %>' />
+            <img class="gn-cover-img" src='<%= ResolveUrl("~/Photos/Categories/" + DR["ID"] + "/bannerV/_." + DR["bannerV_ext"]) %>' alt='<%: DR["Name"] %>' />
             <%
                 }
             %>
             <span class="gn-cover-shade"></span>
-            <span class="gn-cover-title"><%: DR["Title"] %></span>
+            <span class="gn-cover-title"><%: DR["Name"] %></span>
         </a>
         <%
                 }

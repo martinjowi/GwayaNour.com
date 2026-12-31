@@ -12,7 +12,7 @@ public partial class Home_Default : BASE_Page
     public string ival_Banner_IMGs = null;
 
     public DataTable DT_Sections = null;
-    public DataTable DT_Recent = null;
+    public DataTable DT_LatestCategories = null;
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -106,15 +106,16 @@ public partial class Home_Default : BASE_Page
             ORDER BY    c.[Order] asc, c.[ID] asc
 
 
-                        SELECT      top 8
-                        a.[ID]
-                        ,dbo.[f_Articles_Title](a.[ID],@Lang_ID) as [Title]
-                        ,a.[Image_ext]
-                        ,a.[isShowInMaster]
-                        ,dbo.[f_Categories_Name](dbo.[f_Articles__CategoryID](a.[ID], a.[Category_ID], a.[Parent_ID], 1, 999), @Lang_ID) as [CategoryName]
-            FROM        [dbo].[Articles] a
-            WHERE       a.[isActive]=1
-            ORDER BY    a.[From_OnAt] desc, a.[ID] desc
+            SELECT      top 4
+                        c.[ID]
+                        ,dbo.[f_Categories_Name](c.[ID],@Lang_ID) as [Name]
+                        ,c.[bannerV_ext]
+                        ,c.[List_StructureType_ID]
+            FROM        [dbo].[Categories] c
+            WHERE       c.[isActive]=1 and
+                        c.[isShowInHP]=1 and
+                        c.[Parent_ID] is NULL
+            ORDER BY    c.[From_OnAt] desc, c.[ID] desc
 
                                         ");
 
@@ -125,7 +126,7 @@ public partial class Home_Default : BASE_Page
 
         if (!Basic.f_DS_isEmpty(DS, 1))
         {
-            DT_Recent = DS.Tables[1];
+            DT_LatestCategories = DS.Tables[1];
         }
     }
 }
