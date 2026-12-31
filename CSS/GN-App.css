@@ -1465,6 +1465,28 @@ body.gn-app-mode {
         display: none;
     }
 
+    .gn-rail.is-circular {
+        position: relative;
+        height: calc(var(--gn-cover-h) + 24px);
+        overflow: hidden;
+        padding: 10px 0 14px;
+        scroll-snap-type: none;
+        touch-action: pan-y;
+    }
+
+        .gn-rail.is-circular .gn-cover {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            margin: 0;
+            transition: transform .4s cubic-bezier(.22, .8, .25, 1), opacity .35s ease;
+            will-change: transform;
+        }
+
+        .gn-rail.is-circular.is-dragging .gn-cover {
+            transition: none;
+        }
+
 .gn-cover {
     position: relative;
     flex: none;
@@ -1561,7 +1583,7 @@ body.gn-app-mode {
 .gn-rail-title {
     margin-top: 10px;
     text-align: center;
-    font-family: ""Baloo Bhaijaan 2"", Tajawal, sans-serif;
+    font-family: "Baloo Bhaijaan 2", Tajawal, sans-serif;
     font-weight: 800;
     font-size: 22px;
     line-height: 1.3;
