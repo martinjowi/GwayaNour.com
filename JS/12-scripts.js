@@ -610,11 +610,14 @@ function initZonar() {
     }
     //   lightGallery------------------
     function lightGalleryInit() {
-        jQuery(".image-popup").lightGallery({
+        // Bind both .image-popup and .popup-image so photos/videos open in-app (lightGallery)
+        // instead of navigating to a new page / YouTube.
+        jQuery(".image-popup, .popup-image").not(".lightgallery .popup-image").lightGallery({
             selector: "this",
             cssEasing: "cubic-bezier(0.25, 0, 0.25, 1)",
             download: false,
-            counter: false
+            counter: false,
+            youtubePlayerParams: { modestbranding: 1, rel: 0, showinfo: 0 }
         });
         var o = jQuery(".lightgallery"),
             p = o.data("looped");
@@ -623,7 +626,8 @@ function initZonar() {
             cssEasing: "cubic-bezier(0.25, 0, 0.25, 1)",
             download: false,
             loop: false,
-            counter: false
+            counter: false,
+            youtubePlayerParams: { modestbranding: 1, rel: 0, showinfo: 0 }
         });
         jQuery('#html5-videos').lightGallery({
             selector: 'this'

@@ -4819,3 +4819,16 @@ body.gn-app-mode {
         flex: none;
         color: var(--gn-yellow-dark);
     }
+
+/* In-app media lightbox (lightGallery) - keep media inside the app window */
+.lg-backdrop { background-color: rgba(14, 42, 71, .92) !important; z-index: 10040 !important; }
+.lg-outer { z-index: 10050 !important; }
+.lg-outer .lg-image { max-height: calc(100vh - 120px); border-radius: 10px; }
+.lg-outer .lg-video-cont { max-width: 1000px; }
+.lg-outer .lg-video { border-radius: 12px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.lg-outer .lg-sub-html { color: #fff; font-family: inherit; }
+.lg-toolbar .lg-icon, .lg-actions .lg-next, .lg-actions .lg-prev { color: #fff; }
+@media (max-width: 680px) {
+  .lg-outer .lg-video-cont { max-width: 100%; padding: 0 8px; }
+  .lg-actions .lg-next, .lg-actions .lg-prev { background-color: rgba(0,0,0,.25); border-radius: 50%; }
+}

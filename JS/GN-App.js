@@ -249,6 +249,89 @@
     }
 
     /* Runs on first load and again after the legacy ajax page swap. */
+    /* Open image/video links inside the app overlay instead of navigating to the raw file / YouTube. */
+    function isYouTubeUrl(url) { return /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_\-]+)/i.test(url || ""); }
+    function isVimeoUrl(url) { return /vimeo\.com\/(\d+)/i.test(url || ""); }
+    function isVideoUrl(url) { return isYouTubeUrl(url) || isVimeoUrl(url) || /(dai\.ly|dailymotion\.com)/i.test(url || ""); }
+    function isImageUrl(url) { return /(\.(jpg|jpeg|png|gif|webp|svg)(\?|#|$))/i.test(url || ""); }
+    function toEmbedUrl(url) {
+        var m = (url || "").match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_\-]+)/i);
+        if (m) return "https://www.youtube.com/embed/" + m[1] + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+        var vm = (url || "").match(/vimeo\.com\/(\d+)/i);
+        if (vm) return "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1";
+        return url;
+    }
+    function openSimpleMediaOverlay(src, title) {
+        var existing = document.getElementById("gnMediaOverlay");
+        if (existing && existing.parentNode) { existing.parentNode.removeChild(existing); }
+        var overlay = document.createElement("div");
+        overlay.id = "gnMediaOverlay";
+        overlay.style.cssText = "position:fixed;inset:0;background:rgba(14,42,71,.92);z-index:10060;display:flex;align-items:center;justify-content:center;padding:16px;";
+        var inner = document.createElement("div");
+        inner.style.cssText = "position:relative;max-width:min(1000px,96vw);max-height:92vh;width:100%;text-align:center;";
+        var close = document.createElement("button");
+        close.type = "button";
+        close.setAttribute("aria-label", "Close");
+        close.textContent = "\u00D7";
+        close.style.cssText = "position:absolute;top:-10px;left:-10px;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#0E2A47;font-size:28px;line-height:1;cursor:pointer;z-index:2;";
+        if (isVideoUrl(src)) {
+            var wrap = document.createElement("div");
+            wrap.style.cssText = "position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.35);";
+            var iframe = document.createElement("iframe");
+            iframe.src = toEmbedUrl(src);
+            iframe.setAttribute("allowfullscreen", "");
+            iframe.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
+            iframe.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;";
+            wrap.appendChild(iframe);
+            inner.appendChild(wrap);
+        } else {
+            var img = document.createElement("img");
+            img.src = src;
+            img.alt = title || "";
+            img.style.cssText = "max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.35);";
+            inner.appendChild(img);
+        }
+        function closeIt() { if (overlay.parentNode) { overlay.parentNode.removeChild(overlay); } document.removeEventListener("keydown", onKey); }
+        function onKey(ev) { if (ev.key === "Escape") { closeIt(); } }
+        close.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); closeIt(); });
+        overlay.addEventListener("click", function (ev) { if (ev.target === overlay) { closeIt(); } });
+        document.addEventListener("keydown", onKey);
+        inner.appendChild(close);
+        overlay.appendChild(inner);
+        document.body.appendChild(overlay);
+    }
+    function openInAppMedia(src, title, thumb) {
+        if (!src) { return; }
+        // Use the built-in in-app overlay (reliable, no dependency/timing issues).
+        openSimpleMediaOverlay(src, title);
+    }
+    function initMediaLightbox() {
+        if (document.documentElement.getAttribute("data-gn-media-bound") === "1") { return; }
+        document.documentElement.setAttribute("data-gn-media-bound", "1");
+        document.addEventListener("click", function (e) {
+            var a = closest(e.target, "a");
+            if (!a) { return; }
+            var href = a.getAttribute("data-src") || a.getAttribute("href") || "";
+            if (!href || href.charAt(0) === "#") { return; }
+            if (closest(a, ".lightgallery")) { return; } // gallery handler owns these
+            var marked = a.classList && (a.classList.contains("image-popup") || a.classList.contains("popup-image"));
+            var looksMedia = isImageUrl(href) || isVideoUrl(href);
+            if (!marked && !looksMedia) { return; }
+            // if lightGallery already bound, let it work
+            if (window.jQuery) {
+                var $a = jQuery(a);
+                if ($a.data("lightGallery") || a.getAttribute("lg-uid")) { return; }
+            }
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.stopImmediatePropagation) { e.stopImmediatePropagation(); }
+            var thumb = a.getAttribute("data-thumb") || "";
+            var img = a.querySelector("img");
+            if (!thumb && img) { thumb = img.getAttribute("src") || ""; }
+            openInAppMedia(href, a.getAttribute("title") || (img ? (img.getAttribute("alt") || "") : ""), thumb);
+        }, true);
+    }
+
     function init() {
         if (!document.querySelector(".gn-app")) { return; }
         document.body.classList.add("gn-app-mode");
@@ -257,6 +340,7 @@
         initDrawerCategories();
         initToasts();
         scheduleLoaderFallback();
+        initMediaLightbox();
     }
 
     function openDrawer() {
