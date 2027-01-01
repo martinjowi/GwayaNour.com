@@ -2963,6 +2963,7 @@ body.gn-app-mode {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    width: 100%;
 }
 
 .gn-article-nav li {
@@ -2970,6 +2971,8 @@ body.gn-app-mode {
     border: 2px solid var(--gn-line);
     border-radius: 18px;
     overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
 }
 
     .gn-article-nav li a {
@@ -2981,6 +2984,50 @@ body.gn-app-mode {
         font-weight: 800;
         font-size: 15px;
         color: var(--gn-blue);
+        width: 100%;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .gn-article-nav li a span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .gn-article-nav li a i {
+        flex: none;
+        line-height: 1;
+    }
+
+    /* neutralize legacy content-nav styles (11-style.css) that leak into the modern nav */
+    .gn-article-nav li a.rn,
+    .gn-article-nav li a.ln {
+        float: none !important;
+        width: 100% !important;
+        height: auto !important;
+        line-height: 1.4 !important;
+        text-align: inherit !important;
+        display: flex !important;
+    }
+
+    .gn-article-nav li a.rn span,
+    .gn-article-nav li a.ln span {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+        font-size: inherit !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+        font-weight: inherit !important;
+        white-space: nowrap !important;
+    }
+
+    .gn-article-nav li a.rn:before,
+    .gn-article-nav li a.ln:before {
+        display: none !important;
+        content: none !important;
     }
 
 .gn-article-nav .content-nav-media {
@@ -3704,18 +3751,20 @@ body.gn-app-mode {
         }
 
 /* ---- previous / next ---- */
-.gn-article-nav.gn-dp-nav { margin-top: 16px; padding-bottom: 8px; }
+.gn-article-nav.gn-dp-nav { margin-top: 16px; padding-bottom: 8px; width: 100%; }
 
-    .gn-article-nav.gn-dp-nav ul { gap: 10px; }
+    .gn-article-nav.gn-dp-nav ul { gap: 10px; width: 100%; }
 
     .gn-article-nav.gn-dp-nav li {
         background: transparent;
         border: 0;
         border-radius: 0;
         overflow: visible;
+        width: 100%;
     }
 
         .gn-article-nav.gn-dp-nav li a.gn-btn {
+            display: flex;
             justify-content: center;
             min-height: 54px;
             padding: 0 22px;
@@ -3723,6 +3772,10 @@ body.gn-app-mode {
             font-size: 18px;
             color: var(--gn-navy);
             background: var(--gn-yellow);
+            width: 100%;
+            box-sizing: border-box;
+            min-width: 0;
+            white-space: nowrap;
         }
 
         .gn-article-nav.gn-dp-nav li a.gn-btn.gn-btn-outline {
