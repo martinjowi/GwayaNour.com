@@ -21,13 +21,13 @@ public partial class ContentFull_Default : __Content
         //Get Published HTML
         DS = ref_Basic.DBAcc.DataSetSel(@"
 
-                SELECT  TOP 0 dbo.[f_Published_HTML](
+                SELECT  dbo.[f_Published_HTML](
                                 34
                                 ," + Basic.secureInt(config_ArticleID) + @"
                                 ," + Basic.secureInt(config_Lang_ID) + @"
                                 ," + (!Basic.isNULL(config_MembershipType_ID) ? Basic.secureInt(config_MembershipType_ID) : "0") + @"
                                 ,dbo.[OnAt-Now]()
-                                            )
+                                            )            AS [Published_HTML]
 
                                       ");
         if (!Basic.f_DS_isEmpty(DS))

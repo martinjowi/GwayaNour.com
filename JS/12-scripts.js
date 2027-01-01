@@ -31,39 +31,39 @@ function initZonar() {
             clearInterval(i);
             render(100);
             if (window.TweenMax) {
-                TweenMax.to(loader.find(".loader-inner"), 0.35, {
-                    y: -12, opacity: 0, ease: Expo.easeInOut,
+                TweenMax.to(loader.find(".loader-inner"), 0.2, {
+                    y: -10, opacity: 0, ease: Expo.easeInOut,
                     onComplete: function () {
-                        TweenMax.to(loader, 0.45, {
+                        TweenMax.to(loader, 0.25, {
                             autoAlpha: 0, ease: Power2.easeOut,
                             onComplete: function () { loader.css("display", "none"); }
                         });
                     }
                 });
             } else {
-                loader.fadeOut(450);
+                loader.fadeOut(250);
             }
         }
 
-        // Smooth progress: advance to 90 while waiting, then finish on load.
-        render(0);
+        // Smooth progress: advance quickly while waiting, then finish on load.
+        render(8);
         var i = setInterval(function () {
             if (done) { clearInterval(i); return; }
             if (!loaded) {
-                // Ease toward 90 so it feels active but doesn't "finish" early.
-                var remaining = 90 - progress;
-                var step = Math.max(0.4, remaining * 0.06);
-                render(Math.min(90, progress + step));
+                // Ease toward 92 so it feels active but doesn't "finish" early.
+                var remaining = 92 - progress;
+                var step = Math.max(1.2, remaining * 0.12);
+                render(Math.min(92, progress + step));
             } else {
-                // Page loaded: quickly complete to 100.
-                var step2 = Math.max(2, (100 - progress) * 0.25);
+                // Page ready: complete to 100 immediately.
+                var step2 = Math.max(8, (100 - progress) * 0.45);
                 render(progress + step2);
                 if (progress >= 100) {
                     clearInterval(i);
-                    setTimeout(reveal, 120);
+                    reveal();
                 }
             }
-        }, 40);
+        }, 30);
 
         function onLoaded() {
             if (loaded) { return; }
@@ -74,11 +74,13 @@ function initZonar() {
             onLoaded();
         } else {
             jQuery(window).on("load.gnLoader", onLoaded);
+            // Don't block content on slow third-party images/assets.
+            jQuery(function () { setTimeout(onLoaded, 250); });
         }
         // Safety: don't hang forever if load is slow.
-        setTimeout(onLoaded, 2200);
+        setTimeout(onLoaded, 800);
         // Hard max: always reveal.
-        setTimeout(function () { loaded = true; render(Math.max(progress, 100)); reveal(); }, 4500);
+        setTimeout(function () { loaded = true; render(Math.max(progress, 100)); reveal(); }, 1800);
 
         var chdpt = jQuery(".content").data("pagetitle");
         jQuery(".page-subtitle span").text(chdpt);
@@ -1351,11 +1353,11 @@ function contentAnimShow() {
 function contentAnimHide() {
     var chdpt = jQuery(".content").data("pagetitle");
     jQuery(".page-subtitle span").text(chdpt);
-    TweenMax.to(jQuery(".page-subtitle span"), 0.9, {
+    TweenMax.to(jQuery(".page-subtitle span"), 0.5, {
         force3D: true,
         y: 0,
         opacity: 1,
-        delay: 0.8,
+        delay: 0.1,
         ease: Power2.easeOut
     });
     jQuery(".page-load").addClass("act_pl");
@@ -1365,30 +1367,30 @@ function contentAnimHide() {
         jQuery(".page-load").removeClass("act_pl");
         jQuery(".pl-row-anim").each(function (index, element) {
             var tl = new TimelineLite();
-            tl.to(element, 0.6, {
+            tl.to(element, 0.35, {
                 force3D: true,
                 left: "100%",
                 ease: Expo.easeInOut
-            }, index * 0.1)
+            }, index * 0.05)
         });
         jQuery(".pl-row-anim2").each(function (index, element) {
             var tl = new TimelineLite();
-            tl.to(element, 0.8, {
+            tl.to(element, 0.45, {
                 force3D: true,
                 left: "100%",
                 ease: Expo.easeInOut
-            }, index * 0.1)
+            }, index * 0.05)
         });
         setTimeout(function () {
-            jQuery(".page-load").removeClass("is-active").animate({opacity:0}, 200, function(){ jQuery(this).css("display","none"); });
+            jQuery(".page-load").removeClass("is-active").animate({opacity:0}, 150, function(){ jQuery(this).css("display","none"); });
             TweenMax.to(jQuery(".pl-row-anim , .pl-row-anim2"), 0.0, {
                 force3D: true,
                 left: "0",
                 right: "100%"
             });
 
-        }, 1200);
-    }, 1500);
+        }, 450);
+    }, 250);
 }
 
 //   Video ------------------

@@ -267,24 +267,24 @@
         if (!loader) { return; }
         var s = window.getComputedStyle(loader);
         if (s.display === "none" || s.visibility === "hidden" || parseFloat(s.opacity) <= 0.05) { return; }
-        loader.style.transition = "opacity .35s ease, transform .35s ease";
+        loader.style.transition = "opacity .25s ease, transform .25s ease";
         loader.style.opacity = "0";
         loader.style.transform = "scale(1.01)";
         loader.style.pointerEvents = "none";
-        setTimeout(function () { loader.style.setProperty("display", "none", "important"); }, 360);
+        setTimeout(function () { loader.style.setProperty("display", "none", "important"); }, 260);
     }
     function scheduleLoaderFallback() {
         if (loaderFallbackScheduled) { return; }
         loaderFallbackScheduled = true;
-        // Modern GN feel: brief branded loader, then smooth fade (don't wait for old slide animation).
+        // Fallback only: reveal quickly and never block content.
         if (document.readyState === "complete") {
-            setTimeout(hideLoaderModern, 1600);
+            setTimeout(hideLoaderModern, 150);
         } else {
-            window.addEventListener("load", function () { setTimeout(hideLoaderModern, 1600); });
+            window.addEventListener("load", function () { setTimeout(hideLoaderModern, 150); });
+            document.addEventListener("DOMContentLoaded", function () { setTimeout(hideLoaderModern, 400); });
         }
-        // Safety nets.
-        setTimeout(hideLoaderModern, 4000);
-        document.addEventListener("DOMContentLoaded", function () { setTimeout(hideLoaderModern, 1700); });
+        // Safety net.
+        setTimeout(hideLoaderModern, 1500);
     }
 
     /* Full category hierarchy inside the drawer, using the legacy published menu HTML. */
