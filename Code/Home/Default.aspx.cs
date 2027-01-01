@@ -99,6 +99,7 @@ public partial class Home_Default : BASE_Page
                         ,dbo.[f_Categories_Name](c.[ID],@Lang_ID) as [Name]
                         ,c.[bannerV_ext]
                         ,c.[List_StructureType_ID]
+                        ,dbo.[f_Categories_isParent](c.[ID]) as [isParent]
             FROM        [dbo].[Categories] c
             WHERE       c.[isActive]=1 and
                         c.[isShowInHP]=1 and
@@ -111,6 +112,7 @@ public partial class Home_Default : BASE_Page
                         ,dbo.[f_Categories_Name](c.[ID],@Lang_ID) as [Name]
                         ,c.[bannerV_ext]
                         ,c.[List_StructureType_ID]
+                        ,dbo.[f_Categories_isParent](c.[ID]) as [isParent]
             FROM        [dbo].[Categories] c
             WHERE       c.[isActive]=1 and
                         c.[isShowInHP]=1 and

@@ -603,6 +603,7 @@ public class Publisher
                                         ,[isShowInHP]
                                         ,[Order]
                                         ,[Parent_ID]
+                                        ,dbo.[f_Categories_isParent]([ID]) as [isParent]
                                         ,dbo.[f_Categories__isShow](    [ID]
                                                                         ,[Parent_ID]
                                                                         ,[From_OnAt]
@@ -698,7 +699,7 @@ public class Publisher
 
                 ";
         varRet = varRet.Replace("[--href--]", "href='[--List-URL--]'");
-        varRet = varRet.Replace("[--List-URL--]", Basic_Common.CategoryLink(_DR["ID"], _DR["List_StructureType_ID"]));
+        varRet = varRet.Replace("[--List-URL--]", Basic_Common.CategoryLink(_DR["ID"], _DR["List_StructureType_ID"], _DR["isParent"]));
         varRet = varRet.Replace("[--currClass--]", Convert.ToInt32(_DR["ID"]) == Convert.ToInt32(_CategoryID_curr) ? "is-active" : "");
 
         return varRet;

@@ -22,6 +22,14 @@ public class Basic_Common
     }
     static public string CategoryLink(object _ID, object _List_StructureType_ID)
     {
+        return CategoryLink(_ID, _List_StructureType_ID, null);
+    }
+    static public string CategoryLink(object _ID, object _List_StructureType_ID, object _isParent)
+    {
+        if (!Basic.isNULL(_isParent) && Basic.bool_isTrue(_isParent))
+        {
+            return "../Categories/?CategoryID=" + _ID.ToString();
+        }
         return 
             "../"
             +(

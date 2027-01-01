@@ -29,7 +29,7 @@
                     else if (int_Cover % 3 == 2) { str_CoverClass = "gn-cover--blue"; }
                     else { str_CoverClass = "gn-cover--red"; }
         %>
-        <a class="gn-cover <%= str_CoverClass %>" href='<%= Basic_Common.CategoryLink(DR["ID"], DR["List_StructureType_ID"]) %>' data-title='<%: DR["Name"] %>'>
+        <a class="gn-cover <%= str_CoverClass %>" href='<%= Basic_Common.CategoryLink(DR["ID"], DR["List_StructureType_ID"], DR["isParent"]) %>' data-title='<%: DR["Name"] %>'>
             <span class="gn-cover-decor" aria-hidden="true">
                 <span class="sun"></span>
                 <span class="hill"></span>
@@ -74,7 +74,7 @@
                     else if (int_Cover2 % 3 == 2) { str_CoverClass2 = "gn-cover--blue"; }
                     else { str_CoverClass2 = "gn-cover--yellow"; }
         %>
-        <a class="gn-cover <%= str_CoverClass2 %>" href='<%= Basic_Common.CategoryLink(DR["ID"], DR["List_StructureType_ID"]) %>' data-title='<%: DR["Name"] %>'>
+        <a class="gn-cover <%= str_CoverClass2 %>" href='<%= Basic_Common.CategoryLink(DR["ID"], DR["List_StructureType_ID"], DR["isParent"]) %>' data-title='<%: DR["Name"] %>'>
             <span class="gn-cover-decor" aria-hidden="true">
                 <span class="sun"></span>
                 <span class="hill"></span>
