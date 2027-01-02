@@ -107,7 +107,7 @@ public partial class Home_Default : BASE_Page
             ORDER BY    c.[Order] asc, c.[ID] asc
 
 
-            SELECT      TOP 4
+            SELECT      TOP 5
                         c.[ID]
                         ,dbo.[f_Categories_Name](c.[ID],@Lang_ID) as [Name]
                         ,c.[bannerV_ext]
