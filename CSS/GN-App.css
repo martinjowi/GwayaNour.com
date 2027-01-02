@@ -3285,20 +3285,58 @@ body.gn-app-mode {
 .gn-progress-title { font-family:"Baloo Bhaijaan 2", Tajawal, sans-serif; font-weight:800; color:var(--gn-navy); font-size:18px; }
 .gn-progress-count { font-weight:800; color:var(--gn-blue); font-size:14px; }
 
-/* status tick from ajax (Article-User-Status) */
+/* status badge from ajax (Article-User-Status)
+   Described strictly by the SVG icon class (fa-eye vs fa-check).
+   The trailing -_Type class can also be "-_2", so -_1/-_2 on .-_Status is ambiguous. */
 .gn-day .__userArticleStatus .-_Status,
 .gn-episode .__userArticleStatus .-_Status,
 .gn-article-card .__userArticleStatus .-_Status {
+    box-sizing: border-box;
     width: 28px; height: 28px; border-radius: 50%;
-    background: #ECFDF5; color: #059669;
     display: inline-flex; align-items: center; justify-content: center;
 }
-.gn-day .__userArticleStatus .-_Status.-_2,
-.gn-episode .__userArticleStatus .-_Status.-_2,
-.gn-article-card .__userArticleStatus .-_Status.-_2 { background:#FEF9C3; color:#B45309; }
 .gn-day .__userArticleStatus .-_Status svg,
 .gn-episode .__userArticleStatus .-_Status svg,
 .gn-article-card .__userArticleStatus .-_Status svg { width:14px; height:14px; display:block; }
+
+/* visited only: svg-inline--fa fa-eye fa-w-18 -> warm amber eye (never green) */
+.gn-day .__userArticleStatus .-_Status:has(> svg.fa-eye),
+.gn-episode .__userArticleStatus .-_Status:has(> svg.fa-eye),
+.gn-article-card .__userArticleStatus .-_Status:has(> svg.fa-eye) {
+    background: #FFF7E0 !important; color: #B45309 !important;
+    border: 1px solid #F5D98B !important;
+}
+.gn-day .__userArticleStatus .-_Status > svg.fa-eye,
+.gn-episode .__userArticleStatus .-_Status > svg.fa-eye,
+.gn-article-card .__userArticleStatus .-_Status > svg.fa-eye { color: #B45309 !important; }
+
+/* finished: svg-inline--fa fa-check fa-w-16 -> elegant green tick */
+.gn-day .__userArticleStatus .-_Status:has(> svg.fa-check),
+.gn-episode .__userArticleStatus .-_Status:has(> svg.fa-check),
+.gn-article-card .__userArticleStatus .-_Status:has(> svg.fa-check) {
+    background: #E3F7EA !important; color: #1E7A46 !important;
+    border: 1.5px solid #7ED0A0 !important;
+    box-shadow: 0 2px 6px rgba(30, 122, 70, .14);
+}
+.gn-day .__userArticleStatus .-_Status > svg.fa-check,
+.gn-episode .__userArticleStatus .-_Status > svg.fa-check,
+.gn-article-card .__userArticleStatus .-_Status > svg.fa-check {
+    width: 15px; height: 15px; color: #1E7A46 !important;
+}
+
+/* green border only when the finished (fa-check) tick is present - never for the fa-eye */
+.gn-article-card:has(.__userArticleStatus svg.fa-check),
+.gn-day:has(.__userArticleStatus svg.fa-check),
+.gn-episode:has(.__userArticleStatus svg.fa-check) {
+    border-color: #2E9E5B;
+    box-shadow: 0 0 0 2px rgba(46, 158, 91, .12);
+}
+.gn-article-card:has(.__userArticleStatus svg.fa-check):hover,
+.gn-day:has(.__userArticleStatus svg.fa-check):hover,
+.gn-episode:has(.__userArticleStatus svg.fa-check):hover {
+    border-color: #1E7A46;
+    box-shadow: 0 0 0 2px rgba(30, 122, 70, .18);
+}
 
 
 /* ---------- brand preloader (modern GN) ---------- */

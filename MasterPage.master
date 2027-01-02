@@ -132,7 +132,7 @@ img.emoji {
     </asp:ContentPlaceHolder>
 
     <link href="../../css/XTRA-Post.css" rel="stylesheet">
-    <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=1.9" rel="stylesheet" type="text/css" media="all" />
+    <link href="<%= ResolveUrl("~/CSS/GN-App.css") %>?ver=2.3" rel="stylesheet" type="text/css" media="all" />
         
     <asp:ContentPlaceHolder id="head_POST" runat="server">
     </asp:ContentPlaceHolder>
@@ -413,6 +413,7 @@ img.emoji {
                                                                             + "&showVisited=" + _Category__ui_showVisited.toString()
                                                                             + "&showQuizesDone=" + _Category__ui_showQuizesDone.toString()
                                                                             + "&Type=" + _Type.toString()
+                                                                            + "&_=" + (new Date()).getTime()
                                                                         , function (responseTxt, statusTxt, xhr) {
                                                                             if (statusTxt == "success") {
                                                                             }
