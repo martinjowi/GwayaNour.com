@@ -107,17 +107,24 @@ public partial class Home_Default : BASE_Page
             ORDER BY    c.[Order] asc, c.[ID] asc
 
 
-            SELECT      top 4
+            SELECT      TOP 4
                         c.[ID]
                         ,dbo.[f_Categories_Name](c.[ID],@Lang_ID) as [Name]
                         ,c.[bannerV_ext]
                         ,c.[List_StructureType_ID]
                         ,dbo.[f_Categories_isParent](c.[ID]) as [isParent]
             FROM        [dbo].[Categories] c
-            WHERE       c.[isActive]=1 and
-                        c.[isShowInHP]=1 and
-                        c.[Parent_ID] is NULL
-            ORDER BY    c.[From_OnAt] desc, c.[ID] desc
+            INNER JOIN (
+                            SELECT      a.[Category_ID]
+                                        ,MAX(ISNULL(a.[From_OnAt], CAST('1900-01-01' AS datetime))) AS [LastArticle_OnAt]
+                                        ,MAX(a.[ID]) AS [LastArticle_ID]
+                            FROM        [dbo].[Articles] a
+                            WHERE       a.[isActive] = 1
+                                        AND a.[Category_ID] IS NOT NULL
+                            GROUP BY    a.[Category_ID]
+                        ) la ON la.[Category_ID] = c.[ID]
+            WHERE       c.[isActive] = 1
+            ORDER BY    la.[LastArticle_OnAt] DESC, la.[LastArticle_ID] DESC
 
                                         ");
 
