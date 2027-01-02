@@ -399,18 +399,19 @@
         if (document.documentElement.getAttribute("data-gn-media-bound") === "1") { return; }
         document.documentElement.setAttribute("data-gn-media-bound", "1");
         document.addEventListener("click", function (e) {
-            var a = closest(e.target, "a");
+            var a = closest(e.target, "a, .lightgallery [data-src]");
             if (!a) { return; }
             var href = a.getAttribute("data-src") || a.getAttribute("href") || "";
             if (!href || href.charAt(0) === "#") { return; }
-            if (closest(a, ".lightgallery")) { return; } // gallery handler owns these
-            var marked = (a.classList && (a.classList.contains("image-popup") || a.classList.contains("popup-image"))) || a.hasAttribute("data-image-popup-group");
-            var looksMedia = isImageUrl(href) || isVideoUrl(href);
-            if (!marked && !looksMedia) { return; }
-            // if lightGallery already bound, let it work
-            if (window.jQuery) {
-                var $a = jQuery(a);
-                if ($a.data("lightGallery") || a.getAttribute("lg-uid")) { return; }
+
+            var isVideo = isVideoUrl(href);
+            var marked = a.classList.contains("image-popup") || a.classList.contains("popup-image") || a.hasAttribute("data-image-popup-group");
+            if (!isVideo && !marked && !isImageUrl(href)) { return; }
+
+            // images stay with lightGallery; videos always use the GN overlay
+            if (!isVideo) {
+                if (closest(a, ".lightgallery")) { return; }
+                if (window.jQuery && (jQuery(a).data("lightGallery") || a.getAttribute("lg-uid"))) { return; }
             }
             e.preventDefault();
             e.stopPropagation();
