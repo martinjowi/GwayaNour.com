@@ -180,15 +180,15 @@ public class Basic_Common
                                                                     && Basic.bool_isTrue(_valsDR["isDirectItems"])
                                                                     && Basic.isNULL(_valsDR["Link_Target"])         )
                                                             ) ?
-                                                                "class='image-popup' rel='group" + _valsDR["ID"].ToString() + "'" 
+                                                                "target='_self' data-image-popup-group='group" + _valsDR["ID"].ToString() + "'" 
                                                                 :
                                                                 "[--Link_Target--]");
             retVal = retVal .Replace("[--Link_Target--]", !Basic.isNULL(_valsDR["Link_Target"]) ?
                                                                                 (
                                                                                     Basic.bool_isTrue(_valsDR["Link_Target"]) ?
-                                                                                        "target=_blank class=''"
+                                                                                        "target=_blank"
                                                                                         :
-                                                                                        "target=_self " + (Basic.bool_isTrue(_valsDR["*Type"]) ? "class='image-popup' rel='group" + _valsDR["ArticleStructure_ID"].ToString() + "'" : "")
+                                                                                        "target=_self " + (Basic.bool_isTrue(_valsDR["*Type"]) ? "data-image-popup-group='group" + _valsDR["ArticleStructure_ID"].ToString() + "'" : "")
                                                                                 )
                                                                                 :
                                                                                 "target=_self");

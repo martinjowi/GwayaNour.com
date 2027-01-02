@@ -988,14 +988,9 @@ public class Publisher
 
             <a id='article_[--Article_ID--]' [--Link_URL--] [--Link_Target--] class='gn-day ajax'>
                 <span class='gn-day-num'>[--RowNo--]</span>
-                <span class='gn-day-title'>
-                        <!--Title*
-                    [--Title--]
-                        *Title-->
-                    <!--Description*
+                <span class='gn-day-title'><!--Title*[--Title--]*Title--><!--Description*
                     <span class='gn-day-sub'>[--Description--]</span>
-                        *Description-->
-                </span>
+                        *Description--></span>
                 <span class='__userArticleStatus -_Type" + _Type.ToString() + @"'>
                     <div class='lds-ripple'><div></div><div></div></div>
                 </span>

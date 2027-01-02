@@ -404,7 +404,7 @@
             var href = a.getAttribute("data-src") || a.getAttribute("href") || "";
             if (!href || href.charAt(0) === "#") { return; }
             if (closest(a, ".lightgallery")) { return; } // gallery handler owns these
-            var marked = a.classList && (a.classList.contains("image-popup") || a.classList.contains("popup-image"));
+            var marked = (a.classList && (a.classList.contains("image-popup") || a.classList.contains("popup-image"))) || a.hasAttribute("data-image-popup-group");
             var looksMedia = isImageUrl(href) || isVideoUrl(href);
             if (!marked && !looksMedia) { return; }
             // if lightGallery already bound, let it work

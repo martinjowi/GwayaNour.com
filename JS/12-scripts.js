@@ -612,9 +612,9 @@ function initZonar() {
     }
     //   lightGallery------------------
     function lightGalleryInit() {
-        // Bind both .image-popup and .popup-image so photos/videos open in-app (lightGallery)
-        // instead of navigating to a new page / YouTube.
-        jQuery(".image-popup, .popup-image").not(".lightgallery .popup-image").lightGallery({
+        // Bind .image-popup/.popup-image and legacy data-image-popup-group links
+        // so photos/videos open in-app (lightGallery) instead of navigating away.
+        jQuery(".image-popup, .popup-image, [data-image-popup-group]").not(".lightgallery .popup-image").lightGallery({
             selector: "this",
             cssEasing: "cubic-bezier(0.25, 0, 0.25, 1)",
             download: false,
